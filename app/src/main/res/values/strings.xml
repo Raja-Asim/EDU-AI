@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">EduSmartAI</string>
+    <string name="university_learning_management_system">University Learning Management System</string>
+    <string name="edusmartai">EduSmartAI</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="sign_in_to_continue_to_your_account">Sign in to continue to your account</string>
+    <string name="registration_number">Registration Number</string>
+    <string name="password">Password</string>
+    <string name="login">LOGIN</string>
+    <string name="new_student_register_your_account">New student? Register your account</string>
+</resources>
