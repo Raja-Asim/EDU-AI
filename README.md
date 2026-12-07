@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="EduSmartAI University LMS Banner.png" width="100%" alt="EduSmartAI Banner">
+</p>
 # 🎓 EduSmartAI – AI-Powered University Learning Management System
 
 An intelligent Android-based University Learning Management System designed to simplify academic management through Artificial Intelligence and cloud technology.
