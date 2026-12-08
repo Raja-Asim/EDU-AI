@@ -88,6 +88,7 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etCreatePassword.getText().toString();
         getSharedPreferences("EduSmartAI_Prefs", MODE_PRIVATE)
                 .edit()
+                .putString("pendingRole", "student")
                 .putString("pendingFullName",
                         etFullName.getText().toString().trim())
                 .putString("pendingRegNumber",

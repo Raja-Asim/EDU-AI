@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -12,26 +13,62 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.EduSmartAI">
+        <activity
+            android:name=".activities.ApprovalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.FacultyApprovalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AdminDashboardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".auth.FacultyRegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.FacultyDashboardActivity"
+            android:exported="false" />
+        <activity android:name=".activities.StudentManagementActivity" />
+        <activity
+            android:name=".activities.FacultyDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AddCourseActivity"
+            android:exported="false" />
 
+        <activity
+            android:name=".activities.CourseManagementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.CourseDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.EditCourseActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".auth.RegisterActivity"
             android:exported="false" />
-
         <activity
             android:name=".auth.LoginActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
-
+        <activity
+            android:name=".activities.StudentDetailsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.FacultyManagementActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
