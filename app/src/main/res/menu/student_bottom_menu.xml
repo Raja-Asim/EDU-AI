@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_student_home"
+        android:icon="@drawable/ic_student_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/nav_student_courses"
+        android:icon="@drawable/ic_student_courses"
+        android:title="Courses" />
+
+    <item
+        android:id="@+id/nav_student_attendance"
+        android:icon="@drawable/ic_student_attendance"
+        android:title="Attendance" />
+
+    <item
+        android:id="@+id/nav_student_assignments"
+        android:icon="@drawable/ic_student_assignments"
+        android:title="Tasks" />
+
+    <item
+        android:id="@+id/nav_student_timetable"
+        android:icon="@drawable/ic_student_timetable"
+        android:title="Timetable" />
+
+    <item
+        android:id="@+id/nav_student_profile"
+        android:icon="@drawable/ic_student_profile"
+        android:title="Profile" />
+
+</menu>

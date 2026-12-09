@@ -49,7 +49,9 @@
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:singleLine="true"
-                android:hint="Search courses"/>
+                android:hint="Search courses"
+                android:textColor="#172B4D"
+                android:textColorHint="#8491A5"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Summary -->

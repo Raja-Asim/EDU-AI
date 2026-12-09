@@ -21,6 +21,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.HashMap;
 import java.util.Map;
+import com.edusmart.ai.activities.StudentDashboardActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -275,13 +276,15 @@ public class LoginActivity extends AppCompatActivity {
                     "Your registration was rejected. Please contact administration."
             );
 
-        } else if ("student".equals(role)
-                && "approved".equals(status)) {
+        } else if ("approved".equals(status) && "student".equals(role)) {
 
-            signOutWithMessage(
-                    "Student dashboard is not available yet."
+            Intent intent = new Intent(
+                    LoginActivity.this,
+                    StudentDashboardActivity.class
             );
 
+            startActivity(intent);
+            finish();
         } else {
 
             signOutWithMessage(
@@ -314,9 +317,14 @@ public class LoginActivity extends AppCompatActivity {
 
             String regNumber =
                     prefs.getString("pendingRegNumber", "");
+            String department = prefs.getString(
+                    "pendingStudentDepartment",
+                    ""
+            );
 
             if (fullName.trim().isEmpty()
-                    || regNumber.trim().isEmpty()) {
+                    || regNumber.trim().isEmpty()
+                    || department.trim().isEmpty()) {
 
                 signOutWithMessage(
                         "Student registration details not found. Please register again on this device."
@@ -327,6 +335,7 @@ public class LoginActivity extends AppCompatActivity {
 
             profile.put("fullName", fullName);
             profile.put("registrationNumber", regNumber);
+            profile.put("department", department);
             profile.put("email", currentUser.getEmail());
             profile.put("role", "student");
             profile.put("status", "pending");
@@ -392,6 +401,7 @@ public class LoginActivity extends AppCompatActivity {
                     );
 
                 })
+
                 .addOnFailureListener(e -> {
 
                     btnLogin.setEnabled(true);

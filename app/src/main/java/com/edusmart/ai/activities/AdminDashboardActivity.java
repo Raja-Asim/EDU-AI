@@ -1,4 +1,3 @@
-
 package com.edusmart.ai.activities;
 
 import android.content.Intent;
@@ -120,11 +119,12 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         // Timetable Management
         btnTimetable.setOnClickListener(v -> {
-            Toast.makeText(
+            Intent intent = new Intent(
                     AdminDashboardActivity.this,
-                    "Timetable Management will be available soon.",
-                    Toast.LENGTH_SHORT
-            ).show();
+                    TimetableManagementActivity.class
+            );
+
+            startActivity(intent);
         });
 
         // Logout

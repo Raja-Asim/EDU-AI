@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -98,7 +97,11 @@ public class FacultyProfileFragment extends Fragment {
             return;
         }
 
-        tvProfileEmail.setText(user.getEmail());
+        tvProfileEmail.setText(
+                user.getEmail() != null
+                        ? user.getEmail()
+                        : "Not available"
+        );
 
         db.collection("users")
                 .document(user.getUid())
@@ -127,24 +130,35 @@ public class FacultyProfileFragment extends Fragment {
                     );
 
                     tvProfileEmail.setText(
-                            email != null ? email : "Not available"
+                            email != null && !email.trim().isEmpty()
+                                    ? email
+                                    : user.getEmail() != null
+                                    ? user.getEmail()
+                                    : "Not available"
                     );
 
                     tvProfileFacultyId.setText(
-                            facultyId != null ? facultyId : "Not available"
+                            facultyId != null && !facultyId.trim().isEmpty()
+                                    ? facultyId
+                                    : "Not available"
                     );
 
                     tvProfileDepartment.setText(
-                            department != null ? department : "Not available"
+                            department != null && !department.trim().isEmpty()
+                                    ? department
+                                    : "Not available"
                     );
 
                     tvFacultyProfileRole.setText("Faculty Member");
 
                     tvFacultyAccountStatus.setText(
-                            status != null ? status.toUpperCase() : "UNKNOWN"
+                            status != null
+                                    ? status.toUpperCase()
+                                    : "UNKNOWN"
                     );
                 })
                 .addOnFailureListener(e -> {
+
                     if (isAdded()) {
                         Toast.makeText(
                                 requireContext(),

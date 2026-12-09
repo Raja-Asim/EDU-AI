@@ -10,6 +10,7 @@
         android:id="@+id/facultyFragmentContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="#F5F7FC"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/facultyBottomNavigation"
         app:layout_constraintStart_toStartOf="parent"

@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.fragments.faculty;
 
 import android.os.Bundle;
@@ -5,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +20,7 @@ public class FacultyAttendanceFragment extends Fragment {
     private TextView tvOverallAttendance;
     private TextView tvPresentCount;
     private TextView tvAbsentCount;
+
     private MaterialCardView cardTakeAttendance;
     private MaterialCardView cardAttendanceEmpty;
 
@@ -53,20 +56,34 @@ public class FacultyAttendanceFragment extends Fragment {
         cardAttendanceEmpty =
                 view.findViewById(R.id.cardAttendanceEmpty);
 
-        showInitialState();
+        setupInitialState();
+        setupClickListeners();
 
         return view;
     }
 
-    private void showInitialState() {
+    private void setupInitialState() {
+
         tvOverallAttendance.setText("0%");
         tvPresentCount.setText("0");
         tvAbsentCount.setText("0");
 
         cardAttendanceEmpty.setVisibility(View.VISIBLE);
+    }
+
+    private void setupClickListeners() {
 
         cardTakeAttendance.setOnClickListener(v -> {
-            // Attendance-taking screen will be connected later.
+
+            if (!isAdded()) {
+                return;
+            }
+
+            Toast.makeText(
+                    requireContext(),
+                    "Attendance management will be available soon.",
+                    Toast.LENGTH_SHORT
+            ).show();
         });
     }
 }

@@ -47,6 +47,15 @@
             android:name=".activities.EditCourseActivity"
             android:exported="false" />
         <activity
+            android:name=".activities.TimetableManagementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AddTimetableActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.StudentDashboardActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="false" />
         <activity

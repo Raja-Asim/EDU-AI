@@ -4,97 +4,149 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F3F6FC"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="20dp"
+        android:paddingBottom="28dp">
+
+        <!-- Header -->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Attendance Management"
+            android:text="Attendance"
             android:textColor="#142B52"
-            android:textSize="24sp"
-            android:textStyle="bold"/>
+            android:textSize="25sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="Monitor and manage student attendance"
+            android:text="Track classroom attendance and student participation"
             android:textColor="#8290A5"
-            android:textSize="13sp"/>
+            android:textSize="13sp" />
 
-        <!-- Attendance summary -->
+        <!-- Overview Card -->
+
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="125dp"
-            android:layout_marginTop="22dp"
-            app:cardBackgroundColor="#142B52"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="3dp">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="23dp"
+            app:cardBackgroundColor="#172B4D"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="20dp">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="21dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="OVERALL ATTENDANCE"
-                        android:textColor="#A9C9FF"
-                        android:textSize="11sp"
-                        android:textStyle="bold"/>
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvOverallAttendance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:text="0%"
-                        android:textColor="#FFFFFF"
-                        android:textSize="32sp"
-                        android:textStyle="bold"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ATTENDANCE OVERVIEW"
+                            android:textColor="#A9C9FF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Current semester"
-                        android:textColor="#D0DDF0"
-                        android:textSize="12sp"/>
+                        <TextView
+                            android:id="@+id/tvOverallAttendance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="9dp"
+                            android:text="0%"
+                            android:textColor="#FFFFFF"
+                            android:textSize="37sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Overall attendance rate"
+                            android:textColor="#D0DDF0"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="65dp"
+                        android:layout_height="65dp"
+                        app:cardBackgroundColor="#29466F"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="%"
+                            android:textColor="#A9C9FF"
+                            android:textSize="35sp"
+                            android:textStyle="bold" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="19dp"
+                    android:background="#405778" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="%"
-                    android:textColor="#A9C9FF"
-                    android:textSize="48sp"
-                    android:textStyle="bold"/>
+                    android:layout_marginTop="13dp"
+                    android:text="Your academic attendance summary"
+                    android:textColor="#D0DDF0"
+                    android:textSize="12sp" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Statistics -->
+        <!-- Statistics Heading -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
+            android:layout_marginTop="26dp"
             android:text="Attendance Statistics"
             android:textColor="#142B52"
             android:textSize="18sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Attendance status overview"
+            android:textColor="#8290A5"
+            android:textSize="12sp" />
+
+        <!-- Statistics Cards -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -102,14 +154,18 @@
             android:layout_marginTop="14dp"
             android:orientation="horizontal">
 
+            <!-- Present -->
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
-                android:layout_height="105dp"
+                android:layout_height="116dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="7dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="15dp"
-                app:cardElevation="1dp">
+                app:cardCornerRadius="17dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#E5F2EE"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -123,26 +179,42 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textColor="#159A80"
-                        android:textSize="27sp"
-                        android:textStyle="bold"/>
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
                         android:text="Present"
-                        android:textColor="#8290A5"
-                        android:textSize="12sp"/>
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Students present"
+                        android:textColor="#94A3B8"
+                        android:textSize="10sp" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Absent -->
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
-                android:layout_height="105dp"
+                android:layout_height="116dp"
                 android:layout_weight="1"
                 android:layout_marginStart="7dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="15dp"
-                app:cardElevation="1dp">
+                app:cardCornerRadius="17dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#F7E8E8"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -156,27 +228,54 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textColor="#E16B6B"
-                        android:textSize="27sp"
-                        android:textStyle="bold"/>
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
                         android:text="Absent"
-                        android:textColor="#8290A5"
-                        android:textSize="12sp"/>
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Students absent"
+                        android:textColor="#94A3B8"
+                        android:textSize="10sp" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
 
-        <!-- Attendance action -->
+        <!-- Quick Action Heading -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="27dp"
+            android:text="Quick Actions"
+            android:textColor="#142B52"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Take Attendance -->
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTakeAttendance"
             android:layout_width="match_parent"
-            android:layout_height="85dp"
-            android:layout_marginTop="22dp"
+            android:layout_height="91dp"
+            android:layout_marginTop="13dp"
+            android:clickable="true"
+            android:focusable="true"
             app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="17dp"
             app:cardElevation="2dp"
             app:strokeColor="#E5ECF6"
             app:strokeWidth="1dp">
@@ -186,17 +285,25 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:padding="17dp">
 
-                <TextView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="#E8F1FF"
-                    android:gravity="center"
-                    android:text="✓"
-                    android:textColor="#3478D4"
-                    android:textSize="25sp"
-                    android:textStyle="bold"/>
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="53dp"
+                    android:layout_height="53dp"
+                    app:cardBackgroundColor="#E8F1FF"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="0dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="✓"
+                        android:textColor="#3478D4"
+                        android:textSize="27sp"
+                        android:textStyle="bold" />
+
+                </com.google.android.material.card.MaterialCardView>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -209,17 +316,18 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Take Attendance"
-                        android:textColor="#142B52"
+                        android:textColor="#172B4D"
                         android:textSize="15sp"
-                        android:textStyle="bold"/>
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Mark attendance for your students"
+                        android:layout_marginTop="5dp"
+                        android:text="Start a new class attendance session"
                         android:textColor="#8290A5"
-                        android:textSize="11sp"/>
+                        android:textSize="11sp" />
+
                 </LinearLayout>
 
                 <TextView
@@ -227,54 +335,104 @@
                     android:layout_height="wrap_content"
                     android:text="›"
                     android:textColor="#3478D4"
-                    android:textSize="28sp"/>
+                    android:textSize="29sp" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- History -->
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Recent Attendance -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
-            android:text="Recent Attendance"
-            android:textColor="#142B52"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
+            android:layout_marginTop="27dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Recent Attendance"
+                android:textColor="#142B52"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="History"
+                android:textColor="#3478D4"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Empty State -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAttendanceEmpty"
             android:layout_width="match_parent"
-            android:layout_height="155dp"
+            android:layout_height="165dp"
             android:layout_marginTop="13dp"
             app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="1dp">
+            app:cardCornerRadius="17dp"
+            app:cardElevation="1dp"
+            app:strokeColor="#E8EEF6"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="15dp">
+                android:padding="18dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="49dp"
+                    android:layout_height="49dp"
+                    app:cardBackgroundColor="#EFF4FC"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="0dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="✓"
+                        android:textColor="#3478D4"
+                        android:textSize="23sp"
+                        android:textStyle="bold" />
+
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="No attendance records"
-                    android:textColor="#142B52"
-                    android:textSize="15sp"
-                    android:textStyle="bold"/>
+                    android:layout_marginTop="11dp"
+                    android:text="No attendance records yet"
+                    android:textColor="#172B4D"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
+                    android:layout_marginTop="5dp"
                     android:gravity="center"
-                    android:text="Attendance records will appear here after your first session."
+                    android:text="Your recent attendance activity will appear here."
                     android:textColor="#8290A5"
-                    android:textSize="12sp"/>
+                    android:textSize="11sp" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
+
     </LinearLayout>
+
 </ScrollView>

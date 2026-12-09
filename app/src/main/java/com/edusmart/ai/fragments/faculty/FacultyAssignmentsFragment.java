@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,8 +19,10 @@ public class FacultyAssignmentsFragment extends Fragment {
 
     private TextView tvTotalAssignments;
     private TextView tvPendingAssignments;
+
     private MaterialCardView cardCreateAssignment;
     private MaterialCardView cardEmptyAssignments;
+
     private RecyclerView rvFacultyAssignments;
 
     public FacultyAssignmentsFragment() {
@@ -54,20 +57,34 @@ public class FacultyAssignmentsFragment extends Fragment {
         rvFacultyAssignments =
                 view.findViewById(R.id.rvFacultyAssignments);
 
-        showInitialState();
+        setupInitialState();
+        setupClickListeners();
 
         return view;
     }
 
-    private void showInitialState() {
+    private void setupInitialState() {
+
         tvTotalAssignments.setText("0");
         tvPendingAssignments.setText("0");
 
         cardEmptyAssignments.setVisibility(View.VISIBLE);
         rvFacultyAssignments.setVisibility(View.GONE);
+    }
+
+    private void setupClickListeners() {
 
         cardCreateAssignment.setOnClickListener(v -> {
-            // Assignment creation screen will be connected later.
+
+            if (!isAdded()) {
+                return;
+            }
+
+            Toast.makeText(
+                    requireContext(),
+                    "Assignment creation will be available soon.",
+                    Toast.LENGTH_SHORT
+            ).show();
         });
     }
 }
