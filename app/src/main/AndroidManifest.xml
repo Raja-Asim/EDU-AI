@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".EduSmartApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -54,6 +55,34 @@
             android:exported="false" />
         <activity
             android:name=".activities.StudentDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.TakeAttendanceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AIAssignmentGeneratorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.ManualAssignmentActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.StudentAssignmentSubmissionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.FacultySubmissionManagementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.StudentAIAssistantActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.StudentNotesQuizActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.StudentAIHistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.AIHistoryDetailActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

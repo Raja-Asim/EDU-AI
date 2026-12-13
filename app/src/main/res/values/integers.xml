@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Dashboard configuration -->
+    <integer name="dashboard_animation_duration">250</integer>
+    <integer name="screen_transition_duration">300</integer>
+
+    <!-- Avatar configuration -->
+    <integer name="avatar_corner_radius_percent">50</integer>
+
+    <!-- UI configuration -->
+    <integer name="default_grid_columns">2</integer>
+    <integer name="default_card_elevation">3</integer>
+
+</resources>

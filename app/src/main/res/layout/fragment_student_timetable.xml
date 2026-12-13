@@ -13,6 +13,8 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- PAGE HEADER -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -167,11 +169,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="9dp"
-                app:singleSelection="true">
+                app:singleSelection="true"
+                app:selectionRequired="true">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStudentMonday"
-                    style="@style/Widget.MaterialComponents.Button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="58dp"
                     android:layout_weight="1"
@@ -179,12 +182,13 @@
                     android:insetBottom="0dp"
                     android:text="MON"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
+                    android:textColor="#8491A5"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    app:backgroundTint="#2563EB"
+                    app:backgroundTint="#F5F7FB"
                     app:cornerRadius="12dp"
-                    app:strokeWidth="0dp" />
+                    app:strokeColor="#E5EAF3"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStudentTuesday"
@@ -306,7 +310,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
-                        android:text="Monday Schedule"
+                        android:text="Select a day"
                         android:textColor="#172B4D"
                         android:textSize="18sp"
                         android:textStyle="bold" />

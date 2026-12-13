@@ -4,29 +4,37 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F6FC">
+    android:background="?android:attr/colorBackground">
 
     <FrameLayout
         android:id="@+id/studentFragmentContainer"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="#F3F6FC"
+        android:background="?android:attr/colorBackground"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/studentBottomNavigation" />
+        app:layout_constraintBottom_toTopOf="@id/studentBottomNavigation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/studentBottomNavigation"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:elevation="12dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_navigation_surface"
+        android:elevation="8dp"
         app:itemIconSize="23dp"
-        app:itemTextAppearanceActive="@style/TextAppearance.MaterialComponents.Caption"
-        app:itemTextAppearanceInactive="@style/TextAppearance.MaterialComponents.Caption"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/student_bottom_menu"
         app:itemIconTint="@color/student_nav_color"
         app:itemTextColor="@color/student_nav_color"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:itemTextAppearanceActive="@style/TextAppearance.Material3.LabelMedium"
+        app:itemTextAppearanceInactive="@style/TextAppearance.Material3.LabelSmall"
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/student_bottom_menu"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

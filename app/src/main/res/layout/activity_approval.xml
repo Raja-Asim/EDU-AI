@@ -27,7 +27,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="EDUSMARTAI  /  ADMIN"
+                    android:text="EDUSMARTAI / ADMIN"
                     android:textColor="#55708F"
                     android:textSize="11sp"
                     android:textStyle="bold"
@@ -37,7 +37,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Student Approvals"
+                    android:text="Approval Center"
                     android:textColor="#172B4D"
                     android:textSize="27sp"
                     android:textStyle="bold" />
@@ -46,7 +46,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:text="Review student registration requests"
+                    android:text="Manage registrations and course enrollments"
                     android:textColor="#718096"
                     android:textSize="13sp" />
 
@@ -64,7 +64,7 @@
 
         </LinearLayout>
 
-        <!-- Summary Card -->
+        <!-- Registration Summary -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -76,7 +76,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PENDING APPLICATIONS"
+                android:text="PENDING REGISTRATIONS"
                 android:textColor="#C5D5EB"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -96,38 +96,29 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="Applications waiting for review"
+                android:text="Student registrations waiting for review"
                 android:textColor="#D4DFEE"
                 android:textSize="13sp" />
 
         </LinearLayout>
 
-        <!-- Section Heading -->
+        <!-- Registration Section -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
-            android:text="Registration Requests"
+            android:text="Student Registration Requests"
             android:textColor="#172B4D"
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Review the details before approving a student."
-            android:textColor="#8290A3"
-            android:textSize="13sp" />
-
-        <!-- Search Field -->
         <EditText
             android:id="@+id/etSearchApproval"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="15dp"
             android:background="#FFFFFF"
-            android:hint="Search by name or registration number"
+            android:hint="Search student registrations"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:textColor="#172B4D"
@@ -136,22 +127,108 @@
             android:singleLine="true"
             android:inputType="text" />
 
-        <!-- Application List -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvApprovals"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:nestedScrollingEnabled="false" />
 
-        <!-- Empty State -->
         <TextView
             android:id="@+id/tvEmptyApprovals"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:padding="28dp"
-            android:text="No pending applications"
+            android:padding="24dp"
+            android:text="No pending registration requests"
+            android:textColor="#8290A3"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="28dp"
+            android:background="#DCE4EF" />
+
+        <!-- Enrollment Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Course Enrollment Requests"
+                    android:textColor="#172B4D"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Review student course applications"
+                    android:textColor="#8290A3"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvEnrollmentApprovalCount"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="#E4ECF8"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#2563EB"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Enrollment Search -->
+        <EditText
+            android:id="@+id/etSearchEnrollment"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:background="#FFFFFF"
+            android:hint="Search by student or course"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="#172B4D"
+            android:textColorHint="#98A4B5"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:inputType="text" />
+
+        <!-- Enrollment List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEnrollmentApprovals"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:nestedScrollingEnabled="false" />
+
+        <!-- Enrollment Empty State -->
+        <TextView
+            android:id="@+id/tvEmptyEnrollmentApprovals"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="No pending enrollment requests"
             android:textColor="#8290A3"
             android:textSize="14sp"
             android:visibility="gone" />

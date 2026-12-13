@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Screen spacing -->
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="screen_padding_small">16dp</dimen>
+    <dimen name="screen_padding_large">24dp</dimen>
+
+    <!-- Component spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">20dp</dimen>
+    <dimen name="spacing_xxl">24dp</dimen>
+    <dimen name="spacing_section">28dp</dimen>
+
+    <!-- Card corners -->
+    <dimen name="card_radius">18dp</dimen>
+    <dimen name="card_radius_large">24dp</dimen>
+    <dimen name="button_radius">14dp</dimen>
+    <dimen name="input_radius">14dp</dimen>
+
+    <!-- Component sizes -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="input_height">56dp</dimen>
+    <dimen name="avatar_small">40dp</dimen>
+    <dimen name="avatar_medium">52dp</dimen>
+    <dimen name="avatar_large">76dp</dimen>
+
+</resources>

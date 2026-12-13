@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.edusmart.ai.R;
@@ -19,9 +20,10 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.Locale;
+
 public class StudentProfileFragment extends Fragment {
 
-    private TextView tvStudentProfileInitial;
     private TextView tvStudentProfileName;
     private TextView tvStudentProfileRole;
     private TextView tvStudentProfileFullName;
@@ -31,6 +33,7 @@ public class StudentProfileFragment extends Fragment {
     private TextView tvStudentAccountStatus;
 
     private MaterialButton btnStudentLogout;
+    private MaterialButton btnStudentRefreshProfile;
 
     private FirebaseAuth auth;
     private FirebaseFirestore db;
@@ -56,17 +59,17 @@ public class StudentProfileFragment extends Fragment {
         db = FirebaseFirestore.getInstance();
 
         initializeViews(view);
-        loadStudentProfile();
 
-        btnStudentLogout.setOnClickListener(v -> logoutStudent());
+        btnStudentLogout.setOnClickListener(v -> confirmLogout());
+
+        btnStudentRefreshProfile.setOnClickListener(v -> loadStudentProfile());
+
+        loadStudentProfile();
 
         return view;
     }
 
     private void initializeViews(View view) {
-
-        tvStudentProfileInitial =
-                view.findViewById(R.id.tvStudentProfileInitial);
 
         tvStudentProfileName =
                 view.findViewById(R.id.tvStudentProfileName);
@@ -91,6 +94,9 @@ public class StudentProfileFragment extends Fragment {
 
         btnStudentLogout =
                 view.findViewById(R.id.btnStudentLogout);
+
+        btnStudentRefreshProfile =
+                view.findViewById(R.id.btnStudentRefreshProfile);
     }
 
     private void loadStudentProfile() {
@@ -98,74 +104,132 @@ public class StudentProfileFragment extends Fragment {
         FirebaseUser currentUser = auth.getCurrentUser();
 
         if (currentUser == null) {
+            redirectToLogin();
             return;
         }
 
-        String uid = currentUser.getUid();
+        if (btnStudentRefreshProfile != null) {
+            btnStudentRefreshProfile.setEnabled(false);
+            btnStudentRefreshProfile.setText("Refreshing...");
+        }
+
+        String email = currentUser.getEmail();
 
         tvStudentProfileEmail.setText(
-                currentUser.getEmail() != null
-                        ? currentUser.getEmail()
+                email != null && !email.trim().isEmpty()
+                        ? email
                         : "Not available"
         );
+
+        String uid = currentUser.getUid();
 
         db.collection("users")
                 .document(uid)
                 .get()
                 .addOnSuccessListener(document -> {
 
-                    if (!isAdded()) return;
+                    if (!isAdded() || getView() == null) {
+                        return;
+                    }
+
+                    setRefreshButtonEnabled(true);
+
+                    if (!document.exists()) {
+                        Toast.makeText(
+                                requireContext(),
+                                "Student profile not found.",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                        return;
+                    }
 
                     String fullName = document.getString("fullName");
-                    String studentId = document.getString("studentId");
+                    String registrationNumber =
+                            document.getString("registrationNumber");
                     String department = document.getString("department");
                     String status = document.getString("status");
 
-                    if (fullName == null || fullName.trim().isEmpty()) {
-                        fullName = "Student";
-                    }
+                    fullName = getSafeValue(fullName, "Student");
 
                     tvStudentProfileName.setText(fullName);
                     tvStudentProfileFullName.setText(fullName);
-
-                    tvStudentProfileInitial.setText(
-                            fullName.substring(0, 1).toUpperCase()
-                    );
-
-                    tvStudentProfileRole.setText("Student");
+                    tvStudentProfileRole.setText("University Student");
 
                     tvStudentProfileStudentId.setText(
-                            studentId != null && !studentId.isEmpty()
-                                    ? studentId
-                                    : "Not available"
+                            getSafeValue(registrationNumber, "Not available")
                     );
 
                     tvStudentProfileDepartment.setText(
-                            department != null && !department.isEmpty()
-                                    ? department
-                                    : "Not available"
+                            getSafeValue(department, "Not available")
                     );
 
                     tvStudentAccountStatus.setText(
-                            status != null
-                                    ? status.toUpperCase()
-                                    : "UNKNOWN"
+                            getSafeValue(status, "Unknown")
+                                    .toUpperCase(Locale.ROOT)
                     );
                 })
-                .addOnFailureListener(e -> {
-                    if (isAdded()) {
-                        Toast.makeText(
-                                requireContext(),
-                                "Unable to load profile.",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                .addOnFailureListener(error -> {
+
+                    if (!isAdded() || getView() == null) {
+                        return;
                     }
+
+                    setRefreshButtonEnabled(true);
+
+                    Toast.makeText(
+                            requireContext(),
+                            "Unable to load profile. Please try again.",
+                            Toast.LENGTH_SHORT
+                    ).show();
                 });
+    }
+
+    private String getSafeValue(String value, String fallback) {
+
+        if (value == null || value.trim().isEmpty()) {
+            return fallback;
+        }
+
+        return value.trim();
+    }
+
+    private void setRefreshButtonEnabled(boolean enabled) {
+
+        if (btnStudentRefreshProfile == null) {
+            return;
+        }
+
+        btnStudentRefreshProfile.setEnabled(enabled);
+        btnStudentRefreshProfile.setText(
+                enabled ? "Refresh Profile" : "Refreshing..."
+        );
+    }
+
+    private void confirmLogout() {
+
+        if (!isAdded()) {
+            return;
+        }
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to logout from your student account?")
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .setPositiveButton("Logout", (dialog, which) -> logoutStudent())
+                .show();
     }
 
     private void logoutStudent() {
 
         auth.signOut();
+        redirectToLogin();
+    }
+
+    private void redirectToLogin() {
+
+        if (!isAdded()) {
+            return;
+        }
 
         Intent intent = new Intent(
                 requireActivity(),

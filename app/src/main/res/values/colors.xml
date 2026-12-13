@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Existing compatibility colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="blue_primary">#2563EB</color>
+
+    <!-- EduSmartAI Brand -->
+    <color name="brand_navy">#101B35</color>
+    <color name="brand_navy_light">#172B4D</color>
+    <color name="brand_blue">#2563EB</color>
+    <color name="brand_blue_dark">#1D4ED8</color>
+    <color name="brand_cyan">#06B6D4</color>
+    <color name="brand_purple">#7C3AED</color>
+
+    <!-- Light Theme -->
+    <color name="light_background">#F3F7FF</color>
+    <color name="light_surface">#FFFFFFFF</color>
+    <color name="light_surface_variant">#EAF0FA</color>
+    <color name="light_text_primary">#172B4D</color>
+    <color name="light_text_secondary">#64748B</color>
+    <color name="light_border">#E2E8F0</color>
+
+    <!-- Dark Theme -->
+    <color name="dark_background">#0B1220</color>
+    <color name="dark_surface">#111C30</color>
+    <color name="dark_surface_variant">#1B2942</color>
+    <color name="dark_text_primary">#F1F5F9</color>
+    <color name="dark_text_secondary">#A8B6CC</color>
+    <color name="dark_border">#293A55</color>
+
+    <!-- Status Colors -->
+    <color name="status_success">#16A34A</color>
+    <color name="status_warning">#D97706</color>
+    <color name="status_error">#DC2626</color>
+    <color name="status_info">#0891B2</color>
+
 </resources>

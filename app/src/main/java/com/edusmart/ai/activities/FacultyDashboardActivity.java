@@ -3,7 +3,9 @@ package com.edusmart.ai.activities;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
 
 import com.edusmart.ai.R;
@@ -65,6 +67,51 @@ public class FacultyDashboardActivity extends AppCompatActivity {
 
             return false;
         });
+
+        setupBackNavigation();
+    }
+
+    private void setupBackNavigation() {
+
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        int selectedItem =
+                                bottomNavigation.getSelectedItemId();
+
+                        if (selectedItem != R.id.nav_faculty_home) {
+
+                            bottomNavigation.setSelectedItemId(
+                                    R.id.nav_faculty_home
+                            );
+
+                        } else {
+
+                            new AlertDialog.Builder(
+                                    FacultyDashboardActivity.this
+                            )
+                                    .setTitle("Exit EduSmartAI")
+                                    .setMessage(
+                                            "Are you sure you want to exit the app?"
+                                    )
+                                    .setNegativeButton(
+                                            "Cancel",
+                                            (dialog, which) -> dialog.dismiss()
+                                    )
+                                    .setPositiveButton(
+                                            "Exit",
+                                            (dialog, which) -> finishAffinity()
+                                    )
+                                    .setCancelable(true)
+                                    .show();
+                        }
+                    }
+                }
+        );
     }
 
     private void loadFragment(@NonNull Fragment fragment) {

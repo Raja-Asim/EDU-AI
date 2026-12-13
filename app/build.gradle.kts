@@ -52,4 +52,13 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-storage")
+    // Firebase AI Logic - Gemini
+    implementation("com.google.firebase:firebase-ai")
+
+// Firebase App Check - Development
+    implementation("com.google.firebase:firebase-appcheck-debug")
+
+// Required for Firebase AI Logic Java operations
+    implementation("com.google.guava:guava:31.0.1-android")
+    implementation("org.reactivestreams:reactive-streams:1.0.4")
 }

@@ -23,12 +23,11 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Calendar;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.Calendar;
 
 public class StudentTimetableFragment extends Fragment {
 
@@ -52,7 +51,7 @@ public class StudentTimetableFragment extends Fragment {
     private ListenerRegistration timetableListener;
 
     private String studentDepartment = "";
-    private String selectedDay = "Monday";
+    private String selectedDay = "";
 
     public StudentTimetableFragment() {
         // Required empty public constructor.
@@ -77,7 +76,6 @@ public class StudentTimetableFragment extends Fragment {
         initializeViews(view);
         setupRecyclerView();
         setupDaySelector();
-
         selectCurrentDay();
 
         loadStudentDepartment();
@@ -115,9 +113,7 @@ public class StudentTimetableFragment extends Fragment {
         );
 
         rvStudentTimetable.setAdapter(timetableAdapter);
-
         rvStudentTimetable.setNestedScrollingEnabled(false);
-
         rvStudentTimetable.setHasFixedSize(false);
     }
 
@@ -154,8 +150,55 @@ public class StudentTimetableFragment extends Fragment {
 
     private void updateSelectedDay() {
 
-        tvStudentSelectedDay.setText(
-                selectedDay + " Schedule"
+        if (tvStudentSelectedDay != null) {
+            if (selectedDay == null || selectedDay.isEmpty()) {
+                tvStudentSelectedDay.setText("Select a day");
+            } else {
+                tvStudentSelectedDay.setText(
+                        selectedDay + " Schedule"
+                );
+            }
+        }
+    }
+
+    private void selectCurrentDay() {
+
+        Calendar calendar = Calendar.getInstance();
+
+        int day = calendar.get(Calendar.DAY_OF_WEEK);
+
+        int buttonId;
+
+        switch (day) {
+
+            case Calendar.MONDAY:
+                buttonId = R.id.btnStudentMonday;
+                break;
+
+            case Calendar.TUESDAY:
+                buttonId = R.id.btnStudentTuesday;
+                break;
+
+            case Calendar.WEDNESDAY:
+                buttonId = R.id.btnStudentWednesday;
+                break;
+
+            case Calendar.THURSDAY:
+                buttonId = R.id.btnStudentThursday;
+                break;
+
+            case Calendar.FRIDAY:
+                buttonId = R.id.btnStudentFriday;
+                break;
+
+            default:
+                // Weekend fallback.
+                buttonId = R.id.btnStudentMonday;
+                break;
+        }
+
+        studentDayToggleGroup.post(() ->
+                studentDayToggleGroup.check(buttonId)
         );
     }
 
@@ -164,7 +207,6 @@ public class StudentTimetableFragment extends Fragment {
         if (auth.getCurrentUser() == null) {
 
             showError("Please log in again.");
-
             return;
         }
 
@@ -182,7 +224,6 @@ public class StudentTimetableFragment extends Fragment {
                     if (!document.exists()) {
 
                         showError("Student profile not found.");
-
                         return;
                     }
 
@@ -264,17 +305,17 @@ public class StudentTimetableFragment extends Fragment {
 
                             allTimetableList.add(timetable);
 
-                            if (timetable.getCourseId() != null
-                                    && !timetable.getCourseId().trim().isEmpty()) {
+                            String courseId = timetable.getCourseId();
 
-                                uniqueCourses.add(
-                                        timetable.getCourseId()
-                                );
+                            if (courseId != null
+                                    && !courseId.trim().isEmpty()) {
+
+                                uniqueCourses.add(courseId.trim());
                             }
                         }
                     }
 
-                    // Count all scheduled classes.
+                    // Count all weekly classes.
                     tvStudentWeeklyClasses.setText(
                             String.valueOf(allTimetableList.size())
                     );
@@ -290,7 +331,7 @@ public class StudentTimetableFragment extends Fragment {
 
     private void filterTimetableByDay() {
 
-        if (!isAdded()) {
+        if (!isAdded() || timetableAdapter == null) {
             return;
         }
 
@@ -299,23 +340,30 @@ public class StudentTimetableFragment extends Fragment {
 
         for (StudentTimetable timetable : allTimetableList) {
 
-            if (selectedDay.equalsIgnoreCase(
-                    timetable.getDay() == null
-                            ? ""
-                            : timetable.getDay()
+            String timetableDay = timetable.getDay();
+
+            if (timetableDay != null
+                    && selectedDay.equalsIgnoreCase(
+                    timetableDay.trim()
             )) {
 
                 filteredList.add(timetable);
             }
         }
 
-        // Sort classes by their starting time.
-        Collections.sort(
-                filteredList,
+        // Sort classes by starting time.
+        filteredList.sort(
                 Comparator.comparing(
-                        timetable -> timetable.getStartTime() == null
-                                ? ""
-                                : timetable.getStartTime()
+                        timetable -> {
+
+                            String time = timetable.getStartTime();
+
+                            if (time == null || time.trim().isEmpty()) {
+                                return "99:99";
+                            }
+
+                            return time.trim();
+                        }
                 )
         );
 
@@ -325,54 +373,20 @@ public class StudentTimetableFragment extends Fragment {
 
             rvStudentTimetable.setVisibility(View.GONE);
 
-            cardStudentTimetableEmpty.setVisibility(View.VISIBLE);
+            cardStudentTimetableEmpty.setVisibility(
+                    View.VISIBLE
+            );
 
         } else {
 
-            cardStudentTimetableEmpty.setVisibility(View.GONE);
+            cardStudentTimetableEmpty.setVisibility(
+                    View.GONE
+            );
 
-            rvStudentTimetable.setVisibility(View.VISIBLE);
+            rvStudentTimetable.setVisibility(
+                    View.VISIBLE
+            );
         }
-    }
-    private void selectCurrentDay() {
-
-        Calendar calendar = Calendar.getInstance();
-
-        int day = calendar.get(Calendar.DAY_OF_WEEK);
-
-        int buttonId;
-
-        switch (day) {
-
-            case Calendar.MONDAY:
-                buttonId = R.id.btnStudentMonday;
-                break;
-
-            case Calendar.TUESDAY:
-                buttonId = R.id.btnStudentTuesday;
-                break;
-
-            case Calendar.WEDNESDAY:
-                buttonId = R.id.btnStudentWednesday;
-                break;
-
-            case Calendar.THURSDAY:
-                buttonId = R.id.btnStudentThursday;
-                break;
-
-            case Calendar.FRIDAY:
-                buttonId = R.id.btnStudentFriday;
-                break;
-
-            default:
-                // Weekend: keep Monday selected as the default.
-                buttonId = R.id.btnStudentMonday;
-                break;
-        }
-
-        studentDayToggleGroup.post(() -> {
-            studentDayToggleGroup.check(buttonId);
-        });
     }
 
     private void showError(String message) {
@@ -387,11 +401,21 @@ public class StudentTimetableFragment extends Fragment {
             timetableAdapter.setTimetableList(allTimetableList);
         }
 
-        tvStudentWeeklyClasses.setText("0");
-        tvStudentTimetableCourses.setText("0");
+        if (tvStudentWeeklyClasses != null) {
+            tvStudentWeeklyClasses.setText("0");
+        }
 
-        rvStudentTimetable.setVisibility(View.GONE);
-        cardStudentTimetableEmpty.setVisibility(View.VISIBLE);
+        if (tvStudentTimetableCourses != null) {
+            tvStudentTimetableCourses.setText("0");
+        }
+
+        if (rvStudentTimetable != null) {
+            rvStudentTimetable.setVisibility(View.GONE);
+        }
+
+        if (cardStudentTimetableEmpty != null) {
+            cardStudentTimetableEmpty.setVisibility(View.VISIBLE);
+        }
 
         Toast.makeText(
                 requireContext(),
@@ -407,6 +431,8 @@ public class StudentTimetableFragment extends Fragment {
             timetableListener.remove();
             timetableListener = null;
         }
+
+        timetableAdapter = null;
 
         super.onDestroyView();
     }

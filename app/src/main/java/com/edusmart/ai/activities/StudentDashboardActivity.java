@@ -5,6 +5,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AlertDialog;
+import androidx.activity.OnBackPressedCallback;
 
 import com.edusmart.ai.R;
 import com.edusmart.ai.fragments.student.StudentHomeFragment;
@@ -23,6 +25,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_student_dashboard);
+
 
         studentBottomNavigation =
                 findViewById(R.id.studentBottomNavigation);
@@ -65,6 +68,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
                     R.id.nav_student_home
             );
         }
+        setupBackNavigation();
     }
 
     private void loadFragment(@NonNull Fragment fragment) {
@@ -76,5 +80,43 @@ public class StudentDashboardActivity extends AppCompatActivity {
                         fragment
                 )
                 .commit();
+    }
+    private void setupBackNavigation() {
+
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        BottomNavigationView bottomNavigation =
+                                findViewById(R.id.studentBottomNavigation);
+
+                        int selectedItem =
+                                bottomNavigation.getSelectedItemId();
+
+                        // If not on Home, navigate to Home first
+                        if (selectedItem != R.id.nav_student_home) {
+
+                            bottomNavigation.setSelectedItemId(
+                                    R.id.nav_student_home
+                            );
+
+                        } else {
+
+                            // Already on Home: ask before exiting
+                            new AlertDialog.Builder(StudentDashboardActivity.this)
+                                    .setTitle("Exit EduSmartAI")
+                                    .setMessage("Are you sure you want to exit the app?")
+                                    .setNegativeButton("Cancel", (dialog, which) ->
+                                            dialog.dismiss())
+                                    .setPositiveButton("Exit", (dialog, which) ->
+                                            finishAffinity())
+                                    .setCancelable(true)
+                                    .show();
+                        }
+                    }
+                }
+        );
     }
 }

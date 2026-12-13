@@ -3,8 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F6FC"
-    android:fillViewport="true">
+    android:background="?attr/colorSurface"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,62 +13,108 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- Page Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="STUDENT WORKSPACE"
-            android:textColor="#2563EB"
+            android:textColor="?attr/colorPrimary"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:letterSpacing="0.12" />
+            android:letterSpacing="0.14"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="7dp"
             android:text="My Assignments"
-            android:textColor="#172B4D"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="27sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Track your coursework, deadlines and submissions."
-            android:textColor="#8491A5"
-            android:textSize="13sp" />
+            android:layout_marginTop="6dp"
+            android:text="Manage your coursework, deadlines and submissions."
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="13sp"/>
 
+        <!-- Assignment Overview -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            app:cardBackgroundColor="#172B4D"
-            app:cardCornerRadius="18dp"
+            android:layout_marginTop="23dp"
+            app:cardBackgroundColor="#101B35"
+            app:cardCornerRadius="22dp"
             app:cardElevation="3dp"
-            app:strokeWidth="0dp">
+            app:strokeColor="#263C60"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ASSIGNMENT OVERVIEW"
-                    android:textColor="#B9C9E2"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                android:padding="21dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="17dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ACADEMIC OVERVIEW"
+                            android:textColor="#B9C9E2"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.13"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Your learning progress"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_ai_accent"
+                        android:gravity="center"
+                        android:text="A"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="19dp"
+                    android:layout_marginBottom="17dp"
+                    android:background="#354765"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Total -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -80,24 +127,25 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="#FFFFFF"
-                            android:textSize="30sp"
-                            android:textStyle="bold" />
+                            android:textSize="32sp"
+                            android:textStyle="bold"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
                             android:text="Total Assignments"
-                            android:textColor="#D5E1F2"
-                            android:textSize="12sp" />
+                            android:textColor="#C5D3E8"
+                            android:textSize="11sp"/>
 
                     </LinearLayout>
 
                     <View
                         android:layout_width="1dp"
                         android:layout_height="48dp"
-                        android:background="#526985" />
+                        android:background="#526985"/>
 
+                    <!-- Pending -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -111,16 +159,16 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="#FBBF65"
-                            android:textSize="30sp"
-                            android:textStyle="bold" />
+                            android:textSize="32sp"
+                            android:textStyle="bold"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
                             android:text="Pending Tasks"
-                            android:textColor="#D5E1F2"
-                            android:textSize="12sp" />
+                            android:textColor="#C5D3E8"
+                            android:textSize="11sp"/>
 
                     </LinearLayout>
 
@@ -130,23 +178,24 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Search Section -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
+            android:layout_marginTop="27dp"
             android:text="Find Assignment"
-            android:textColor="#172B4D"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="17sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"/>
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="56dp"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="13dp"
-            app:cardElevation="1dp"
-            app:strokeColor="#E5EAF2"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="15dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/colorOutlineVariant"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -154,67 +203,90 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="15dp"
-                android:paddingEnd="15dp">
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
 
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@android:drawable/ic_menu_search"
                     android:contentDescription="Search assignments"
-                    app:tint="#8491A5" />
+                    app:tint="?attr/colorOnSurfaceVariant"/>
 
                 <EditText
                     android:id="@+id/etStudentAssignmentSearch"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="11dp"
+                    android:layout_weight="1"
                     android:background="@android:color/transparent"
                     android:hint="Search assignments or courses"
                     android:singleLine="true"
-                    android:textColor="#172B4D"
-                    android:textColorHint="#9AA6B8"
-                    android:textSize="13sp" />
+                    android:inputType="text"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp"/>
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Assignment List Heading -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
+            android:layout_marginTop="27dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="All Assignments"
-                android:textColor="#172B4D"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="All Assignments"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Your published coursework"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp"/>
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvStudentAssignmentResults"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_badge"
+                android:paddingHorizontal="11dp"
+                android:paddingVertical="7dp"
                 android:text="0 assignments"
-                android:textColor="#8491A5"
-                android:textSize="12sp" />
+                android:textColor="#2563EB"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
 
         </LinearLayout>
 
+        <!-- Empty State -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardStudentAssignmentsEmpty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="16dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="19dp"
             app:cardElevation="1dp"
-            app:strokeColor="#E8EDF5"
+            app:strokeColor="?attr/colorOutlineVariant"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -222,48 +294,53 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="28dp">
+                android:padding="30dp">
 
-                <ImageView
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:src="@android:drawable/ic_menu_edit"
-                    android:contentDescription="Assignments"
-                    app:tint="#8BA8D8" />
+                <TextView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_ai_accent"
+                    android:gravity="center"
+                    android:text="A"
+                    android:textColor="#FFFFFF"
+                    android:textSize="27sp"
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
+                    android:layout_marginTop="17dp"
                     android:text="No Assignments Yet"
-                    android:textColor="#172B4D"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
+                    android:layout_marginTop="8dp"
                     android:gravity="center"
-                    android:text="Your faculty's published assignments will appear here."
-                    android:textColor="#8491A5"
-                    android:textSize="12sp" />
+                    android:lineSpacingExtra="3dp"
+                    android:text="Your faculty's published assignments will appear here. Check back when new coursework is available."
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp"/>
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Assignment RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvStudentAssignments"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="13dp"
             android:nestedScrollingEnabled="false"
-            android:visibility="gone" />
+            android:visibility="gone"/>
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="20dp" />
+            android:layout_height="24dp"/>
 
     </LinearLayout>
 

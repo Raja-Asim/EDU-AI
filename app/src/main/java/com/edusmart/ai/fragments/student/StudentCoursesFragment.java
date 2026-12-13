@@ -20,13 +20,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.edusmart.ai.R;
 import com.edusmart.ai.adapters.StudentCourseAdapter;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class StudentCoursesFragment extends Fragment {
 
@@ -41,13 +45,21 @@ public class StudentCoursesFragment extends Fragment {
 
     private StudentCourseAdapter adapter;
 
+    private String studentId;
+    private String studentName;
+    private String studentDepartment;
+
     private final List<DocumentSnapshot> allCourses =
             new ArrayList<>();
 
     private final List<DocumentSnapshot> filteredCourses =
             new ArrayList<>();
 
+    private final Map<String, String> enrollmentStatuses =
+            new HashMap<>();
+
     private ListenerRegistration courseListener;
+    private ListenerRegistration enrollmentListener;
 
     public StudentCoursesFragment() {
         // Required empty public constructor
@@ -78,11 +90,17 @@ public class StudentCoursesFragment extends Fragment {
         adapter = new StudentCourseAdapter(filteredCourses);
         rvStudentCourses.setAdapter(adapter);
 
+        adapter.setOnEnrollClickListener(this::requestEnrollment);
+
         setupSearch();
         loadStudentDepartment();
 
         return view;
     }
+
+    // ==========================================
+    // INITIALIZE VIEWS
+    // ==========================================
 
     private void initializeViews(View view) {
 
@@ -103,27 +121,21 @@ public class StudentCoursesFragment extends Fragment {
     }
 
     // ==========================================
-    // LOAD STUDENT DEPARTMENT
+    // LOAD STUDENT PROFILE
     // ==========================================
 
     private void loadStudentDepartment() {
 
         if (auth.getCurrentUser() == null) {
             showEmptyState();
-
-            Toast.makeText(
-                    requireContext(),
-                    "Please log in again.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            showMessage("Please log in again.");
             return;
         }
 
-        String uid = auth.getCurrentUser().getUid();
+        studentId = auth.getCurrentUser().getUid();
 
         db.collection("users")
-                .document(uid)
+                .document(studentId)
                 .get()
                 .addOnSuccessListener(document -> {
 
@@ -131,34 +143,35 @@ public class StudentCoursesFragment extends Fragment {
 
                     if (!document.exists()) {
                         showEmptyState();
-
-                        Toast.makeText(
-                                requireContext(),
-                                "Student profile not found.",
-                                Toast.LENGTH_SHORT
-                        ).show();
-
+                        showMessage("Student profile not found.");
                         return;
                     }
 
-                    String department =
+                    studentName = document.getString("fullName");
+                    studentDepartment =
                             document.getString("department");
 
-                    if (department == null ||
-                            department.trim().isEmpty()) {
+                    if (studentName == null ||
+                            studentName.trim().isEmpty()) {
+                        studentName = "Student";
+                    }
+
+                    if (studentDepartment == null ||
+                            studentDepartment.trim().isEmpty()) {
 
                         showEmptyState();
 
-                        Toast.makeText(
-                                requireContext(),
-                                "Your department is not set in your profile.",
-                                Toast.LENGTH_LONG
-                        ).show();
+                        showMessage(
+                                "Your department is not set in your profile."
+                        );
 
                         return;
                     }
 
-                    loadDepartmentCourses(department.trim());
+                    studentDepartment = studentDepartment.trim();
+
+                    loadEnrollmentStatuses();
+                    loadDepartmentCourses(studentDepartment);
                 })
                 .addOnFailureListener(error -> {
 
@@ -166,12 +179,65 @@ public class StudentCoursesFragment extends Fragment {
 
                     showEmptyState();
 
-                    Toast.makeText(
-                            requireContext(),
+                    showMessage(
                             "Unable to load student profile: "
-                                    + error.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
+                                    + error.getMessage()
+                    );
+                });
+    }
+
+    // ==========================================
+    // LOAD ENROLLMENT REQUESTS
+    // ==========================================
+
+    private void loadEnrollmentStatuses() {
+
+        if (enrollmentListener != null) {
+            enrollmentListener.remove();
+        }
+
+        enrollmentListener = db.collection("enrollments")
+                .whereEqualTo("studentId", studentId)
+                .addSnapshotListener((snapshot, error) -> {
+
+                    if (!isAdded()) return;
+
+                    if (error != null) {
+                        showMessage(
+                                "Unable to load enrollment records: "
+                                        + error.getMessage()
+                        );
+                        return;
+                    }
+
+                    enrollmentStatuses.clear();
+
+                    if (snapshot != null) {
+
+                        for (DocumentSnapshot enrollment :
+                                snapshot.getDocuments()) {
+
+                            String courseId =
+                                    enrollment.getString("courseId");
+
+                            String status =
+                                    enrollment.getString("status");
+
+                            if (courseId != null && status != null) {
+
+                                enrollmentStatuses.put(
+                                        courseId,
+                                        status.toLowerCase(Locale.ROOT)
+                                );
+                            }
+                        }
+                    }
+
+                    if (adapter != null) {
+                        adapter.setEnrollmentStatuses(
+                                enrollmentStatuses
+                        );
+                    }
                 });
     }
 
@@ -196,12 +262,10 @@ public class StudentCoursesFragment extends Fragment {
 
                         showEmptyState();
 
-                        Toast.makeText(
-                                requireContext(),
+                        showMessage(
                                 "Unable to load courses: "
-                                        + error.getMessage(),
-                                Toast.LENGTH_LONG
-                        ).show();
+                                        + error.getMessage()
+                        );
 
                         return;
                     }
@@ -209,15 +273,183 @@ public class StudentCoursesFragment extends Fragment {
                     allCourses.clear();
 
                     if (snapshot != null) {
-                        allCourses.addAll(
-                                snapshot.getDocuments()
-                        );
+                        allCourses.addAll(snapshot.getDocuments());
                     }
 
                     filterCourses(
-                            etStudentCourseSearch
-                                    .getText()
-                                    .toString()
+                            etStudentCourseSearch.getText().toString()
+                    );
+                });
+    }
+
+    // ==========================================
+    // SUBMIT ENROLLMENT REQUEST
+    // ==========================================
+
+    private void requestEnrollment(DocumentSnapshot course) {
+
+        if (studentId == null ||
+                studentName == null ||
+                studentDepartment == null ||
+                course == null) {
+
+            showMessage("Student information is not available.");
+            return;
+        }
+
+        String courseId = course.getId();
+        String courseName = course.getString("courseName");
+        String courseCode = course.getString("courseCode");
+        String courseDepartment = course.getString("department");
+
+        String existingStatus = enrollmentStatuses.get(courseId);
+
+        // Prevent duplicate or unnecessary requests.
+        if (existingStatus != null &&
+                !existingStatus.equalsIgnoreCase("rejected")) {
+            return;
+        }
+
+        if (courseName == null ||
+                courseCode == null ||
+                !studentDepartment.equals(courseDepartment)) {
+
+            showMessage(
+                    "You can only enroll in courses from your department."
+            );
+            return;
+        }
+
+        adapter.setCourseProcessing(courseId, true);
+
+        String enrollmentId = studentId + "_" + courseId;
+
+        DocumentReference enrollmentRef = db.collection("enrollments")
+                .document(enrollmentId);
+
+        enrollmentRef.get()
+                .addOnSuccessListener(document -> {
+
+                    if (!isAdded()) return;
+
+                    if (document.exists()) {
+
+                        String status = document.getString("status");
+
+                        if ("pending".equalsIgnoreCase(status)) {
+
+                            adapter.setCourseProcessing(courseId, false);
+
+                            showMessage(
+                                    "Your enrollment request is already pending."
+                            );
+                            return;
+                        }
+
+                        if ("approved".equalsIgnoreCase(status)) {
+
+                            adapter.setCourseProcessing(courseId, false);
+
+                            showMessage(
+                                    "You are already enrolled in this course."
+                            );
+                            return;
+                        }
+
+                        if ("rejected".equalsIgnoreCase(status)) {
+
+                            enrollmentRef.update(
+                                            "status", "pending",
+                                            "enrolledAt",
+                                            FieldValue.serverTimestamp()
+                                    )
+                                    .addOnSuccessListener(unused -> {
+
+                                        if (!isAdded()) return;
+
+                                        adapter.setCourseProcessing(
+                                                courseId,
+                                                false
+                                        );
+
+                                        showMessage(
+                                                "Your enrollment request has been submitted again."
+                                        );
+                                    })
+                                    .addOnFailureListener(e -> {
+
+                                        if (!isAdded()) return;
+
+                                        adapter.setCourseProcessing(
+                                                courseId,
+                                                false
+                                        );
+
+                                        showMessage(
+                                                "Could not submit request: "
+                                                        + e.getMessage()
+                                        );
+                                    });
+
+                            return;
+                        }
+                    }
+
+                    // Create a new enrollment request.
+
+                    Map<String, Object> enrollmentData =
+                            new HashMap<>();
+
+                    enrollmentData.put("studentId", studentId);
+                    enrollmentData.put("studentName", studentName);
+                    enrollmentData.put("courseId", courseId);
+                    enrollmentData.put("courseName", courseName);
+                    enrollmentData.put("courseCode", courseCode);
+                    enrollmentData.put("department", studentDepartment);
+                    enrollmentData.put("status", "pending");
+                    enrollmentData.put(
+                            "enrolledAt",
+                            FieldValue.serverTimestamp()
+                    );
+
+                    enrollmentRef.set(enrollmentData)
+                            .addOnSuccessListener(unused -> {
+
+                                if (!isAdded()) return;
+
+                                adapter.setCourseProcessing(
+                                        courseId,
+                                        false
+                                );
+
+                                showMessage(
+                                        "Enrollment request submitted successfully."
+                                );
+                            })
+                            .addOnFailureListener(e -> {
+
+                                if (!isAdded()) return;
+
+                                adapter.setCourseProcessing(
+                                        courseId,
+                                        false
+                                );
+
+                                showMessage(
+                                        "Could not submit request: "
+                                                + e.getMessage()
+                                );
+                            });
+                })
+                .addOnFailureListener(e -> {
+
+                    if (!isAdded()) return;
+
+                    adapter.setCourseProcessing(courseId, false);
+
+                    showMessage(
+                            "Could not check enrollment: "
+                                    + e.getMessage()
                     );
                 });
     }
@@ -266,25 +498,17 @@ public class StudentCoursesFragment extends Fragment {
 
         for (DocumentSnapshot course : allCourses) {
 
-            String courseName =
-                    course.getString("courseName");
-
-            String courseCode =
-                    course.getString("courseCode");
-
-            String department =
-                    course.getString("department");
+            String courseName = course.getString("courseName");
+            String courseCode = course.getString("courseCode");
+            String department = course.getString("department");
 
             boolean matches = search.isEmpty()
                     || (courseName != null &&
-                    courseName.toLowerCase(Locale.ROOT)
-                            .contains(search))
+                    courseName.toLowerCase(Locale.ROOT).contains(search))
                     || (courseCode != null &&
-                    courseCode.toLowerCase(Locale.ROOT)
-                            .contains(search))
+                    courseCode.toLowerCase(Locale.ROOT).contains(search))
                     || (department != null &&
-                    department.toLowerCase(Locale.ROOT)
-                            .contains(search));
+                    department.toLowerCase(Locale.ROOT).contains(search));
 
             if (matches) {
                 filteredCourses.add(course);
@@ -351,6 +575,17 @@ public class StudentCoursesFragment extends Fragment {
         }
     }
 
+    private void showMessage(String message) {
+
+        if (isAdded()) {
+            Toast.makeText(
+                    requireContext(),
+                    message,
+                    Toast.LENGTH_LONG
+            ).show();
+        }
+    }
+
     // ==========================================
     // CLEANUP
     // ==========================================
@@ -361,6 +596,11 @@ public class StudentCoursesFragment extends Fragment {
         if (courseListener != null) {
             courseListener.remove();
             courseListener = null;
+        }
+
+        if (enrollmentListener != null) {
+            enrollmentListener.remove();
+            enrollmentListener = null;
         }
 
         super.onDestroyView();
