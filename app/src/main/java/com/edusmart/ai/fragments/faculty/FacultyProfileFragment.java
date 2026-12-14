@@ -19,11 +19,13 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+
 public class FacultyProfileFragment extends Fragment {
 
     private TextView tvFacultyProfileInitial;
     private TextView tvFacultyProfileName;
     private TextView tvFacultyProfileRole;
+
     private TextView tvProfileFullName;
     private TextView tvProfileEmail;
     private TextView tvProfileFacultyId;

@@ -77,11 +77,11 @@
                 android:layout_height="wrap_content"
                 android:text="Register using your university details"
                 android:textSize="14sp"
-                android:textColor="#78869B"
+                android:textColor="#718096"
                 android:layout_marginTop="7dp"
                 android:layout_marginBottom="24dp" />
 
-            <!-- Full Name -->
+            <!-- FULL NAME -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -96,7 +96,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Enter your full name"
                 app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
+                app:boxStrokeColor="#2563EB"
+                app:hintTextColor="#718096"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
@@ -108,10 +109,14 @@
                     android:layout_height="wrap_content"
                     android:inputType="textPersonName"
                     android:singleLine="true"
-                    android:padding="14dp" />
+                    android:padding="14dp"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#718096"
+                    android:textSize="15sp" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Registration Number -->
+            <!-- REGISTRATION NUMBER -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -127,7 +132,8 @@
                 android:layout_height="wrap_content"
                 android:hint="University registration number"
                 app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
+                app:boxStrokeColor="#2563EB"
+                app:hintTextColor="#718096"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
@@ -139,10 +145,14 @@
                     android:layout_height="wrap_content"
                     android:inputType="text"
                     android:singleLine="true"
-                    android:padding="14dp" />
+                    android:padding="14dp"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#718096"
+                    android:textSize="15sp" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Department -->
+            <!-- DEPARTMENT -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -159,7 +169,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Select your department"
-                app:boxStrokeColor="#B8C7DD"
+                app:boxStrokeColor="#2563EB"
+                app:hintTextColor="#718096"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
@@ -171,11 +182,14 @@
                     android:layout_height="wrap_content"
                     android:inputType="none"
                     android:padding="14dp"
-                    android:singleLine="true" />
+                    android:singleLine="true"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#718096"
+                    android:textSize="15sp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Email -->
+            <!-- EMAIL -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -191,7 +205,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Enter your email address"
                 app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
+                app:boxStrokeColor="#2563EB"
+                app:hintTextColor="#718096"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
@@ -203,10 +218,14 @@
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
-                    android:padding="14dp" />
+                    android:padding="14dp"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#718096"
+                    android:textSize="15sp" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Create Password -->
+            <!-- CREATE PASSWORD -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -222,7 +241,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Create a password"
                 app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
+                app:boxStrokeColor="#2563EB"
+                app:hintTextColor="#718096"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
@@ -235,10 +255,13 @@
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
                     android:singleLine="true"
-                    android:padding="14dp" />
+                    android:padding="14dp"
+                    android:textColor="#172B4D"
+                    android:textSize="15sp" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Confirm Password -->
+            <!-- CONFIRM PASSWORD -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -254,7 +277,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Confirm your password"
                 app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
+                app:boxStrokeColor="#2563EB"
+                app:hintTextColor="#718096"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
@@ -267,10 +291,13 @@
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
                     android:singleLine="true"
-                    android:padding="14dp" />
+                    android:padding="14dp"
+                    android:textColor="#172B4D"
+                    android:textSize="15sp" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Register -->
+            <!-- REGISTER -->
             <Button
                 android:id="@+id/btnRegister"
                 android:layout_width="match_parent"
@@ -282,7 +309,7 @@
                 android:backgroundTint="#2457C5"
                 android:layout_marginTop="27dp" />
 
-            <!-- Back to Login -->
+            <!-- BACK TO LOGIN -->
             <TextView
                 android:id="@+id/tvBackToLogin"
                 android:layout_width="match_parent"
@@ -308,4 +335,5 @@
             android:padding="20dp" />
 
     </LinearLayout>
+
 </ScrollView>

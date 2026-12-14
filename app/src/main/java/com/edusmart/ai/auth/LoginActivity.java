@@ -14,14 +14,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.edusmart.ai.R;
 import com.edusmart.ai.activities.AdminDashboardActivity;
 import com.edusmart.ai.activities.FacultyDashboardActivity;
+import com.edusmart.ai.activities.StudentDashboardActivity;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.Map;
-import com.edusmart.ai.activities.StudentDashboardActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -276,15 +278,16 @@ public class LoginActivity extends AppCompatActivity {
                     "Your registration was rejected. Please contact administration."
             );
 
-        } else if ("approved".equals(status) && "student".equals(role)) {
+        } else if ("approved".equals(status)
+                && "student".equals(role)) {
 
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     LoginActivity.this,
                     StudentDashboardActivity.class
-            );
+            ));
 
-            startActivity(intent);
             finish();
+
         } else {
 
             signOutWithMessage(
@@ -310,6 +313,7 @@ public class LoginActivity extends AppCompatActivity {
 
         Map<String, Object> profile = new HashMap<>();
 
+        // STUDENT REGISTRATION
         if ("student".equals(role)) {
 
             String fullName =
@@ -317,10 +321,9 @@ public class LoginActivity extends AppCompatActivity {
 
             String regNumber =
                     prefs.getString("pendingRegNumber", "");
-            String department = prefs.getString(
-                    "pendingStudentDepartment",
-                    ""
-            );
+
+            String department =
+                    prefs.getString("pendingStudentDepartment", "");
 
             if (fullName.trim().isEmpty()
                     || regNumber.trim().isEmpty()
@@ -341,19 +344,20 @@ public class LoginActivity extends AppCompatActivity {
             profile.put("status", "pending");
             profile.put("createdAt", FieldValue.serverTimestamp());
 
-        } else if ("faculty".equals(role)) {
+            savePendingProfile(uid, profile, prefs);
+
+        }
+
+        // FACULTY REGISTRATION
+        else if ("faculty".equals(role)) {
 
             String fullName =
                     prefs.getString("pendingFacultyName", "");
-
-            String facultyId =
-                    prefs.getString("pendingFacultyId", "");
 
             String department =
                     prefs.getString("pendingFacultyDepartment", "");
 
             if (fullName.trim().isEmpty()
-                    || facultyId.trim().isEmpty()
                     || department.trim().isEmpty()) {
 
                 signOutWithMessage(
@@ -363,30 +367,77 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            profile.put("fullName", fullName);
-            profile.put("facultyId", facultyId);
-            profile.put("department", department);
-            profile.put("email", currentUser.getEmail());
-            profile.put("role", "faculty");
-            profile.put("status", "pending");
-            profile.put("createdAt", FieldValue.serverTimestamp());
+            // AUTOMATICALLY GENERATE FACULTY ID
+            generateUniqueFacultyId(
+                    fullName,
+                    department,
+                    uid,
+                    currentUser,
+                    prefs
+            );
 
         } else {
 
             signOutWithMessage(
                     "Registration information not found. Please register again."
             );
+        }
+    }
 
-            return;
+    // GENERATE FACULTY ID AND CREATE PROFILE
+    private void generateUniqueFacultyId(
+            String fullName,
+            String department,
+            String uid,
+            FirebaseUser currentUser,
+            SharedPreferences prefs) {
+
+        String facultyId = generateRandomFacultyId();
+
+        Map<String, Object> profile = new HashMap<>();
+
+        profile.put("fullName", fullName);
+        profile.put("facultyId", facultyId);
+        profile.put("department", department);
+        profile.put("email", currentUser.getEmail());
+        profile.put("role", "faculty");
+        profile.put("status", "pending");
+        profile.put("createdAt", FieldValue.serverTimestamp());
+
+        savePendingProfile(uid, profile, prefs);
+    }
+
+    // CREATE RANDOM FACULTY ID
+    private String generateRandomFacultyId() {
+
+        final String characters =
+                "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+        SecureRandom random = new SecureRandom();
+
+        StringBuilder id = new StringBuilder("FAC-");
+
+        for (int i = 0; i < 12; i++) {
+
+            id.append(characters.charAt(
+                    random.nextInt(characters.length())
+            ));
         }
 
-        // CREATE PROFILE IN FIRESTORE
+        return id.toString();
+    }
+
+    // SAVE PROFILE IN FIRESTORE
+    private void savePendingProfile(
+            String uid,
+            Map<String, Object> profile,
+            SharedPreferences prefs) {
+
         db.collection("users")
                 .document(uid)
                 .set(profile)
                 .addOnSuccessListener(unused -> {
 
-                    // CLEAR TEMPORARY REGISTRATION DATA
                     prefs.edit()
                             .remove("pendingRole")
                             .remove("pendingFullName")
@@ -394,6 +445,7 @@ public class LoginActivity extends AppCompatActivity {
                             .remove("pendingFacultyId")
                             .remove("pendingFacultyName")
                             .remove("pendingFacultyDepartment")
+                            .remove("pendingStudentDepartment")
                             .apply();
 
                     signOutWithMessage(
@@ -401,7 +453,6 @@ public class LoginActivity extends AppCompatActivity {
                     );
 
                 })
-
                 .addOnFailureListener(e -> {
 
                     btnLogin.setEnabled(true);

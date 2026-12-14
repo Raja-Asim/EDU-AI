@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Selected navigation item -->
     <item
-        android:color="#2563EB"
-        android:state_checked="true"/>
+        android:color="#06B6D4"
+        android:state_checked="true" />
 
-    <!-- Unselected navigation items -->
-    <item
-        android:color="#8491A5"/>
+    <item android:color="#8491A5" />
 
 </selector>

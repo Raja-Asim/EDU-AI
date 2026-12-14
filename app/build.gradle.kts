@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.navigation.ui)
     implementation(libs.fragment)
     implementation(libs.lifecycle.runtime)
+    implementation("io.noties.markwon:core:4.6.2")
 // Firebase Bill of Materials
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
 // Firebase services

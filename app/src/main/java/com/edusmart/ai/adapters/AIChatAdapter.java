@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.edusmart.ai.R;
 import com.edusmart.ai.models.AIChatMessage;
 
+import io.noties.markwon.Markwon;
+
 import java.util.List;
 
 public class AIChatAdapter extends RecyclerView.Adapter<AIChatAdapter.ChatViewHolder> {
@@ -40,7 +42,16 @@ public class AIChatAdapter extends RecyclerView.Adapter<AIChatAdapter.ChatViewHo
 
         AIChatMessage message = messages.get(position);
 
-        holder.tvMessage.setText(message.getMessage());
+        // User messages remain plain text.
+        // Gemini responses are rendered as Markdown.
+        if (message.isUser()) {
+            holder.tvMessage.setText(message.getMessage());
+        } else {
+            holder.markwon.setMarkdown(
+                    holder.tvMessage,
+                    message.getMessage() == null ? "" : message.getMessage()
+            );
+        }
 
         LinearLayout.LayoutParams params =
                 (LinearLayout.LayoutParams) holder.messageContainer.getLayoutParams();
@@ -69,12 +80,15 @@ public class AIChatAdapter extends RecyclerView.Adapter<AIChatAdapter.ChatViewHo
 
         LinearLayout messageContainer;
         TextView tvMessage;
+        Markwon markwon;
 
         ChatViewHolder(@NonNull View itemView) {
             super(itemView);
 
             messageContainer = itemView.findViewById(R.id.messageContainer);
             tvMessage = itemView.findViewById(R.id.tvMessage);
+
+            markwon = Markwon.create(itemView.getContext());
         }
     }
 }

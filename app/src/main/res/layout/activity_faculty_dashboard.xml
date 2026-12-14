@@ -4,31 +4,36 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F6FC">
+    android:background="#F3F7FC">
 
+    <!-- Main Fragment Container -->
     <FrameLayout
         android:id="@+id/facultyFragmentContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="#F5F7FC"
+        android:background="@android:color/transparent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/facultyBottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Faculty Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/facultyBottomNavigation"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        app:elevation="10dp"
-        app:itemActiveIndicatorStyle="@null"
+        android:background="@android:color/white"
+        android:elevation="16dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        app:itemIconSize="23dp"
         app:itemIconTint="@color/faculty_nav_color"
         app:itemTextColor="@color/faculty_nav_color"
         app:labelVisibilityMode="labeled"
+        app:itemHorizontalTranslationEnabled="false"
         app:menu="@menu/faculty_bottom_menu"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

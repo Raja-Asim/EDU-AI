@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:background="#F3F7FC"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,11 +12,10 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="190dp"
-            android:background="#142B52"
+            android:background="#101B35"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="24dp">
@@ -33,227 +32,269 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:text="FACULTY REGISTRATION"
-                android:textColor="#DCE8F7"
+                android:textColor="#67E8F9"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.12"
-                android:layout_marginTop="12dp" />
+                android:letterSpacing="0.12" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:text="Join your university learning platform"
                 android:textColor="#C1D0E5"
-                android:textSize="13sp"
-                android:layout_marginTop="8dp" />
+                android:textSize="13sp" />
 
         </LinearLayout>
 
-        <!-- Registration Card -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="#FFFFFF"
-            android:padding="22dp"
             android:layout_marginStart="18dp"
             android:layout_marginEnd="18dp"
             android:layout_marginTop="-18dp"
-            android:elevation="7dp">
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="5dp">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Create Faculty Account"
-                android:textColor="#142B52"
-                android:textSize="23sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="22dp">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Enter your university credentials to apply for faculty access."
-                android:textColor="#78869B"
-                android:textSize="13sp"
-                android:layout_marginTop="7dp"
-                android:layout_marginBottom="22dp" />
-
-            <!-- Full Name -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Full Name"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFacultyFullName"
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
-                    android:singleLine="true"
-                    android:padding="14dp" />
+                    android:text="Create Faculty Account"
+                    android:textColor="#101B35"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
 
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Faculty ID -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Faculty / Employee ID"
-                android:layout_marginTop="15dp"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFacultyId"
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:singleLine="true"
-                    android:padding="14dp" />
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="Enter your details to apply for faculty access."
+                    android:textColor="#718096"
+                    android:textSize="13sp" />
 
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Department -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Department"
-                android:layout_marginTop="15dp"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFacultyDepartment"
+                <!-- FULL NAME -->
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textCapWords"
-                    android:singleLine="true"
-                    android:padding="14dp" />
+                    android:hint="Full Name"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#2563EB"
+                    app:hintTextColor="#718096"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFacultyFullName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName"
+                        android:singleLine="true"
+                        android:padding="14dp"
+                        android:textColor="#172B4D"
+                        android:textColorHint="#718096"
+                        android:textSize="15sp" />
 
-            <!-- Email -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Official Email Address"
-                android:layout_marginTop="15dp"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFacultyEmail"
+                <!-- DEPARTMENT -->
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"
-                    android:singleLine="true"
-                    android:padding="14dp" />
+                    android:layout_marginTop="15dp"
+                    android:hint="Department"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#2563EB"
+                    app:hintTextColor="#718096"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFacultyDepartment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapWords"
+                        android:singleLine="true"
+                        android:padding="14dp"
+                        android:textColor="#172B4D"
+                        android:textColorHint="#718096"
+                        android:textSize="15sp" />
 
-            <!-- Password -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Create Password"
-                android:layout_marginTop="15dp"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:endIconMode="password_toggle"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFacultyPassword"
+                <!-- EMAIL -->
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:singleLine="true"
-                    android:padding="14dp" />
+                    android:layout_marginTop="15dp"
+                    android:hint="Email Address"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#2563EB"
+                    app:hintTextColor="#718096"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFacultyEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:singleLine="true"
+                        android:padding="14dp"
+                        android:textColor="#172B4D"
+                        android:textColorHint="#718096"
+                        android:textSize="15sp" />
 
-            <!-- Confirm Password -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Confirm Password"
-                android:layout_marginTop="15dp"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:endIconMode="password_toggle"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFacultyConfirmPassword"
+                <!-- PASSWORD -->
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:singleLine="true"
-                    android:padding="14dp" />
+                    android:layout_marginTop="15dp"
+                    android:hint="Create Password"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#2563EB"
+                    app:hintTextColor="#718096"
+                    app:endIconMode="password_toggle"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFacultyPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:singleLine="true"
+                        android:padding="14dp"
+                        android:textColor="#172B4D"
+                        android:textSize="15sp" />
 
-            <!-- Register Button -->
-            <Button
-                android:id="@+id/btnFacultyRegister"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:text="CREATE FACULTY ACCOUNT"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:backgroundTint="#2457C5"
-                android:layout_marginTop="25dp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Back to Login -->
-            <TextView
-                android:id="@+id/tvBackToLogin"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Already registered? Back to Login"
-                android:textColor="#2457C5"
-                android:textSize="14sp"
-                android:gravity="center"
-                android:padding="16dp"
-                android:layout_marginTop="8dp"
-                android:clickable="true"
-                android:focusable="true" />
+                <!-- CONFIRM PASSWORD -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:hint="Confirm Password"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#2563EB"
+                    app:hintTextColor="#718096"
+                    app:endIconMode="password_toggle"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp">
 
-        </LinearLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFacultyConfirmPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:singleLine="true"
+                        android:padding="14dp"
+                        android:textColor="#172B4D"
+                        android:textSize="15sp" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- ID INFORMATION -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:cardBackgroundColor="#ECF9FC"
+                    app:cardCornerRadius="12dp"
+                    app:strokeColor="#C8EDF4"
+                    app:strokeWidth="1dp"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="13dp">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_avatar_faculty"
+                            android:gravity="center"
+                            android:text="ID"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="11dp"
+                            android:layout_weight="1"
+                            android:text="Your Faculty ID will be generated automatically after email verification."
+                            android:textColor="#24516A"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFacultyRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="24dp"
+                    android:text="CREATE FACULTY ACCOUNT"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    app:backgroundTint="#087EAA"
+                    app:cornerRadius="14dp" />
+
+                <TextView
+                    android:id="@+id/tvBackToLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:padding="16dp"
+                    android:gravity="center"
+                    android:text="Already registered? Back to Login"
+                    android:textColor="#087EAA"
+                    android:textSize="14sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:gravity="center"
             android:text="EDUSMARTAI  •  UNIVERSITY LMS"
             android:textColor="#98A5B8"
-            android:textSize="10sp"
-            android:gravity="center"
-            android:padding="20dp" />
+            android:textSize="10sp" />
 
     </LinearLayout>
+
 </ScrollView>

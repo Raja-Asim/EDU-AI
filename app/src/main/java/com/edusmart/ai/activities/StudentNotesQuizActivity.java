@@ -11,12 +11,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.firestore.FieldValue;
 
 import com.edusmart.ai.R;
 import com.edusmart.ai.services.GeminiAIService;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+
+import io.noties.markwon.Markwon;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -28,12 +31,16 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
     private Button btnGenerate;
     private ProgressBar progressBar;
     private TextView tvGeneratedContent;
+
     private FirebaseFirestore firestore;
     private FirebaseAuth auth;
+    private Markwon markwon;
+
     private String lastGeneratedContent = "";
     private String lastTopic = "";
     private String lastContentType = "";
     private String lastDifficulty = "";
+
     private Button btnSaveMaterial;
     private boolean isSaving = false;
 
@@ -43,10 +50,14 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
         setContentView(R.layout.activity_student_notes_quiz);
 
         initializeViews();
+
         firestore = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
 
+        markwon = Markwon.create(this);
+
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+
         btnSaveMaterial.setOnClickListener(v -> saveGeneratedMaterial());
 
         setupSpinners();
@@ -57,11 +68,17 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
     private void initializeViews() {
 
         etTopic = findViewById(R.id.etTopic);
+
         spinnerContentType = findViewById(R.id.spinnerContentType);
+
         spinnerDifficulty = findViewById(R.id.spinnerDifficulty);
+
         btnGenerate = findViewById(R.id.btnGenerate);
+
         progressBar = findViewById(R.id.progressBar);
+
         tvGeneratedContent = findViewById(R.id.tvGeneratedContent);
+
         btnSaveMaterial = findViewById(R.id.btnSaveMaterial);
     }
 
@@ -110,8 +127,11 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
         String topic = etTopic.getText().toString().trim();
 
         if (topic.isEmpty()) {
+
             etTopic.setError("Please enter a topic");
+
             etTopic.requestFocus();
+
             return;
         }
 
@@ -120,9 +140,11 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
 
         String difficulty =
                 spinnerDifficulty.getSelectedItem().toString();
+
         lastTopic = topic;
         lastContentType = contentType;
         lastDifficulty = difficulty;
+
         lastGeneratedContent = "";
 
         String prompt;
@@ -134,7 +156,7 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
                     + ". Difficulty level: " + difficulty
                     + ". Include an introduction, important concepts, "
                     + "examples, and a short summary. "
-                    + "Use headings and bullet points.";
+                    + "Use Markdown headings and bullet points.";
 
         } else {
 
@@ -142,10 +164,11 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
                     + ". Difficulty level: " + difficulty
                     + ". Each question must have four options (A, B, C, D). "
                     + "Identify the correct answer and provide a short explanation. "
-                    + "Number all questions.";
+                    + "Use Markdown formatting and number all questions.";
         }
 
         setLoading(true);
+
         btnSaveMaterial.setVisibility(View.GONE);
 
         tvGeneratedContent.setText(
@@ -159,13 +182,19 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
                     @Override
                     public void onSuccess(String response) {
 
-                        lastGeneratedContent = response;
+                        lastGeneratedContent =
+                                response == null ? "" : response;
 
                         setLoading(false);
 
-                        tvGeneratedContent.setText(response);
+                        // Display formatted Markdown instead of raw symbols.
+                        markwon.setMarkdown(
+                                tvGeneratedContent,
+                                lastGeneratedContent
+                        );
 
                         btnSaveMaterial.setVisibility(View.VISIBLE);
+
                         btnSaveMaterial.setEnabled(true);
                     }
 
@@ -201,7 +230,6 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
         );
     }
 
-
     private void saveGeneratedMaterial() {
 
         if (isSaving) {
@@ -209,33 +237,56 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
         }
 
         if (auth.getCurrentUser() == null) {
-            Toast.makeText(this,
+
+            Toast.makeText(
+                    this,
                     "Please log in again.",
-                    Toast.LENGTH_LONG).show();
+                    Toast.LENGTH_LONG
+            ).show();
+
             return;
         }
 
-        if (lastGeneratedContent == null ||
-                lastGeneratedContent.trim().isEmpty()) {
+        if (lastGeneratedContent.trim().isEmpty()) {
 
-            Toast.makeText(this,
+            Toast.makeText(
+                    this,
                     "Generate study material first.",
-                    Toast.LENGTH_SHORT).show();
+                    Toast.LENGTH_SHORT
+            ).show();
+
             return;
         }
 
         isSaving = true;
+
         btnSaveMaterial.setEnabled(false);
+
         btnSaveMaterial.setText("Saving...");
 
         Map<String, Object> history = new HashMap<>();
 
-        history.put("userId", auth.getCurrentUser().getUid());
+        history.put(
+                "userId",
+                auth.getCurrentUser().getUid()
+        );
+
         history.put("topic", lastTopic);
+
         history.put("contentType", lastContentType);
+
         history.put("difficulty", lastDifficulty);
-        history.put("generatedContent", lastGeneratedContent);
-        history.put("createdAt", FieldValue.serverTimestamp());
+
+        // Save original Markdown in Firestore.
+        history.put(
+                "generatedContent",
+                lastGeneratedContent
+        );
+
+        history.put(
+                "createdAt",
+                FieldValue.serverTimestamp()
+        );
 
         firestore.collection("ai_history")
                 .add(history)
@@ -244,23 +295,32 @@ public class StudentNotesQuizActivity extends AppCompatActivity {
                     isSaving = false;
 
                     btnSaveMaterial.setEnabled(false);
-                    btnSaveMaterial.setText("Saved Successfully");
 
-                    Toast.makeText(this,
+                    btnSaveMaterial.setText(
+                            "Saved Successfully"
+                    );
+
+                    Toast.makeText(
+                            this,
                             "Study material saved successfully!",
-                            Toast.LENGTH_SHORT).show();
+                            Toast.LENGTH_SHORT
+                    ).show();
                 })
                 .addOnFailureListener(e -> {
 
                     isSaving = false;
 
                     btnSaveMaterial.setEnabled(true);
-                    btnSaveMaterial.setText("Save Study Material");
 
-                    Toast.makeText(this,
+                    btnSaveMaterial.setText(
+                            "Save Study Material"
+                    );
+
+                    Toast.makeText(
+                            this,
                             "Save failed: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show();
+                            Toast.LENGTH_LONG
+                    ).show();
                 });
     }
-
 }
