@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.fragments.student;
 
 import android.content.Intent;
@@ -16,6 +17,8 @@ import com.edusmart.ai.R;
 import com.edusmart.ai.activities.StudentAIAssistantActivity;
 import com.edusmart.ai.activities.StudentNotesQuizActivity;
 import com.edusmart.ai.activities.StudentAIHistoryActivity;
+import com.edusmart.ai.activities.StudentResultsActivity;
+
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -36,16 +39,17 @@ public class StudentHomeFragment extends Fragment {
     private TextView tvStudentAttendance;
     private TextView tvStudentAssignmentCount;
     private TextView tvStudentPendingTasks;
+    private TextView tvStudentPublishedResultCount;
 
     // DASHBOARD CARDS
 
     private View cardStudentCourses;
     private View cardStudentAssignments;
     private View cardStudentTimetable;
-
     private View cardStudentAIAssistant;
     private View cardStudentNotesQuiz;
     private View cardStudentAIHistory;
+    private View cardStudentResults;
 
     // FIREBASE
 
@@ -53,6 +57,7 @@ public class StudentHomeFragment extends Fragment {
     private FirebaseAuth auth;
 
     private String studentId;
+    private String registrationNumber;
 
     public StudentHomeFragment() {
         // Required empty public constructor
@@ -122,6 +127,12 @@ public class StudentHomeFragment extends Fragment {
 
         cardStudentAIHistory =
                 view.findViewById(R.id.cardStudentAIHistory);
+
+        cardStudentResults =
+                view.findViewById(R.id.cardStudentResults);
+
+        tvStudentPublishedResultCount =
+                view.findViewById(R.id.tvStudentPublishedResultCount);
     }
 
     // ==========================================
@@ -164,6 +175,16 @@ public class StudentHomeFragment extends Fragment {
             Intent intent = new Intent(
                     requireContext(),
                     StudentAIHistoryActivity.class
+            );
+
+            startActivity(intent);
+        });
+
+        cardStudentResults.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    StudentResultsActivity.class
             );
 
             startActivity(intent);
@@ -221,6 +242,9 @@ public class StudentHomeFragment extends Fragment {
                         String department =
                                 document.getString("department");
 
+                        registrationNumber =
+                                document.getString("registrationNumber");
+
                         if (fullName != null
                                 && !fullName.trim().isEmpty()) {
 
@@ -238,10 +262,26 @@ public class StudentHomeFragment extends Fragment {
                             );
 
                         } else {
+
                             tvStudentDepartment.setText(
                                     "University Student"
                             );
                         }
+
+                        // Results use Firebase Authentication UID.
+                        loadPublishedResultsCount();
+
+                    } else {
+
+                        tvStudentWelcomeName.setText("Student");
+
+                        tvStudentDepartment.setText(
+                                "Student profile not found"
+                        );
+
+                        tvStudentPublishedResultCount.setText(
+                                "Results currently unavailable"
+                        );
                     }
                 })
                 .addOnFailureListener(e -> {
@@ -249,8 +289,13 @@ public class StudentHomeFragment extends Fragment {
                     if (!isAdded()) return;
 
                     tvStudentWelcomeName.setText("Student");
+
                     tvStudentDepartment.setText(
                             "Unable to load department"
+                    );
+
+                    tvStudentPublishedResultCount.setText(
+                            "Unable to check results"
                     );
                 });
     }
@@ -261,47 +306,122 @@ public class StudentHomeFragment extends Fragment {
 
     private void loadStudentEnrollments() {
 
-        firestore.collection("enrollments")
-                .whereEqualTo("studentId", studentId)
-                .whereEqualTo("status", "approved")
+        firestore.collection("users")
+                .document(studentId)
                 .get()
-                .addOnSuccessListener(snapshot -> {
+                .addOnSuccessListener(userDocument -> {
 
                     if (!isAdded()) return;
 
-                    Set<String> courseIds = new HashSet<>();
-
-                    for (DocumentSnapshot document
-                            : snapshot.getDocuments()) {
-
-                        String courseId =
-                                document.getString("courseId");
-
-                        if (courseId != null
-                                && !courseId.trim().isEmpty()) {
-
-                            courseIds.add(courseId);
-                        }
+                    if (!userDocument.exists()) {
+                        showMessage("Student profile not found.");
+                        return;
                     }
 
-                    tvStudentCourseCount.setText(
-                            String.valueOf(courseIds.size())
-                    );
+                    registrationNumber =
+                            userDocument.getString("registrationNumber");
 
-                    loadPublishedAssignments(courseIds);
+                    if (registrationNumber == null
+                            || registrationNumber.trim().isEmpty()) {
+
+                        showMessage(
+                                "Registration number not found in your profile."
+                        );
+
+                        return;
+                    }
+
+                    firestore.collection("enrollments")
+                            .whereEqualTo("studentId", registrationNumber)
+                            .whereEqualTo("status", "approved")
+                            .get()
+                            .addOnSuccessListener(snapshot -> {
+
+                                if (!isAdded()) return;
+
+                                Set<String> courseIds = new HashSet<>();
+
+                                for (DocumentSnapshot document
+                                        : snapshot.getDocuments()) {
+
+                                    String courseId =
+                                            document.getString("courseId");
+
+                                    if (courseId != null
+                                            && !courseId.trim().isEmpty()) {
+
+                                        courseIds.add(courseId);
+                                    }
+                                }
+
+                                tvStudentCourseCount.setText(
+                                        String.valueOf(courseIds.size())
+                                );
+
+                                loadPublishedAssignments(courseIds);
+                            })
+                            .addOnFailureListener(e -> {
+
+                                if (!isAdded()) return;
+
+                                tvStudentCourseCount.setText("--");
+                                tvStudentAssignmentCount.setText("--");
+                                tvStudentPendingTasks.setText("--");
+
+                                showMessage(
+                                        "Unable to load enrolled courses: "
+                                                + e.getMessage()
+                                );
+                            });
                 })
                 .addOnFailureListener(e -> {
 
                     if (!isAdded()) return;
 
-                    tvStudentCourseCount.setText("--");
-
-                    tvStudentAssignmentCount.setText("--");
-                    tvStudentPendingTasks.setText("--");
-
                     showMessage(
-                            "Unable to load enrolled courses: "
+                            "Unable to load student profile: "
                                     + e.getMessage()
+                    );
+                });
+    }
+
+    // ==========================================
+    // PUBLISHED RESULTS COUNT
+    // ==========================================
+
+    private void loadPublishedResultsCount() {
+
+        if (studentId == null || studentId.trim().isEmpty()) {
+
+            tvStudentPublishedResultCount.setText(
+                    "Results currently unavailable"
+            );
+
+            return;
+        }
+
+        firestore.collection("semester_results")
+                .whereEqualTo("studentId", studentId)
+                .whereEqualTo("status", "published")
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    if (!isAdded()) return;
+
+                    int count = snapshot.size();
+
+                    tvStudentPublishedResultCount.setText(
+                            count == 0
+                                    ? "No published results yet"
+                                    : count + " published result(s) available"
+                    );
+                })
+                .addOnFailureListener(e -> {
+
+                    if (!isAdded()) return;
+
+                    tvStudentPublishedResultCount.setText(
+                            "Unable to check results"
                     );
                 });
     }
@@ -417,7 +537,7 @@ public class StudentHomeFragment extends Fragment {
                     })
                     .addOnFailureListener(e -> {
 
-                        // Do not count failed reads as pending.
+                        // Failed reads are not counted as pending.
                         updatePendingCheckProgress(
                                 completedChecks,
                                 pendingCount,
@@ -542,14 +662,15 @@ public class StudentHomeFragment extends Fragment {
         tvStudentAttendance = null;
         tvStudentAssignmentCount = null;
         tvStudentPendingTasks = null;
+        tvStudentPublishedResultCount = null;
 
         cardStudentCourses = null;
         cardStudentAssignments = null;
         cardStudentTimetable = null;
-
         cardStudentAIAssistant = null;
         cardStudentNotesQuiz = null;
         cardStudentAIHistory = null;
+        cardStudentResults = null;
 
         super.onDestroyView();
     }

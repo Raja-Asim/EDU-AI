@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
-    android:fillViewport="true">
+    android:background="#0B1730"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
 
-        <!-- Campus Hero Section -->
+        <!-- Original Campus Hero Section -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="250dp">
+            android:layout_height="270dp">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -26,13 +30,13 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#660B1F45" />
+                android:background="#990B1730" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="center"
                 android:orientation="vertical"
+                android:gravity="center"
                 android:padding="20dp">
 
                 <TextView
@@ -48,180 +52,249 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="SMARTER LEARNING. BRIGHTER FUTURE."
-                    android:textColor="#EAF2FF"
+                    android:textColor="#65C7FF"
                     android:textSize="11sp"
-                    android:letterSpacing="0.12"
-                    android:layout_marginTop="10dp" />
+                    android:letterSpacing="0.10"
+                    android:layout_marginTop="12dp" />
 
                 <View
-                    android:layout_width="45dp"
+                    android:layout_width="48dp"
                     android:layout_height="3dp"
-                    android:background="#FFFFFF"
+                    android:background="#318BFF"
                     android:layout_marginTop="18dp" />
 
             </LinearLayout>
+
         </FrameLayout>
 
         <!-- Login Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginTop="-20dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="12dp"
+            app:strokeColor="#DCE8F8"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="25dp">
+
+                <!-- Login Heading -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome Back"
+                    android:textColor="#14243B"
+                    android:textSize="27sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sign in to continue to your academic dashboard."
+                    android:textColor="#718096"
+                    android:textSize="13sp"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="26dp" />
+
+                <!-- Secure Access Label -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SECURE ACCOUNT ACCESS"
+                    android:textColor="#2563EB"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"
+                    android:layout_marginBottom="18dp" />
+
+                <!-- Email -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Email Address"
+                    android:textColor="#344761"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter your university email"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#A9BDD9"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:hintTextColor="#2563EB">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etUsername"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:singleLine="true"
+                        android:padding="16dp"
+                        android:textColor="#14243B"
+                        android:textColorHint="#94A3B8"
+                        android:textSize="14sp" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Password -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Password"
+                    android:textColor="#344761"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="21dp"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter your password"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="#A9BDD9"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:hintTextColor="#2563EB"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="#64748B">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:singleLine="true"
+                        android:padding="16dp"
+                        android:textColor="#14243B"
+                        android:textColorHint="#94A3B8"
+                        android:textSize="14sp" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Sign In Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="29dp"
+                    android:text="SIGN IN TO YOUR ACCOUNT"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.04"
+                    app:backgroundTint="#2563EB"
+                    app:cornerRadius="15dp"
+                    app:elevation="4dp"
+                    app:rippleColor="#80FFFFFF" />
+
+                <!-- Registration Section -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E7EDF5"
+                    android:layout_marginTop="27dp"
+                    android:layout_marginBottom="22dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="NEW TO EDUSMARTAI?"
+                    android:textColor="#14243B"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:letterSpacing="0.08" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choose your account type to get started."
+                    android:textColor="#8492A6"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="17dp" />
+
+                <!-- Student Registration -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tvGoToRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="REGISTER AS STUDENT"
+                    android:textColor="#2563EB"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#EDF4FF"
+                    app:cornerRadius="13dp"
+                    app:strokeColor="#C9DCFF"
+                    app:strokeWidth="1dp"
+                    app:elevation="0dp" />
+
+                <!-- Faculty Registration -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tvGoToFacultyRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="11dp"
+                    android:text="REGISTER AS FACULTY"
+                    android:textColor="#087F69"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#EAF7F3"
+                    app:cornerRadius="13dp"
+                    app:strokeColor="#C8E9DF"
+                    app:strokeWidth="1dp"
+                    app:elevation="0dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Footer -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:orientation="vertical"
-            android:background="#FFFFFF"
-            android:padding="26dp"
-            android:layout_marginStart="18dp"
-            android:layout_marginEnd="18dp"
-            android:layout_marginTop="-22dp"
-            android:elevation="8dp">
+            android:paddingTop="25dp"
+            android:paddingBottom="12dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Welcome Back!"
-                android:textColor="#142B52"
-                android:textSize="27sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Sign in to access your university portal"
-                android:textColor="#78869B"
-                android:textSize="14sp"
-                android:layout_marginTop="7dp"
-                android:layout_marginBottom="27dp" />
-
-            <!-- Email -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="EMAIL ADDRESS"
-                android:textColor="#405675"
-                android:textSize="11sp"
+                android:text="POWERED BY INTELLIGENT TECHNOLOGY"
+                android:textColor="#8297B6"
+                android:textSize="9sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Enter your email"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp"
-                >
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etUsername"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"
-                    android:singleLine="true"
-                    android:padding="15dp"
-                    android:textColor="#14213D"
-                    android:textColorHint="#94A3B8"/>
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Password -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="PASSWORD"
-                android:textColor="#405675"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="8dp" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Enter your password"
-                app:boxBackgroundMode="outline"
-                app:boxStrokeColor="#B8C7DD"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:endIconMode="password_toggle"
-               >
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:singleLine="true"
-                    android:padding="15dp"
-                    android:textColor="#14213D"
-                    android:textColorHint="#94A3B8"/>
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Sign In -->
-            <Button
-                android:id="@+id/btnLogin"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:text="SIGN IN"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:backgroundTint="#2457C5"
-                android:layout_marginTop="30dp" />
-
-            <!-- Registration Heading -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="NEW TO EDUSMARTAI?"
-                android:textColor="#142B52"
-                android:textStyle="bold"
-                android:textSize="13sp"
-                android:gravity="center"
-                android:layout_marginTop="24dp" />
+                android:letterSpacing="0.12" />
 
             <TextView
-                android:id="@+id/tvGoToRegister"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:gravity="center"
-                android:background="#EDF3FF"
-                android:text="Register as Student"
-                android:textColor="#2457C5"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <TextView
-                android:id="@+id/tvGoToFacultyRegister"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:gravity="center"
-                android:background="#EAF5F2"
-                android:text="Register as Faculty"
-                android:textColor="#16765C"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:layout_marginTop="10dp"
-                android:clickable="true"
-                android:focusable="true" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EDUSMARTAI  •  UNIVERSITY LMS"
+                android:textColor="#526987"
+                android:textSize="10sp"
+                android:layout_marginTop="8dp" />
 
         </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="EDUSMARTAI  •  UNIVERSITY LMS"
-            android:textColor="#98A5B8"
-            android:textSize="10sp"
-            android:gravity="center"
-            android:padding="22dp" />
-
     </LinearLayout>
+
 </ScrollView>

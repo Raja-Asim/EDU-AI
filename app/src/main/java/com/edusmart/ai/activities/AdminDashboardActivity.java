@@ -35,6 +35,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
     private LinearLayout btnManageFaculty;
     private LinearLayout btnManageCourses;
     private LinearLayout btnTimetable;
+    private LinearLayout btnAcademicTerms;
+    private LinearLayout btnSemesterResults;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +79,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
         btnTimetable = findViewById(R.id.btnTimetable);
 
         btnLogout = findViewById(R.id.btnLogout);
+        btnAcademicTerms = findViewById(R.id.btnAcademicTerms);
+        btnSemesterResults = findViewById(R.id.btnSemesterResults);
     }
 
     private void setupClickListeners() {
@@ -124,6 +128,21 @@ public class AdminDashboardActivity extends AppCompatActivity {
                     TimetableManagementActivity.class
             );
 
+            startActivity(intent);
+        });
+        // Academic Term Management
+        btnAcademicTerms.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminDashboardActivity.this,
+                    AcademicTermManagementActivity.class
+            );
+            startActivity(intent);
+        });
+        btnSemesterResults.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminDashboardActivity.this,
+                    AdminSemesterResultsActivity.class
+            );
             startActivity(intent);
         });
 

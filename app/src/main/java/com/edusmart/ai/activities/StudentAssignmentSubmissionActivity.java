@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.activities;
 
 import android.os.Bundle;
@@ -19,7 +20,6 @@ import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -42,6 +42,11 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
     private String assignmentId;
     private String studentId;
     private String courseId;
+
+    private String studentName;
+    private String registrationNumber;
+    private String department;
+    private String enrollmentId;
 
     private long totalMarks = 0;
     private Timestamp assignmentDueDate;
@@ -82,6 +87,7 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
         tvCourse = findViewById(R.id.tvSubmissionCourse);
         tvInstructions = findViewById(R.id.tvSubmissionInstructions);
         tvContent = findViewById(R.id.tvSubmissionContent);
+
         tvMarks = findViewById(R.id.tvSubmissionMarks);
         tvDueDate = findViewById(R.id.tvSubmissionDueDate);
         tvSubmissionStatus = findViewById(R.id.tvSubmissionStatus);
@@ -89,6 +95,7 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
         tvResultMarks = findViewById(R.id.tvResultMarks);
         tvResultFeedback = findViewById(R.id.tvResultFeedback);
         tvResultGradedAt = findViewById(R.id.tvResultGradedAt);
+
         cardGradingResult = findViewById(R.id.cardGradingResult);
 
         etAnswer = findViewById(R.id.etStudentAnswer);
@@ -99,6 +106,10 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
 
         setSubmissionEnabled(false);
     }
+
+    // ==========================================
+    // LOAD ASSIGNMENT
+    // ==========================================
 
     private void loadAssignment() {
 
@@ -162,6 +173,10 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                 });
     }
 
+    // ==========================================
+    // DEADLINE
+    // ==========================================
+
     private void displayDueDate() {
 
         if (assignmentDueDate == null) {
@@ -190,12 +205,18 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
         return Timestamp.now().compareTo(assignmentDueDate) > 0;
     }
 
+    // ==========================================
+    // EXISTING SUBMISSION
+    // ==========================================
+
+    private String getSubmissionDocumentId() {
+        return studentId + "_" + assignmentId;
+    }
+
     private void checkExistingSubmission() {
 
-        String submissionId = studentId + "_" + assignmentId;
-
         db.collection("submissions")
-                .document(submissionId)
+                .document(getSubmissionDocumentId())
                 .get()
                 .addOnSuccessListener(document -> {
 
@@ -238,11 +259,6 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                             setSubmissionEnabled(false);
                             btnSubmit.setText("Deadline Passed");
 
-                            showMessage(
-                                    "The submission deadline has passed. " +
-                                            "You can no longer submit this assignment."
-                            );
-
                         } else {
 
                             tvSubmissionStatus.setText(
@@ -264,6 +280,10 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                     );
                 });
     }
+
+    // ==========================================
+    // DISPLAY GRADING RESULT
+    // ==========================================
 
     private void loadGradingResult(DocumentSnapshot document) {
 
@@ -323,6 +343,10 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
         }
     }
 
+    // ==========================================
+    // SUBMIT ASSIGNMENT
+    // ==========================================
+
     private void submitAssignment() {
 
         if (!assignmentLoaded || submissionInProgress || alreadySubmitted) {
@@ -361,24 +385,131 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
             return;
         }
 
+        if (totalMarks <= 0) {
+
+            showMessage("Assignment marks are not configured correctly.");
+            return;
+        }
+
         submissionInProgress = true;
 
         setSubmissionEnabled(false);
-        btnSubmit.setText("Submitting...");
+        btnSubmit.setText("Verifying Enrollment...");
 
-        String submissionId = studentId + "_" + assignmentId;
+        loadStudentProfile(answer);
+    }
 
-        Map<String, Object> submission = new HashMap<>();
+    // ==========================================
+    // LOAD STUDENT PROFILE
+    // ==========================================
 
-        submission.put("studentId", studentId);
-        submission.put("assignmentId", assignmentId);
-        submission.put("courseId", courseId);
-        submission.put("answerText", answer);
-        submission.put("status", "submitted");
-        submission.put("submittedAt", FieldValue.serverTimestamp());
+    private void loadStudentProfile(String answer) {
+
+        db.collection("users")
+                .document(studentId)
+                .get()
+                .addOnSuccessListener(user -> {
+
+                    if (!user.exists()) {
+
+                        failSubmission("Student profile was not found.");
+                        return;
+                    }
+
+                    String role = user.getString("role");
+                    String status = user.getString("status");
+
+                    studentName = user.getString("fullName");
+                    registrationNumber = user.getString("registrationNumber");
+                    department = user.getString("department");
+
+                    if (!"student".equalsIgnoreCase(role)
+                            || !"approved".equalsIgnoreCase(status)) {
+
+                        failSubmission(
+                                "Only approved students can submit assignments."
+                        );
+                        return;
+                    }
+
+                    if (studentName == null
+                            || studentName.trim().isEmpty()
+                            || registrationNumber == null
+                            || registrationNumber.trim().isEmpty()
+                            || department == null
+                            || department.trim().isEmpty()) {
+
+                        failSubmission(
+                                "Your student profile is incomplete. Contact the administrator."
+                        );
+                        return;
+                    }
+
+                    studentName = studentName.trim();
+                    registrationNumber = registrationNumber.trim();
+                    department = department.trim();
+
+                    findApprovedEnrollment(answer);
+                })
+                .addOnFailureListener(e ->
+                        failSubmission(
+                                "Unable to load student profile: " + e.getMessage()
+                        )
+                );
+    }
+
+    // ==========================================
+    // FIND ACTUAL RANDOM-ID ENROLLMENT
+    // ==========================================
+
+    private void findApprovedEnrollment(String answer) {
+
+        btnSubmit.setText("Checking Course Enrollment...");
+
+        db.collection("enrollments")
+                .whereEqualTo("studentId", registrationNumber)
+                .whereEqualTo("courseId", courseId)
+                .whereEqualTo("department", department)
+                .whereEqualTo("status", "approved")
+                .limit(1)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    if (snapshot.isEmpty()) {
+
+                        failSubmission(
+                                "You do not have an approved enrollment in this course."
+                        );
+                        return;
+                    }
+
+                    // Enrollment documents use random Firestore IDs.
+                    // Save the real document ID, not UID_courseId.
+
+                    DocumentSnapshot enrollment =
+                            snapshot.getDocuments().get(0);
+
+                    enrollmentId = enrollment.getId();
+
+                    verifySubmissionBeforeSaving(answer);
+                })
+                .addOnFailureListener(e ->
+                        failSubmission(
+                                "Unable to verify course enrollment: " + e.getMessage()
+                        )
+                );
+    }
+
+    // ==========================================
+    // VERIFY DUPLICATE AND DEADLINE
+    // ==========================================
+
+    private void verifySubmissionBeforeSaving(String answer) {
+
+        btnSubmit.setText("Preparing Submission...");
 
         db.collection("submissions")
-                .document(submissionId)
+                .document(getSubmissionDocumentId())
                 .get()
                 .addOnSuccessListener(existingDocument -> {
 
@@ -398,9 +529,10 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
 
                     if (isPastDeadline()) {
 
-                        submissionInProgress = false;
+                        failSubmission(
+                                "The deadline has passed. Submission blocked."
+                        );
 
-                        setSubmissionEnabled(false);
                         etAnswer.setEnabled(false);
                         btnSubmit.setText("Deadline Passed");
 
@@ -408,34 +540,43 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                                 "Status: Submission Deadline Passed"
                         );
 
-                        showMessage(
-                                "The deadline has passed. Submission blocked."
-                        );
-
                         return;
                     }
 
-                    saveSubmission(submissionId, submission);
+                    saveSubmission(answer);
                 })
-                .addOnFailureListener(e -> {
-
-                    submissionInProgress = false;
-
-                    setSubmissionEnabled(true);
-                    btnSubmit.setText("Submit Assignment");
-
-                    showMessage(
-                            "Unable to verify submission: " + e.getMessage()
-                    );
-                });
+                .addOnFailureListener(e ->
+                        failSubmission(
+                                "Unable to verify submission: " + e.getMessage()
+                        )
+                );
     }
 
-    private void saveSubmission(
-            String submissionId,
-            Map<String, Object> submission) {
+    // ==========================================
+    // SAVE SUBMISSION
+    // ==========================================
+
+    private void saveSubmission(String answer) {
+
+        Map<String, Object> submission = new HashMap<>();
+
+        submission.put("studentId", studentId);
+        submission.put("studentName", studentName);
+        submission.put("registrationNumber", registrationNumber);
+        submission.put("enrollmentId", enrollmentId);
+
+        submission.put("assignmentId", assignmentId);
+        submission.put("courseId", courseId);
+
+        submission.put("answerText", answer);
+        submission.put("status", "submitted");
+
+        submission.put("submittedAt", FieldValue.serverTimestamp());
+
+        btnSubmit.setText("Submitting...");
 
         db.collection("submissions")
-                .document(submissionId)
+                .document(getSubmissionDocumentId())
                 .set(submission)
                 .addOnSuccessListener(unused -> {
 
@@ -470,8 +611,25 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                 });
     }
 
-    private void setSubmissionEnabled(boolean enabled) {
+    // ==========================================
+    // FAILURE HANDLING
+    // ==========================================
 
+    private void failSubmission(String message) {
+
+        submissionInProgress = false;
+
+        setSubmissionEnabled(true);
+        btnSubmit.setText("Submit Assignment");
+
+        showMessage(message);
+    }
+
+    // ==========================================
+    // UTILITIES
+    // ==========================================
+
+    private void setSubmissionEnabled(boolean enabled) {
         btnSubmit.setEnabled(enabled);
     }
 

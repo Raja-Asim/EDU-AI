@@ -14,26 +14,43 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.EduSmartAI">
+
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".activities.ApprovalActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.FacultyApprovalActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.AdminDashboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".auth.FacultyRegisterActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.FacultyDashboardActivity"
             android:exported="false" />
+
         <activity android:name=".activities.StudentManagementActivity" />
+
         <activity
             android:name=".activities.FacultyDetailsActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.AddCourseActivity"
             android:exported="false" />
@@ -41,42 +58,55 @@
         <activity
             android:name=".activities.CourseManagementActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.CourseDetailsActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.EditCourseActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.TimetableManagementActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.AddTimetableActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.StudentDashboardActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.TakeAttendanceActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.AIAssignmentGeneratorActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.ManualAssignmentActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.StudentAssignmentSubmissionActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.FacultySubmissionManagementActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.StudentAIAssistantActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.StudentNotesQuizActivity"
             android:exported="false" />
+
         <activity
             android:name=".activities.StudentAIHistoryActivity"
             android:exported="false" />
@@ -84,29 +114,45 @@
         <activity
             android:name=".activities.AIHistoryDetailActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".activities.AcademicTermManagementActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.FacultySemesterResultsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.AdminSemesterResultsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.StudentResultsActivity"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+
         <activity
             android:name=".auth.RegisterActivity"
             android:exported="false" />
+
         <activity
             android:name=".auth.LoginActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:exported="false" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
         <activity
             android:name=".activities.StudentDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".activities.FacultyManagementActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

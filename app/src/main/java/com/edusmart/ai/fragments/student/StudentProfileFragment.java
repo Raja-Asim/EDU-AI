@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.fragments.student;
 
 import android.content.Intent;
@@ -62,7 +63,9 @@ public class StudentProfileFragment extends Fragment {
 
         btnStudentLogout.setOnClickListener(v -> confirmLogout());
 
-        btnStudentRefreshProfile.setOnClickListener(v -> loadStudentProfile());
+        btnStudentRefreshProfile.setOnClickListener(
+                v -> loadStudentProfile()
+        );
 
         loadStudentProfile();
 
@@ -99,6 +102,10 @@ public class StudentProfileFragment extends Fragment {
                 view.findViewById(R.id.btnStudentRefreshProfile);
     }
 
+    // ==========================================
+    // LOAD STUDENT PROFILE
+    // ==========================================
+
     private void loadStudentProfile() {
 
         FirebaseUser currentUser = auth.getCurrentUser();
@@ -108,10 +115,7 @@ public class StudentProfileFragment extends Fragment {
             return;
         }
 
-        if (btnStudentRefreshProfile != null) {
-            btnStudentRefreshProfile.setEnabled(false);
-            btnStudentRefreshProfile.setText("Refreshing...");
-        }
+        setRefreshButtonEnabled(false);
 
         String email = currentUser.getEmail();
 
@@ -135,32 +139,43 @@ public class StudentProfileFragment extends Fragment {
                     setRefreshButtonEnabled(true);
 
                     if (!document.exists()) {
-                        Toast.makeText(
-                                requireContext(),
-                                "Student profile not found.",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        showMessage("Student profile not found.");
                         return;
                     }
 
-                    String fullName = document.getString("fullName");
+                    String fullName =
+                            document.getString("fullName");
+
                     String registrationNumber =
                             document.getString("registrationNumber");
-                    String department = document.getString("department");
-                    String status = document.getString("status");
+
+                    String department =
+                            document.getString("department");
+
+                    String status =
+                            document.getString("status");
 
                     fullName = getSafeValue(fullName, "Student");
 
                     tvStudentProfileName.setText(fullName);
                     tvStudentProfileFullName.setText(fullName);
-                    tvStudentProfileRole.setText("University Student");
+
+                    tvStudentProfileRole.setText(
+                            "University Student"
+                    );
 
                     tvStudentProfileStudentId.setText(
-                            getSafeValue(registrationNumber, "Not available")
+                            getSafeValue(
+                                    registrationNumber,
+                                    "Not available"
+                            )
                     );
 
                     tvStudentProfileDepartment.setText(
-                            getSafeValue(department, "Not available")
+                            getSafeValue(
+                                    department,
+                                    "Not available"
+                            )
                     );
 
                     tvStudentAccountStatus.setText(
@@ -176,15 +191,20 @@ public class StudentProfileFragment extends Fragment {
 
                     setRefreshButtonEnabled(true);
 
-                    Toast.makeText(
-                            requireContext(),
-                            "Unable to load profile. Please try again.",
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    showMessage(
+                            "Unable to load profile: "
+                                    + error.getMessage()
+                    );
                 });
     }
 
-    private String getSafeValue(String value, String fallback) {
+    // ==========================================
+    // SAFE TEXT
+    // ==========================================
+
+    private String getSafeValue(
+            String value,
+            String fallback) {
 
         if (value == null || value.trim().isEmpty()) {
             return fallback;
@@ -193,6 +213,10 @@ public class StudentProfileFragment extends Fragment {
         return value.trim();
     }
 
+    // ==========================================
+    // REFRESH BUTTON
+    // ==========================================
+
     private void setRefreshButtonEnabled(boolean enabled) {
 
         if (btnStudentRefreshProfile == null) {
@@ -200,10 +224,19 @@ public class StudentProfileFragment extends Fragment {
         }
 
         btnStudentRefreshProfile.setEnabled(enabled);
+
         btnStudentRefreshProfile.setText(
                 enabled ? "Refresh Profile" : "Refreshing..."
         );
+
+        btnStudentRefreshProfile.setAlpha(
+                enabled ? 1f : 0.65f
+        );
     }
+
+    // ==========================================
+    // LOGOUT CONFIRMATION
+    // ==========================================
 
     private void confirmLogout() {
 
@@ -213,9 +246,17 @@ public class StudentProfileFragment extends Fragment {
 
         new AlertDialog.Builder(requireContext())
                 .setTitle("Logout")
-                .setMessage("Are you sure you want to logout from your student account?")
-                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
-                .setPositiveButton("Logout", (dialog, which) -> logoutStudent())
+                .setMessage(
+                        "Are you sure you want to logout from your student account?"
+                )
+                .setNegativeButton(
+                        "Cancel",
+                        (dialog, which) -> dialog.dismiss()
+                )
+                .setPositiveButton(
+                        "Logout",
+                        (dialog, which) -> logoutStudent()
+                )
                 .show();
     }
 
@@ -224,6 +265,10 @@ public class StudentProfileFragment extends Fragment {
         auth.signOut();
         redirectToLogin();
     }
+
+    // ==========================================
+    // REDIRECT TO LOGIN
+    // ==========================================
 
     private void redirectToLogin() {
 
@@ -243,5 +288,16 @@ public class StudentProfileFragment extends Fragment {
 
         startActivity(intent);
         requireActivity().finish();
+    }
+
+    private void showMessage(String message) {
+
+        if (isAdded()) {
+            Toast.makeText(
+                    requireContext(),
+                    message,
+                    Toast.LENGTH_LONG
+            ).show();
+        }
     }
 }

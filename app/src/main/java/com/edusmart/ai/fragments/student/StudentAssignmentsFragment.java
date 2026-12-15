@@ -1,6 +1,6 @@
+
 package com.edusmart.ai.fragments.student;
 
-import android.app.AlertDialog;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -20,13 +20,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.edusmart.ai.R;
 import com.edusmart.ai.adapters.StudentAssignmentAdapter;
 import com.edusmart.ai.models.Assignment;
-import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -47,7 +45,11 @@ public class StudentAssignmentsFragment extends Fragment {
     private FirebaseFirestore db;
     private FirebaseAuth auth;
 
-    private final List<Assignment> allAssignments = new ArrayList<>();
+    private String studentUid;
+    private String registrationNumber;
+
+    private final List<Assignment> allAssignments =
+            new ArrayList<>();
 
     private StudentAssignmentAdapter adapter;
 
@@ -117,8 +119,15 @@ public class StudentAssignmentsFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        loadStudentAssignments();
+
+        if (isAdded()) {
+            loadStudentAssignments();
+        }
     }
+
+    // ==========================================
+    // LOAD STUDENT PROFILE AND ENROLLMENTS
+    // ==========================================
 
     private void loadStudentAssignments() {
 
@@ -127,31 +136,87 @@ public class StudentAssignmentsFragment extends Fragment {
             return;
         }
 
-        String studentId = auth.getCurrentUser().getUid();
+        studentUid = auth.getCurrentUser().getUid();
 
         allAssignments.clear();
         updateAssignmentUI();
 
-        // Step 1: Get approved course enrollments.
+        db.collection("users")
+                .document(studentUid)
+                .get()
+                .addOnSuccessListener(userDocument -> {
+
+                    if (!isAdded()) return;
+
+                    if (!userDocument.exists()) {
+                        showMessage("Student profile not found.");
+                        updateAssignmentUI();
+                        return;
+                    }
+
+                    registrationNumber =
+                            userDocument.getString("registrationNumber");
+
+                    if (registrationNumber == null ||
+                            registrationNumber.trim().isEmpty()) {
+
+                        showMessage(
+                                "Registration number is missing from your profile."
+                        );
+
+                        updateAssignmentUI();
+                        return;
+                    }
+
+                    registrationNumber = registrationNumber.trim();
+
+                    loadApprovedEnrollments();
+
+                })
+                .addOnFailureListener(e -> {
+
+                    if (!isAdded()) return;
+
+                    showMessage(
+                            "Unable to load student profile: "
+                                    + e.getMessage()
+                    );
+
+                    updateAssignmentUI();
+                });
+    }
+
+    // ==========================================
+    // LOAD APPROVED ENROLLMENTS
+    // ==========================================
+
+    private void loadApprovedEnrollments() {
+
         db.collection("enrollments")
-                .whereEqualTo("studentId", studentId)
+                .whereEqualTo("studentId", registrationNumber)
                 .whereEqualTo("status", "approved")
                 .get()
                 .addOnSuccessListener(enrollmentSnapshot -> {
 
+                    if (!isAdded()) return;
+
                     Set<String> courseIds = new HashSet<>();
 
-                    for (com.google.firebase.firestore.DocumentSnapshot document
-                            : enrollmentSnapshot.getDocuments()) {
+                    for (DocumentSnapshot document :
+                            enrollmentSnapshot.getDocuments()) {
 
-                        String courseId = document.getString("courseId");
+                        String courseId =
+                                document.getString("courseId");
 
-                        if (courseId != null && !courseId.trim().isEmpty()) {
-                            courseIds.add(courseId);
+                        if (courseId != null &&
+                                !courseId.trim().isEmpty()) {
+
+                            courseIds.add(courseId.trim());
                         }
                     }
 
                     if (courseIds.isEmpty()) {
+                        allAssignments.clear();
                         updateAssignmentUI();
                         return;
                     }
@@ -161,13 +226,20 @@ public class StudentAssignmentsFragment extends Fragment {
                 })
                 .addOnFailureListener(e -> {
 
+                    if (!isAdded()) return;
+
                     showMessage(
-                            "Unable to load enrollments: " + e.getMessage()
+                            "Unable to load enrollments: "
+                                    + e.getMessage()
                     );
 
                     updateAssignmentUI();
                 });
     }
+
+    // ==========================================
+    // LOAD ASSIGNMENTS FOR APPROVED COURSES
+    // ==========================================
 
     private void loadAssignmentsForCourses(Set<String> courseIds) {
 
@@ -178,15 +250,16 @@ public class StudentAssignmentsFragment extends Fragment {
 
         for (String courseId : courseIds) {
 
-            // Step 2: Load published assignments for this course.
             db.collection("assignments")
                     .whereEqualTo("courseId", courseId)
                     .whereEqualTo("status", "published")
                     .get()
                     .addOnSuccessListener(snapshot -> {
 
-                        for (com.google.firebase.firestore.DocumentSnapshot document
-                                : snapshot.getDocuments()) {
+                        if (!isAdded()) return;
+
+                        for (DocumentSnapshot document :
+                                snapshot.getDocuments()) {
 
                             if (loadedAssignmentIds.add(document.getId())) {
 
@@ -200,13 +273,17 @@ public class StudentAssignmentsFragment extends Fragment {
                     })
                     .addOnFailureListener(e -> {
 
-                        showMessage(
-                                "Unable to load course assignments: "
-                                        + e.getMessage()
-                        );
+                        if (isAdded()) {
+                            showMessage(
+                                    "Unable to load course assignments: "
+                                            + e.getMessage()
+                            );
+                        }
 
                     })
                     .addOnCompleteListener(task -> {
+
+                        if (!isAdded()) return;
 
                         if (remainingQueries.decrementAndGet() == 0) {
                             updateAssignmentUI();
@@ -216,18 +293,28 @@ public class StudentAssignmentsFragment extends Fragment {
         }
     }
 
+    // ==========================================
+    // SEARCH
+    // ==========================================
+
     private void setupSearch() {
 
         etAssignmentSearch.addTextChangedListener(new TextWatcher() {
 
             @Override
             public void beforeTextChanged(
-                    CharSequence s, int start, int count, int after) {
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after) {
             }
 
             @Override
             public void onTextChanged(
-                    CharSequence s, int start, int before, int count) {
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count) {
 
                 filterAssignments(s.toString());
             }
@@ -240,20 +327,25 @@ public class StudentAssignmentsFragment extends Fragment {
 
     private void filterAssignments(String query) {
 
-        String searchText = query.toLowerCase(Locale.getDefault()).trim();
+        String searchText = query
+                .toLowerCase(Locale.ROOT)
+                .trim();
 
         List<Assignment> filteredList = new ArrayList<>();
 
         for (Assignment assignment : allAssignments) {
 
             String title = assignment.getTitle() == null
-                    ? "" : assignment.getTitle().toLowerCase(Locale.getDefault());
+                    ? ""
+                    : assignment.getTitle().toLowerCase(Locale.ROOT);
 
             String courseName = assignment.getCourseName() == null
-                    ? "" : assignment.getCourseName().toLowerCase(Locale.getDefault());
+                    ? ""
+                    : assignment.getCourseName().toLowerCase(Locale.ROOT);
 
             String courseCode = assignment.getCourseCode() == null
-                    ? "" : assignment.getCourseCode().toLowerCase(Locale.getDefault());
+                    ? ""
+                    : assignment.getCourseCode().toLowerCase(Locale.ROOT);
 
             if (title.contains(searchText)
                     || courseName.contains(searchText)
@@ -283,15 +375,22 @@ public class StudentAssignmentsFragment extends Fragment {
         );
     }
 
+    // ==========================================
+    // UPDATE UI
+    // ==========================================
+
     private void updateAssignmentUI() {
 
         int total = allAssignments.size();
 
-        tvTotalAssignments.setText(String.valueOf(total));
+        if (tvTotalAssignments != null) {
+            tvTotalAssignments.setText(String.valueOf(total));
+        }
 
-        // Until student submission tracking is implemented,
-        // published assignments are counted as pending.
-        tvPendingAssignments.setText(String.valueOf(total));
+        // Published assignments are currently counted as pending.
+        if (tvPendingAssignments != null) {
+            tvPendingAssignments.setText(String.valueOf(total));
+        }
 
         filterAssignments(
                 etAssignmentSearch == null
@@ -300,25 +399,31 @@ public class StudentAssignmentsFragment extends Fragment {
         );
     }
 
+    // ==========================================
+    // OPEN ASSIGNMENT DETAILS
+    // ==========================================
 
     private void showAssignmentDetails(Assignment assignment) {
 
-        android.content.Intent intent = new android.content.Intent(
-                requireContext(),
-                com.edusmart.ai.activities.StudentAssignmentSubmissionActivity.class
-        );
+        if (!isAdded() || assignment == null) return;
 
-        intent.putExtra("assignmentId", assignment.getDocumentId());
+        android.content.Intent intent =
+                new android.content.Intent(
+                        requireContext(),
+                        com.edusmart.ai.activities.StudentAssignmentSubmissionActivity.class
+                );
+
+        intent.putExtra(
+                "assignmentId",
+                assignment.getDocumentId()
+        );
 
         startActivity(intent);
     }
 
-
-    private String safeText(String value) {
-        return value == null || value.trim().isEmpty()
-                ? "Not provided"
-                : value;
-    }
+    // ==========================================
+    // MESSAGE
+    // ==========================================
 
     private void showMessage(String message) {
 

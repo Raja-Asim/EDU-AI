@@ -5,18 +5,21 @@
     android:layout_height="match_parent"
     android:background="#F3F6FC"
     android:fillViewport="true"
-    android:clipToPadding="false">
+    android:clipToPadding="false"
+    android:scrollbars="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="20dp"
+        android:paddingBottom="30dp">
 
+        <!-- Page Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ACCOUNT MANAGEMENT"
+            android:text="STUDENT PORTAL"
             android:textColor="#2563EB"
             android:textSize="11sp"
             android:textStyle="bold"
@@ -39,31 +42,33 @@
             android:textColor="#8491A5"
             android:textSize="13sp" />
 
+        <!-- Refresh Profile -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStudentRefreshProfile"
-            android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="18dp"
             android:text="Refresh Profile"
             android:textAllCaps="false"
             android:textColor="#2563EB"
-            android:textSize="12sp"
+            android:textSize="13sp"
+            android:textStyle="bold"
             app:backgroundTint="#E8F0FF"
-            app:cornerRadius="12dp"
+            app:cornerRadius="13dp"
             app:icon="@android:drawable/ic_popup_sync"
-            app:iconTint="#2563EB"
             app:iconGravity="textStart"
-            app:iconSize="16dp"
-            app:strokeWidth="0dp" />
+            app:iconPadding="8dp"
+            app:iconTint="#2563EB"
+            app:strokeColor="#D5E3FF"
+            app:strokeWidth="1dp" />
 
-        <!-- Profile Header -->
+        <!-- Profile Hero Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="22dp"
             app:cardBackgroundColor="#172B4D"
-            app:cardCornerRadius="22dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="4dp"
             app:strokeWidth="0dp">
 
@@ -75,19 +80,17 @@
                 android:padding="25dp">
 
                 <ImageView
-                    android:layout_width="88dp"
-                    android:layout_height="88dp"
-                    android:background="@drawable/ic_student_avatar"
-                    android:padding="19dp"
-                    android:contentDescription="Student avatar"
-                    android:scaleType="fitCenter"
-                    app:tint="#FFFFFF" />
+                    android:layout_width="86dp"
+                    android:layout_height="86dp"
+                    android:contentDescription="Student profile picture"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_student_avatar" />
 
                 <TextView
                     android:id="@+id/tvStudentProfileName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="17dp"
+                    android:layout_marginTop="15dp"
                     android:gravity="center"
                     android:text="Student Name"
                     android:textColor="#FFFFFF"
@@ -98,16 +101,16 @@
                     android:id="@+id/tvStudentProfileRole"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
+                    android:layout_marginTop="9dp"
+                    android:background="#29466F"
+                    android:paddingStart="16dp"
+                    android:paddingTop="7dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="7dp"
                     android:text="University Student"
-                    android:textColor="#B9C9E2"
-                    android:textSize="13sp" />
-
-                <View
-                    android:layout_width="48dp"
-                    android:layout_height="3dp"
-                    android:layout_marginTop="17dp"
-                    android:background="#3B82F6" />
+                    android:textColor="#B9D1FF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -115,16 +118,16 @@
                     android:layout_marginTop="12dp"
                     android:text="EDUSMARTAI UNIVERSITY PORTAL"
                     android:textColor="#B9C9E2"
-                    android:textSize="9sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:textSize="10sp"
+                    android:letterSpacing="0.10" />
 
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Personal Information -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="27dp"
             android:text="Personal Information"
@@ -149,20 +152,20 @@
                 android:padding="19dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="FULL NAME"
                     android:textColor="#8491A5"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.10" />
 
                 <TextView
                     android:id="@+id/tvStudentProfileFullName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Not available"
+                    android:layout_marginTop="7dp"
+                    android:text="Student Name"
                     android:textColor="#172B4D"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -172,32 +175,33 @@
                     android:layout_height="1dp"
                     android:layout_marginTop="17dp"
                     android:layout_marginBottom="17dp"
-                    android:background="#EEF1F6" />
+                    android:background="#EDF1F7" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="EMAIL ADDRESS"
                     android:textColor="#8491A5"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.10" />
 
                 <TextView
                     android:id="@+id/tvStudentProfileEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Not available"
+                    android:layout_marginTop="7dp"
+                    android:text="student@example.com"
                     android:textColor="#172B4D"
                     android:textSize="14sp" />
 
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Academic Information -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
             android:text="Academic Information"
@@ -222,61 +226,65 @@
                 android:padding="19dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="STUDENT ID / REGISTRATION NUMBER"
+                    android:text="REGISTRATION NUMBER"
                     android:textColor="#8491A5"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.06" />
+                    android:letterSpacing="0.10" />
 
                 <TextView
                     android:id="@+id/tvStudentProfileStudentId"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:background="#EFF5FF"
-                    android:padding="13dp"
-                    android:text="Not available"
+                    android:layout_marginTop="9dp"
+                    android:background="@drawable/bg_registration_number"
+                    android:fontFamily="sans"
+                    android:gravity="center_vertical"
+                    android:padding="14dp"
+                    android:text="Registration Number"
                     android:textColor="#2563EB"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.04" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="17dp"
+                    android:layout_marginTop="18dp"
                     android:layout_marginBottom="17dp"
-                    android:background="#EEF1F6" />
+                    android:background="#EDF1F7" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="DEPARTMENT"
                     android:textColor="#8491A5"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.10" />
 
                 <TextView
                     android:id="@+id/tvStudentProfileDepartment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Not available"
+                    android:layout_marginTop="7dp"
+                    android:text="Computer Science"
                     android:textColor="#172B4D"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Account Verification -->
+        <!-- Account Status -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
-            android:text="Account Verification"
+            android:text="Account Information"
             android:textColor="#172B4D"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -286,7 +294,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="13dp"
             app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="17dp"
             app:cardElevation="1dp"
             app:strokeColor="#E8EDF5"
             app:strokeWidth="1dp">
@@ -294,49 +302,45 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="18dp">
+                android:orientation="vertical"
+                android:padding="19dp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Account Status"
-                        android:textColor="#172B4D"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Your university account approval"
-                        android:textColor="#8491A5"
-                        android:textSize="11sp" />
-
-                </LinearLayout>
+                    android:text="ACCOUNT STATUS"
+                    android:textColor="#8491A5"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.10" />
 
                 <TextView
                     android:id="@+id/tvStudentAccountStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
                     android:background="@drawable/bg_status_badge"
-                    android:paddingStart="13dp"
-                    android:paddingEnd="13dp"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp"
-                    android:text="UNKNOWN"
-                    android:textColor="#2563EB"
-                    android:textSize="10sp"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="9dp"
+                    android:text="APPROVED"
+                    android:textColor="#16804A"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Your account status is managed by the university administration."
+                    android:textColor="#8491A5"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Logout -->
@@ -344,8 +348,7 @@
             android:id="@+id/btnStudentLogout"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="25dp"
+            android:layout_marginTop="27dp"
             android:text="Logout"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
@@ -355,6 +358,7 @@
             app:cornerRadius="14dp"
             app:icon="@android:drawable/ic_lock_power_off"
             app:iconGravity="textStart"
+            app:iconPadding="9dp"
             app:iconTint="#FFFFFF" />
 
     </LinearLayout>

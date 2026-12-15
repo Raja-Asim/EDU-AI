@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.activities;
 
 import android.os.Bundle;
@@ -166,28 +167,62 @@ public class FacultySubmissionManagementActivity
                     for (DocumentSnapshot document :
                             snapshot.getDocuments()) {
 
-                        submissions.add(
-                                StudentSubmission.fromDocument(document)
-                        );
+                        StudentSubmission submission =
+                                StudentSubmission.fromDocument(document);
+
+                        // Student name is stored directly in
+                        // the submission document.
+
+                        String savedName =
+                                document.getString("studentName");
+
+                        if (savedName != null
+                                && !savedName.trim().isEmpty()) {
+
+                            submission.setStudentName(
+                                    savedName.trim()
+                            );
+                        }
+
+                        submissions.add(submission);
                     }
+
+                    Collections.sort(
+                            submissions,
+                            (a, b) -> {
+
+                                if (a.getSubmittedAt() == null) return 1;
+
+                                if (b.getSubmittedAt() == null) return -1;
+
+                                return b.getSubmittedAt().compareTo(
+                                        a.getSubmittedAt()
+                                );
+                            }
+                    );
+
+                    progressBar.setVisibility(View.GONE);
+
+                    adapter.setSubmissions(submissions);
+
+                    tvCount.setText(
+                            submissions.size() + " submissions received"
+                    );
 
                     if (submissions.isEmpty()) {
 
-                        progressBar.setVisibility(View.GONE);
-
-                        adapter.setSubmissions(submissions);
-
-                        tvCount.setText(
-                                "0 submissions received"
+                        tvEmpty.setText(
+                                "No students have submitted this assignment yet."
                         );
 
                         tvEmpty.setVisibility(View.VISIBLE);
                         recyclerView.setVisibility(View.GONE);
 
-                        return;
-                    }
+                    } else {
 
-                    loadStudentNames();
+                        tvEmpty.setVisibility(View.GONE);
+                        recyclerView.setVisibility(View.VISIBLE);
+                    }
 
                 })
                 .addOnFailureListener(e -> {
@@ -196,6 +231,12 @@ public class FacultySubmissionManagementActivity
 
                     progressBar.setVisibility(View.GONE);
 
+                    tvEmpty.setText(
+                            "Unable to load submissions. Please try again."
+                    );
+
+                    tvEmpty.setVisibility(View.VISIBLE);
+
                     Toast.makeText(
                             this,
                             "Unable to load submissions: "
@@ -203,118 +244,6 @@ public class FacultySubmissionManagementActivity
                             Toast.LENGTH_LONG
                     ).show();
                 });
-    }
-
-    // ==========================================
-    // LOAD STUDENT NAMES FROM ENROLLMENTS
-    // ==========================================
-
-    private void loadStudentNames() {
-
-        if (submissions.isEmpty()) return;
-
-        final int total = submissions.size();
-
-        final int[] completed = {0};
-
-        for (StudentSubmission submission : submissions) {
-
-            String studentId = submission.getStudentId();
-            String courseId = submission.getCourseId();
-
-            if (studentId == null
-                    || studentId.trim().isEmpty()
-                    || courseId == null
-                    || courseId.trim().isEmpty()) {
-
-                completed[0]++;
-
-                finishNameLoading(
-                        completed[0],
-                        total
-                );
-
-                continue;
-            }
-
-            String enrollmentId =
-                    studentId + "_" + courseId;
-
-            db.collection("enrollments")
-                    .document(enrollmentId)
-                    .get()
-                    .addOnSuccessListener(document -> {
-
-                        if (document.exists()) {
-
-                            String studentName =
-                                    document.getString("studentName");
-
-                            if (studentName != null
-                                    && !studentName.trim().isEmpty()) {
-
-                                submission.setStudentName(
-                                        studentName
-                                );
-                            }
-                        }
-
-                        completed[0]++;
-
-                        finishNameLoading(
-                                completed[0],
-                                total
-                        );
-
-                    })
-                    .addOnFailureListener(e -> {
-
-                        completed[0]++;
-
-                        finishNameLoading(
-                                completed[0],
-                                total
-                        );
-                    });
-        }
-    }
-
-    // ==========================================
-    // FINISH NAME LOADING
-    // ==========================================
-
-    private void finishNameLoading(
-            int completed,
-            int total) {
-
-        if (completed != total) return;
-
-        if (isFinishing() || isDestroyed()) return;
-
-        Collections.sort(
-                submissions,
-                (a, b) -> {
-
-                    if (a.getSubmittedAt() == null) return 1;
-
-                    if (b.getSubmittedAt() == null) return -1;
-
-                    return b.getSubmittedAt().compareTo(
-                            a.getSubmittedAt()
-                    );
-                }
-        );
-
-        adapter.setSubmissions(submissions);
-
-        progressBar.setVisibility(View.GONE);
-
-        tvCount.setText(
-                total + " submissions received"
-        );
-
-        tvEmpty.setVisibility(View.GONE);
-        recyclerView.setVisibility(View.VISIBLE);
     }
 
     // ==========================================
@@ -361,12 +290,13 @@ public class FacultySubmissionManagementActivity
 
         String studentName = submission.getStudentName();
 
-        tvStudent.setText(
+        String studentLabel =
                 studentName != null
                         && !studentName.trim().isEmpty()
                         ? "Student: " + studentName
-                        : "Student ID: " + submission.getStudentId()
-        );
+                        : "Student ID: " + submission.getStudentId();
+
+        tvStudent.setText(studentLabel);
 
         tvAnswer.setText(
                 submission.getAnswerText() == null
@@ -388,6 +318,7 @@ public class FacultySubmissionManagementActivity
         }
 
         if (submission.getFeedback() != null) {
+
             etFeedback.setText(
                     submission.getFeedback()
             );
@@ -402,6 +333,14 @@ public class FacultySubmissionManagementActivity
             tilFeedback.setEnabled(false);
 
             tvGradedInfo.setVisibility(View.VISIBLE);
+
+            tvGradedInfo.setText(
+                    "This submission has already been graded."
+            );
+
+        } else {
+
+            tvGradedInfo.setVisibility(View.GONE);
         }
 
         AlertDialog dialog =
@@ -456,12 +395,13 @@ public class FacultySubmissionManagementActivity
                 int marks;
 
                 try {
+
                     marks = Integer.parseInt(marksText);
 
                 } catch (NumberFormatException e) {
 
                     tilMarks.setError(
-                            "Enter a valid number"
+                            "Enter a valid whole number"
                     );
 
                     return;
@@ -502,11 +442,25 @@ public class FacultySubmissionManagementActivity
             AlertDialog dialog) {
 
         if (auth.getCurrentUser() == null) {
+
             Toast.makeText(
                     this,
                     "Your session has expired. Please log in again.",
                     Toast.LENGTH_LONG
             ).show();
+
+            return;
+        }
+
+        if (!"submitted".equalsIgnoreCase(
+                submission.getStatus())) {
+
+            Toast.makeText(
+                    this,
+                    "Only submitted assignments can be graded.",
+                    Toast.LENGTH_LONG
+            ).show();
+
             return;
         }
 
@@ -546,9 +500,12 @@ public class FacultySubmissionManagementActivity
                             Toast.LENGTH_LONG
                     ).show();
 
-                    dialog.getButton(
-                            AlertDialog.BUTTON_POSITIVE
-                    ).setEnabled(true);
+                    if (dialog.isShowing()) {
+
+                        dialog.getButton(
+                                AlertDialog.BUTTON_POSITIVE
+                        ).setEnabled(true);
+                    }
                 });
     }
 }

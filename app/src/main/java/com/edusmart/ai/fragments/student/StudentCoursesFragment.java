@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.fragments.student;
 
 import android.os.Bundle;
@@ -45,7 +46,12 @@ public class StudentCoursesFragment extends Fragment {
 
     private StudentCourseAdapter adapter;
 
+    // Firebase Authentication UID
     private String studentId;
+
+    // Actual university registration number
+    private String registrationNumber;
+
     private String studentName;
     private String studentDepartment;
 
@@ -56,6 +62,10 @@ public class StudentCoursesFragment extends Fragment {
             new ArrayList<>();
 
     private final Map<String, String> enrollmentStatuses =
+            new HashMap<>();
+
+    // Stores actual random Firestore enrollment document IDs.
+    private final Map<String, String> enrollmentDocumentIds =
             new HashMap<>();
 
     private ListenerRegistration courseListener;
@@ -148,12 +158,28 @@ public class StudentCoursesFragment extends Fragment {
                     }
 
                     studentName = document.getString("fullName");
+
                     studentDepartment =
                             document.getString("department");
+
+                    registrationNumber =
+                            document.getString("registrationNumber");
 
                     if (studentName == null ||
                             studentName.trim().isEmpty()) {
                         studentName = "Student";
+                    }
+
+                    if (registrationNumber == null ||
+                            registrationNumber.trim().isEmpty()) {
+
+                        showEmptyState();
+
+                        showMessage(
+                                "Registration number is missing from your profile."
+                        );
+
+                        return;
                     }
 
                     if (studentDepartment == null ||
@@ -168,6 +194,7 @@ public class StudentCoursesFragment extends Fragment {
                         return;
                     }
 
+                    registrationNumber = registrationNumber.trim();
                     studentDepartment = studentDepartment.trim();
 
                     loadEnrollmentStatuses();
@@ -194,23 +221,27 @@ public class StudentCoursesFragment extends Fragment {
 
         if (enrollmentListener != null) {
             enrollmentListener.remove();
+            enrollmentListener = null;
         }
 
         enrollmentListener = db.collection("enrollments")
-                .whereEqualTo("studentId", studentId)
+                .whereEqualTo("studentId", registrationNumber)
                 .addSnapshotListener((snapshot, error) -> {
 
                     if (!isAdded()) return;
 
                     if (error != null) {
+
                         showMessage(
                                 "Unable to load enrollment records: "
                                         + error.getMessage()
                         );
+
                         return;
                     }
 
                     enrollmentStatuses.clear();
+                    enrollmentDocumentIds.clear();
 
                     if (snapshot != null) {
 
@@ -228,6 +259,12 @@ public class StudentCoursesFragment extends Fragment {
                                 enrollmentStatuses.put(
                                         courseId,
                                         status.toLowerCase(Locale.ROOT)
+                                );
+
+                                // Save the real Firestore document ID.
+                                enrollmentDocumentIds.put(
+                                        courseId,
+                                        enrollment.getId()
                                 );
                             }
                         }
@@ -249,6 +286,7 @@ public class StudentCoursesFragment extends Fragment {
 
         if (courseListener != null) {
             courseListener.remove();
+            courseListener = null;
         }
 
         courseListener = db.collection("courses")
@@ -289,6 +327,7 @@ public class StudentCoursesFragment extends Fragment {
     private void requestEnrollment(DocumentSnapshot course) {
 
         if (studentId == null ||
+                registrationNumber == null ||
                 studentName == null ||
                 studentDepartment == null ||
                 course == null) {
@@ -307,6 +346,13 @@ public class StudentCoursesFragment extends Fragment {
         // Prevent duplicate or unnecessary requests.
         if (existingStatus != null &&
                 !existingStatus.equalsIgnoreCase("rejected")) {
+
+            if ("pending".equalsIgnoreCase(existingStatus)) {
+                showMessage("Your enrollment request is already pending.");
+            } else if ("approved".equalsIgnoreCase(existingStatus)) {
+                showMessage("You are already enrolled in this course.");
+            }
+
             return;
         }
 
@@ -317,139 +363,98 @@ public class StudentCoursesFragment extends Fragment {
             showMessage(
                     "You can only enroll in courses from your department."
             );
+
             return;
         }
 
         adapter.setCourseProcessing(courseId, true);
 
-        String enrollmentId = studentId + "_" + courseId;
+        // Rejected request: update its existing random document ID.
+        if ("rejected".equalsIgnoreCase(existingStatus)) {
 
-        DocumentReference enrollmentRef = db.collection("enrollments")
-                .document(enrollmentId);
+            String existingDocumentId =
+                    enrollmentDocumentIds.get(courseId);
 
-        enrollmentRef.get()
-                .addOnSuccessListener(document -> {
+            if (existingDocumentId == null) {
 
-                    if (!isAdded()) return;
+                adapter.setCourseProcessing(courseId, false);
 
-                    if (document.exists()) {
+                showMessage(
+                        "Enrollment record not found. Please refresh the page."
+                );
 
-                        String status = document.getString("status");
+                return;
+            }
 
-                        if ("pending".equalsIgnoreCase(status)) {
+            DocumentReference enrollmentRef =
+                    db.collection("enrollments")
+                            .document(existingDocumentId);
 
-                            adapter.setCourseProcessing(courseId, false);
+            enrollmentRef.update(
+                            "status", "pending",
+                            "enrolledAt", FieldValue.serverTimestamp()
+                    )
+                    .addOnSuccessListener(unused -> {
 
-                            showMessage(
-                                    "Your enrollment request is already pending."
-                            );
-                            return;
-                        }
+                        if (!isAdded()) return;
 
-                        if ("approved".equalsIgnoreCase(status)) {
+                        adapter.setCourseProcessing(courseId, false);
 
-                            adapter.setCourseProcessing(courseId, false);
+                        showMessage(
+                                "Your enrollment request has been submitted again."
+                        );
+                    })
+                    .addOnFailureListener(error -> {
 
-                            showMessage(
-                                    "You are already enrolled in this course."
-                            );
-                            return;
-                        }
+                        if (!isAdded()) return;
 
-                        if ("rejected".equalsIgnoreCase(status)) {
+                        adapter.setCourseProcessing(courseId, false);
 
-                            enrollmentRef.update(
-                                            "status", "pending",
-                                            "enrolledAt",
-                                            FieldValue.serverTimestamp()
-                                    )
-                                    .addOnSuccessListener(unused -> {
+                        showMessage(
+                                "Could not resubmit request: "
+                                        + error.getMessage()
+                        );
+                    });
 
-                                        if (!isAdded()) return;
+            return;
+        }
 
-                                        adapter.setCourseProcessing(
-                                                courseId,
-                                                false
-                                        );
+        // New enrollment: use an automatically generated document ID.
+        Map<String, Object> enrollmentData = new HashMap<>();
 
-                                        showMessage(
-                                                "Your enrollment request has been submitted again."
-                                        );
-                                    })
-                                    .addOnFailureListener(e -> {
+        enrollmentData.put("studentId", registrationNumber);
+        enrollmentData.put("studentName", studentName);
+        enrollmentData.put("courseId", courseId);
+        enrollmentData.put("courseName", courseName);
+        enrollmentData.put("courseCode", courseCode);
+        enrollmentData.put("department", studentDepartment);
+        enrollmentData.put("status", "pending");
+        enrollmentData.put(
+                "enrolledAt",
+                FieldValue.serverTimestamp()
+        );
 
-                                        if (!isAdded()) return;
-
-                                        adapter.setCourseProcessing(
-                                                courseId,
-                                                false
-                                        );
-
-                                        showMessage(
-                                                "Could not submit request: "
-                                                        + e.getMessage()
-                                        );
-                                    });
-
-                            return;
-                        }
-                    }
-
-                    // Create a new enrollment request.
-
-                    Map<String, Object> enrollmentData =
-                            new HashMap<>();
-
-                    enrollmentData.put("studentId", studentId);
-                    enrollmentData.put("studentName", studentName);
-                    enrollmentData.put("courseId", courseId);
-                    enrollmentData.put("courseName", courseName);
-                    enrollmentData.put("courseCode", courseCode);
-                    enrollmentData.put("department", studentDepartment);
-                    enrollmentData.put("status", "pending");
-                    enrollmentData.put(
-                            "enrolledAt",
-                            FieldValue.serverTimestamp()
-                    );
-
-                    enrollmentRef.set(enrollmentData)
-                            .addOnSuccessListener(unused -> {
-
-                                if (!isAdded()) return;
-
-                                adapter.setCourseProcessing(
-                                        courseId,
-                                        false
-                                );
-
-                                showMessage(
-                                        "Enrollment request submitted successfully."
-                                );
-                            })
-                            .addOnFailureListener(e -> {
-
-                                if (!isAdded()) return;
-
-                                adapter.setCourseProcessing(
-                                        courseId,
-                                        false
-                                );
-
-                                showMessage(
-                                        "Could not submit request: "
-                                                + e.getMessage()
-                                );
-                            });
-                })
-                .addOnFailureListener(e -> {
+        db.collection("enrollments")
+                .add(enrollmentData)
+                .addOnSuccessListener(documentReference -> {
 
                     if (!isAdded()) return;
 
                     adapter.setCourseProcessing(courseId, false);
 
                     showMessage(
-                            "Could not check enrollment: "
-                                    + e.getMessage()
+                            "Enrollment request submitted successfully."
+                    );
+                })
+                .addOnFailureListener(error -> {
+
+                    if (!isAdded()) return;
+
+                    adapter.setCourseProcessing(courseId, false);
+
+                    showMessage(
+                            "Could not submit request: "
+                                    + error.getMessage()
                     );
                 });
     }
@@ -515,7 +520,9 @@ public class StudentCoursesFragment extends Fragment {
             }
         }
 
-        adapter.notifyDataSetChanged();
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
 
         updateCourseUI();
     }

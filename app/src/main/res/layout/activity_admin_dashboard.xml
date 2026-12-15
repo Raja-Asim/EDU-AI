@@ -3,9 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FC"
+    android:background="#F4F7FC"
     android:fillViewport="true"
-    android:clipToPadding="false">
+    android:clipToPadding="false"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,9 +15,9 @@
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
         android:paddingTop="22dp"
-        android:paddingBottom="26dp">
+        android:paddingBottom="28dp">
 
-        <!-- HEADER -->
+        <!-- TOP BRAND HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,49 +35,48 @@
                     android:layout_height="wrap_content"
                     android:text="EDUSMARTAI"
                     android:textColor="#2563EB"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.13" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="ADMINISTRATION PORTAL"
-                    android:textColor="#8492A8"
+                    android:layout_marginTop="4dp"
+                    android:text="UNIVERSITY ADMINISTRATION"
+                    android:textColor="#64748B"
                     android:textSize="10sp"
-                    android:letterSpacing="0.09" />
+                    android:letterSpacing="0.10" />
 
             </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                app:cardBackgroundColor="#E8F0FF"
-                app:cardCornerRadius="17dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                app:cardBackgroundColor="#14243B"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#D7E4FF"
-                app:strokeWidth="1dp">
+                app:strokeWidth="0dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:text="A"
-                    android:textColor="#2563EB"
-                    android:textSize="22sp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="21sp"
                     android:textStyle="bold" />
 
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
 
-        <!-- WELCOME BANNER -->
+        <!-- PREMIUM WELCOME BANNER -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
-            app:cardBackgroundColor="#172B4D"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="#14243B"
             app:cardCornerRadius="25dp"
             app:cardElevation="3dp"
             app:strokeWidth="0dp">
@@ -90,21 +90,23 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="#30466A"
-                    android:paddingHorizontal="13dp"
-                    android:paddingVertical="8dp"
-                    android:text="ADMINISTRATOR"
+                    android:background="#263F60"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="ADMINISTRATOR PORTAL"
                     android:textColor="#BFDBFE"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.10" />
+                    android:letterSpacing="0.09" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="21dp"
+                    android:layout_marginTop="22dp"
                     android:text="Welcome back,"
-                    android:textColor="#C5D2E5"
+                    android:textColor="#CBD5E1"
                     android:textSize="15sp" />
 
                 <TextView
@@ -122,22 +124,23 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
                     android:text="Administrator account"
-                    android:textColor="#C5D2E5"
+                    android:textColor="#B8C7DA"
                     android:textSize="12sp" />
 
                 <View
-                    android:layout_width="45dp"
+                    android:layout_width="46dp"
                     android:layout_height="3dp"
-                    android:layout_marginTop="21dp"
+                    android:layout_marginTop="20dp"
                     android:background="#60A5FA" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
-                    android:text="Your university operations, all in one place."
+                    android:text="Manage your university operations from one central dashboard."
                     android:textColor="#E2EAF5"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp" />
 
             </LinearLayout>
 
@@ -161,7 +164,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Dashboard Overview"
-                    android:textColor="#172033"
+                    android:textColor="#0F172A"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -169,8 +172,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Your university at a glance"
-                    android:textColor="#8492A8"
+                    android:text="University statistics at a glance"
+                    android:textColor="#64748B"
                     android:textSize="12sp" />
 
             </LinearLayout>
@@ -179,16 +182,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="#E8F0FF"
-                android:paddingHorizontal="11dp"
-                android:paddingVertical="7dp"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp"
                 android:text="LIVE DATA"
                 android:textColor="#2563EB"
                 android:textSize="9sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
 
         </LinearLayout>
 
-        <!-- STATISTICS -->
+        <!-- STATISTICS CARDS -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -198,13 +204,13 @@
             <!-- STUDENTS -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
-                android:layout_height="125dp"
+                android:layout_height="126dp"
                 android:layout_weight="1"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="5dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="19dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -212,31 +218,36 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="13dp">
+                    android:padding="12dp">
+
+                    <View
+                        android:layout_width="30dp"
+                        android:layout_height="3dp"
+                        android:background="#2563EB" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
                         android:text="STUDENTS"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="9sp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" />
+                        android:letterSpacing="0.04" />
 
                     <TextView
                         android:id="@+id/tvStudentCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="13dp"
+                        android:layout_marginTop="7dp"
                         android:text="--"
                         android:textColor="#2563EB"
-                        android:textSize="28sp"
+                        android:textSize="27sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
                         android:text="Approved"
                         android:textColor="#94A3B8"
                         android:textSize="10sp" />
@@ -248,13 +259,13 @@
             <!-- FACULTY -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
-                android:layout_height="125dp"
+                android:layout_height="126dp"
                 android:layout_weight="1"
-                android:layout_marginHorizontal="3dp"
+                android:layout_marginHorizontal="5dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="19dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -262,31 +273,36 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="13dp">
+                    android:padding="12dp">
+
+                    <View
+                        android:layout_width="30dp"
+                        android:layout_height="3dp"
+                        android:background="#059669" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
                         android:text="FACULTY"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="9sp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" />
+                        android:letterSpacing="0.04" />
 
                     <TextView
                         android:id="@+id/tvFacultyCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="13dp"
+                        android:layout_marginTop="7dp"
                         android:text="--"
                         android:textColor="#059669"
-                        android:textSize="28sp"
+                        android:textSize="27sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
                         android:text="Approved"
                         android:textColor="#94A3B8"
                         android:textSize="10sp" />
@@ -298,13 +314,13 @@
             <!-- PENDING -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
-                android:layout_height="125dp"
+                android:layout_height="126dp"
                 android:layout_weight="1"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="19dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -312,31 +328,36 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="13dp">
+                    android:padding="12dp">
+
+                    <View
+                        android:layout_width="30dp"
+                        android:layout_height="3dp"
+                        android:background="#D97706" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
                         android:text="PENDING"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="9sp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.05" />
+                        android:letterSpacing="0.04" />
 
                     <TextView
                         android:id="@+id/tvPendingCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="13dp"
+                        android:layout_marginTop="7dp"
                         android:text="--"
                         android:textColor="#D97706"
-                        android:textSize="28sp"
+                        android:textSize="27sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
                         android:text="Applications"
                         android:textColor="#94A3B8"
                         android:textSize="10sp" />
@@ -347,13 +368,13 @@
 
         </LinearLayout>
 
-        <!-- ADMINISTRATION HEADING -->
+        <!-- ADMINISTRATION SECTION -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:text="Administration"
-            android:textColor="#172033"
+            android:textColor="#0F172A"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -362,7 +383,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Manage people and academic resources"
-            android:textColor="#8492A8"
+            android:textColor="#64748B"
             android:textSize="12sp" />
 
         <!-- GRID ROW 1 -->
@@ -372,16 +393,16 @@
             android:layout_marginTop="17dp"
             android:orientation="horizontal">
 
-            <!-- STUDENTS CARD -->
+            <!-- STUDENTS -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="153dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="7dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="19dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -390,18 +411,19 @@
                     android:layout_height="match_parent"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="17dp">
+                    android:padding="16dp">
 
                     <FrameLayout
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
                         android:background="#E8F0FF">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="29dp"
+                            android:layout_height="29dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_admin_students"
                             android:contentDescription="Students icon" />
@@ -413,7 +435,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Students"
-                        android:textColor="#172033"
+                        android:textColor="#14243B"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -422,23 +444,23 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Manage records"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="11sp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- FACULTY CARD -->
+            <!-- FACULTY -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="153dp"
                 android:layout_weight="1"
                 android:layout_marginStart="7dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="19dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -447,18 +469,19 @@
                     android:layout_height="match_parent"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="17dp">
+                    android:padding="16dp">
 
                     <FrameLayout
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
                         android:background="#DDF7EB">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="29dp"
+                            android:layout_height="29dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_admin_faculty"
                             android:contentDescription="Faculty icon" />
@@ -470,7 +493,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Faculty"
-                        android:textColor="#172033"
+                        android:textColor="#14243B"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -479,7 +502,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Manage staff"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="11sp" />
 
                 </LinearLayout>
@@ -495,16 +518,16 @@
             android:layout_marginTop="14dp"
             android:orientation="horizontal">
 
-            <!-- COURSES CARD -->
+            <!-- COURSES -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="153dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="7dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="19dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -513,18 +536,19 @@
                     android:layout_height="match_parent"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="17dp">
+                    android:padding="16dp">
 
                     <FrameLayout
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
                         android:background="#F3E8FF">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="29dp"
+                            android:layout_height="29dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_admin_courses"
                             android:contentDescription="Courses icon" />
@@ -536,7 +560,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Courses"
-                        android:textColor="#172033"
+                        android:textColor="#14243B"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -545,23 +569,23 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Academic courses"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="11sp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- APPROVALS CARD -->
+            <!-- APPROVALS -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="153dp"
                 android:layout_weight="1"
                 android:layout_marginStart="7dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="19dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E3EBF7"
+                app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -570,18 +594,19 @@
                     android:layout_height="match_parent"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="17dp">
+                    android:padding="16dp">
 
                     <FrameLayout
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
                         android:background="#FFF2D6">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="29dp"
+                            android:layout_height="29dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_admin_approvals"
                             android:contentDescription="Approvals icon" />
@@ -593,7 +618,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Approvals"
-                        android:textColor="#172033"
+                        android:textColor="#14243B"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -602,7 +627,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Review applications"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
                         android:textSize="11sp" />
 
                 </LinearLayout>
@@ -617,7 +642,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:text="Academic Operations"
-            android:textColor="#172033"
+            android:textColor="#0F172A"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -626,18 +651,92 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Plan and organize academic activities"
-            android:textColor="#8492A8"
+            android:textColor="#64748B"
             android:textSize="12sp" />
 
-        <!-- TIMETABLE CARD -->
+        <!-- ACADEMIC TERMS -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="96dp"
             android:layout_marginTop="16dp"
             app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="20dp"
+            app:cardCornerRadius="19dp"
             app:cardElevation="1dp"
-            app:strokeColor="#E3EBF7"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:id="@+id/btnAcademicTerms"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <FrameLayout
+                    android:layout_width="49dp"
+                    android:layout_height="49dp"
+                    android:background="#E8F0FF">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="01"
+                        android:textColor="#2563EB"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Academic Term Management"
+                        android:textColor="#14243B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Manage semesters and sessions"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#94A3B8"
+                    android:textSize="29sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- TIMETABLE -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="13dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="19dp"
+            app:cardElevation="1dp"
+            app:strokeColor="#E2E8F0"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -646,18 +745,19 @@
                 android:layout_height="match_parent"
                 android:clickable="true"
                 android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="17dp">
+                android:padding="16dp">
 
                 <FrameLayout
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="49dp"
+                    android:layout_height="49dp"
                     android:background="#E0F2FE">
 
                     <ImageView
-                        android:layout_width="31dp"
-                        android:layout_height="31dp"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_admin_timetable"
                         android:contentDescription="Timetable icon" />
@@ -667,7 +767,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="15dp"
+                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -675,8 +775,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Timetable Management"
-                        android:textColor="#172033"
-                        android:textSize="15sp"
+                        android:textColor="#14243B"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -684,7 +784,81 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="Manage academic schedules"
-                        android:textColor="#8492A8"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#94A3B8"
+                    android:textSize="29sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- SEMESTER RESULTS -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="13dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="19dp"
+            app:cardElevation="1dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:id="@+id/btnSemesterResults"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <FrameLayout
+                    android:layout_width="49dp"
+                    android:layout_height="49dp"
+                    android:background="#E8F0FF">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="GR"
+                        android:textColor="#2563EB"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Semester Results Management"
+                        android:textColor="#14243B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Review, approve and publish results"
+                        android:textColor="#64748B"
                         android:textSize="11sp" />
 
                 </LinearLayout>
@@ -720,10 +894,10 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="18dp"
             android:gravity="center"
-            android:text="EduSmartAI • University Management System"
-            android:textColor="#A0AABC"
+            android:text="EduSmartAI  •  University Management System"
+            android:textColor="#94A3B8"
             android:textSize="10sp" />
 
     </LinearLayout>
