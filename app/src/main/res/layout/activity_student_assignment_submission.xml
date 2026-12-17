@@ -6,7 +6,8 @@
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
     android:fillViewport="true"
-    android:clipToPadding="false">
+    android:clipToPadding="false"
+    android:scrollbars="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,80 +15,112 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Assignment Header -->
+        <!-- ====================================== -->
+        <!-- ASSIGNMENT HERO HEADER                 -->
+        <!-- ====================================== -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@color/brand_navy"
-            app:cardCornerRadius="22dp"
-            app:cardElevation="3dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
             app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="22dp">
+                android:padding="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="EDUSMART AI"
+                        android:textColor="#BFDBFE"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="#263D60"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp"
+                        android:text="ACADEMICS"
+                        android:textColor="#BFDBFE"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"/>
+
+                </LinearLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="EDUSMART AI  /  ACADEMICS"
+                    android:layout_marginTop="27dp"
+                    android:text="ASSIGNMENT DETAILS"
                     android:textColor="#93C5FD"
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.09" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="ASSIGNMENT DETAILS"
-                    android:textColor="#BFDBFE"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.12"/>
 
                 <TextView
                     android:id="@+id/tvSubmissionTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
+                    android:layout_marginTop="10dp"
                     android:text="Assignment Title"
                     android:textColor="#FFFFFF"
-                    android:textSize="25sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"
-                    android:lineSpacingExtra="3dp" />
+                    android:lineSpacingExtra="4dp"/>
 
                 <TextView
                     android:id="@+id/tvSubmissionCourse"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
+                    android:layout_marginTop="10dp"
                     android:textColor="#CBD5E1"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="22dp"
+                    android:background="#38506F"/>
 
                 <ProgressBar
                     android:id="@+id/submissionProgressBar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginTop="18dp"
-                    android:indeterminateTint="#60A5FA" />
+                    android:layout_marginTop="20dp"
+                    android:indeterminateTint="#60A5FA"/>
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Assignment Information -->
+
+        <!-- ====================================== -->
+        <!-- ASSIGNMENT INFORMATION                 -->
+        <!-- ====================================== -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="22dp"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
-            app:cardCornerRadius="18dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="?attr/colorOutlineVariant"
             app:strokeWidth="1dp">
@@ -96,30 +129,31 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Assignment Information"
+                    android:text="Assignment Overview"
                     android:textColor="?attr/colorOnSurface"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:text="Review the requirements before submitting."
+                    android:text="Review the academic requirements before preparing your response."
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp"/>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="14dp"
-                    android:background="?attr/colorOutlineVariant" />
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="18dp"
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <TextView
                     android:id="@+id/tvSubmissionMarks"
@@ -127,34 +161,40 @@
                     android:layout_height="wrap_content"
                     android:textColor="?attr/colorPrimary"
                     android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:id="@+id/tvSubmissionDueDate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="13dp"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="24dp"
                     android:text="INSTRUCTIONS"
                     android:textColor="?attr/colorPrimary"
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.1"/>
 
                 <TextView
                     android:id="@+id/tvSubmissionInstructions"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
+                    android:layout_marginTop="10dp"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="14sp"
-                    android:lineSpacingExtra="5dp" />
+                    android:lineSpacingExtra="6dp"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="20dp"
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -164,22 +204,25 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.1"/>
 
                 <TextView
                     android:id="@+id/tvSubmissionContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
+                    android:layout_marginTop="10dp"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="14sp"
-                    android:lineSpacingExtra="5dp" />
+                    android:lineSpacingExtra="6dp"/>
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Grading Result -->
+
+        <!-- ====================================== -->
+        <!-- GRADING RESULT                         -->
+        <!-- ====================================== -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardGradingResult"
@@ -188,7 +231,7 @@
             android:layout_marginTop="20dp"
             android:visibility="gone"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
-            app:cardCornerRadius="18dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="#60A5FA"
             app:strokeWidth="1dp">
@@ -197,7 +240,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -206,73 +249,76 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.1"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:text="Your Grading Report"
                     android:textColor="?attr/colorOnSurface"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textSize="21sp"
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:id="@+id/tvResultMarks"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="18dp"
                     android:background="@drawable/bg_ai_accent"
-                    android:padding="16dp"
+                    android:padding="18dp"
                     android:text="Your result is not available yet."
                     android:textColor="#FFFFFF"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="23dp"
                     android:text="FACULTY FEEDBACK"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="12sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.06" />
+                    android:letterSpacing="0.08"/>
 
                 <TextView
                     android:id="@+id/tvResultFeedback"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
+                    android:layout_marginTop="10dp"
                     android:background="?attr/colorSurface"
-                    android:padding="14dp"
+                    android:padding="16dp"
                     android:text="Faculty feedback will appear here after grading."
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="14sp"
-                    android:lineSpacingExtra="5dp" />
+                    android:lineSpacingExtra="5dp"/>
 
                 <TextView
                     android:id="@+id/tvResultGradedAt"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="18dp"
                     android:text="Grading date: Pending"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"/>
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Student Submission -->
+
+        <!-- ====================================== -->
+        <!-- STUDENT SUBMISSION                     -->
+        <!-- ====================================== -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="24dp"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
-            app:cardCornerRadius="18dp"
+            app:cardCornerRadius="22dp"
             app:cardElevation="0dp"
             app:strokeColor="?attr/colorOutlineVariant"
             app:strokeWidth="1dp">
@@ -281,73 +327,220 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Your Submission"
+                    android:text="Submit Your Work"
                     android:textColor="?attr/colorOnSurface"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                    android:textSize="21sp"
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Prepare your response and submit it for faculty evaluation."
+                    android:layout_marginTop="7dp"
+                    android:text="Prepare your response and attach your document for faculty evaluation."
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
+                    android:lineSpacingExtra="4dp"/>
+
+
+                <!-- TEXT ANSWER -->
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="24dp"
                     android:text="YOUR ANSWER"
                     android:textColor="?attr/colorPrimary"
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.1"/>
 
                 <EditText
                     android:id="@+id/etStudentAnswer"
                     android:layout_width="match_parent"
                     android:layout_height="190dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="11dp"
                     android:background="@drawable/bg_student_answer"
                     android:gravity="top|start"
                     android:hint="Write your assignment answer here..."
                     android:inputType="textMultiLine|textCapSentences"
-                    android:padding="16dp"
+                    android:padding="17dp"
                     android:textColor="?attr/colorOnSurface"
                     android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:textSize="14sp"
-                    android:lineSpacingExtra="4dp" />
+                    android:lineSpacingExtra="5dp"/>
+
+
+                <!-- ====================================== -->
+                <!-- PDF ATTACHMENT                         -->
+                <!-- ====================================== -->
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPdfAttachment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="17dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="PDF Attachment"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="16sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="#DBEAFE"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="5dp"
+                                android:text="PDF"
+                                android:textColor="#1D4ED8"
+                                android:textSize="10sp"
+                                android:textStyle="bold"/>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:text="Attach your completed assignment as a PDF document."
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="13sp"
+                            android:lineSpacingExtra="3dp"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAttachPdf"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginTop="16dp"
+                            android:text="Choose PDF Document"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="?attr/colorPrimary"
+                            app:cornerRadius="13dp"
+                            app:strokeColor="?attr/colorPrimary"
+                            app:strokeWidth="1dp"
+                            app:backgroundTint="?attr/colorSurface"/>
+
+                        <!-- SELECTED PDF -->
+
+                        <LinearLayout
+                            android:id="@+id/layoutSelectedPdf"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="?attr/colorSurfaceContainerLow"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="12dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:gravity="center"
+                                android:background="#FEE2E2"
+                                android:text="PDF"
+                                android:textColor="#B91C1C"
+                                android:textSize="10sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:id="@+id/tvSelectedPdfName"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="assignment.pdf"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:maxLines="2"
+                                android:ellipsize="middle"/>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnRemovePdf"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:text="Remove"
+                                android:textAllCaps="false"
+                                android:textSize="12sp"
+                                android:textColor="#B91C1C"
+                                app:cornerRadius="10dp"
+                                app:backgroundTint="#FEE2E2"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!-- SUBMISSION STATUS -->
 
                 <TextView
                     android:id="@+id/tvSubmissionStatus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:padding="12dp"
+                    android:layout_marginTop="22dp"
                     android:background="?attr/colorSurface"
+                    android:padding="15dp"
                     android:text="Status: Not Submitted"
                     android:textColor="?attr/colorPrimary"
                     android:textStyle="bold"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"/>
+
+
+                <!-- SUBMIT BUTTON -->
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSubmitAssignment"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="16dp"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="17dp"
                     android:text="Submit Assignment"
                     android:textAllCaps="false"
                     android:textSize="15sp"
                     android:textStyle="bold"
-                    app:cornerRadius="14dp"
-                    app:backgroundTint="@color/brand_blue" />
+                    android:textColor="#FFFFFF"
+                    app:cornerRadius="15dp"
+                    app:backgroundTint="@color/brand_blue"
+                    app:elevation="2dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="Please review your work before final submission."
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp"/>
 
             </LinearLayout>
 

@@ -56,6 +56,7 @@ public class StudentAssignmentsFragment extends Fragment {
     public StudentAssignmentsFragment() {
         // Required empty public constructor
     }
+    private String studentDepartment;
 
     @Nullable
     @Override
@@ -169,6 +170,17 @@ public class StudentAssignmentsFragment extends Fragment {
                     }
 
                     registrationNumber = registrationNumber.trim();
+                    studentDepartment = userDocument.getString("department");
+
+                    if (studentDepartment == null ||
+                            studentDepartment.trim().isEmpty()) {
+
+                        showMessage("Student department is missing from your profile.");
+                        updateAssignmentUI();
+                        return;
+                    }
+
+                    studentDepartment = studentDepartment.trim();
 
                     loadApprovedEnrollments();
 
@@ -253,6 +265,7 @@ public class StudentAssignmentsFragment extends Fragment {
             db.collection("assignments")
                     .whereEqualTo("courseId", courseId)
                     .whereEqualTo("status", "published")
+                    .whereEqualTo("department", studentDepartment)
                     .get()
                     .addOnSuccessListener(snapshot -> {
 

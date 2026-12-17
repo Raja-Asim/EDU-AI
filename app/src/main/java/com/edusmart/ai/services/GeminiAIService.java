@@ -17,9 +17,7 @@ import com.google.firebase.ai.type.GenerateContentResponse;
 import com.google.firebase.ai.type.GenerativeBackend;
 
 public class GeminiAIService {
-
-    private static final String MODEL_NAME = "gemini-4-hydrogen";
-
+    private static final String MODEL_NAME = "gemini-3.8-flash";
     private static final String SYSTEM_PROMPT =
             "You are EduSmartAI, an educational AI assistant inside a university LMS. " +
                     "Help students understand academic concepts, prepare study materials, " +
@@ -116,14 +114,14 @@ public class GeminiAIService {
                     @Override
                     public void onFailure(Throwable throwable) {
 
-                        String error = throwable.getMessage();
+                        String error = throwable != null ? throwable.getMessage() : null;
+                        if (error != null && error.contains("App attestation failed")) {
+                            error = "Firebase App Check attestation failed (403). Please register your debug token from Logcat in the Firebase Console (App Check -> Apps -> Manage debug tokens).";
+                        }
+                        final String finalError = error != null ? error : "Unable to connect to AI service.";
 
                         mainHandler.post(() ->
-                                callback.onError(
-                                        error != null
-                                                ? error
-                                                : "Unable to connect to AI service."
-                                )
+                                callback.onError(finalError)
                         );
                     }
                 },

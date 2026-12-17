@@ -131,7 +131,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="8dp"
-                    android:backgroundTint="#2563EB"
+                    android:background="@drawable/bg_ai_spinner"
                     android:padding="12dp"
                     android:popupBackground="#FFFFFF"
                     android:spinnerMode="dropdown" />
@@ -247,7 +247,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="8dp"
-                    android:backgroundTint="#2563EB"
+                    android:background="@drawable/bg_ai_spinner"
                     android:padding="12dp"
                     android:popupBackground="#FFFFFF"
                     android:spinnerMode="dropdown" />
@@ -267,7 +267,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="8dp"
-                    android:backgroundTint="#2563EB"
+                    android:background="@drawable/bg_ai_spinner"
                     android:padding="12dp"
                     android:popupBackground="#FFFFFF"
                     android:spinnerMode="dropdown" />
@@ -424,21 +424,23 @@
                     android:textColor="#172B4D"
                     android:textSize="17sp"
                     android:textStyle="bold" />
-
                 <EditText
                     android:id="@+id/etAIGeneratedAssignment"
                     android:layout_width="match_parent"
-                    android:layout_height="350dp"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
+                    android:layout_height="wrap_content"
+                    android:minHeight="250dp"
+                    android:maxHeight="600dp"
                     android:gravity="top|start"
                     android:inputType="textMultiLine|textCapSentences"
-                    android:nestedScrollingEnabled="true"
-                    android:overScrollMode="ifContentScrolls"
                     android:padding="16dp"
                     android:scrollbars="vertical"
+                    android:overScrollMode="ifContentScrolls"
+                    android:background="@drawable/bg_ai_input"
                     android:textColor="#172B4D"
+                    android:textColorHint="#9AA7B8"
                     android:textSize="14sp" />
+
+
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSaveAIAssignmentDraft"

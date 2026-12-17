@@ -313,6 +313,7 @@ public class AIAssignmentGeneratorActivity extends AppCompatActivity {
     // PROFESSIONAL SPINNER ADAPTER
     // ---------------------------------------------------------
 
+
     private ArrayAdapter<String> createStyledSpinnerAdapter(
             List<String> items
     ) {
@@ -336,7 +337,13 @@ public class AIAssignmentGeneratorActivity extends AppCompatActivity {
 
                 textView.setTextColor(Color.parseColor("#172B4D"));
                 textView.setTextSize(14);
+                textView.setTypeface(
+                        android.graphics.Typeface.DEFAULT,
+                        android.graphics.Typeface.BOLD
+                );
                 textView.setPadding(16, 12, 16, 12);
+                textView.setSingleLine(true);
+                textView.setEllipsize(android.text.TextUtils.TruncateAt.END);
 
                 return textView;
             }
@@ -355,12 +362,14 @@ public class AIAssignmentGeneratorActivity extends AppCompatActivity {
                 textView.setTextColor(Color.parseColor("#172B4D"));
                 textView.setTextSize(14);
                 textView.setBackgroundColor(Color.WHITE);
-                textView.setPadding(24, 18, 24, 18);
+                textView.setPadding(24, 16, 24, 16);
+                textView.setMinHeight(52);
 
                 return textView;
             }
         };
     }
+
 
     // ---------------------------------------------------------
     // ASSIGNMENT TYPE SPINNER
@@ -716,9 +725,14 @@ public class AIAssignmentGeneratorActivity extends AppCompatActivity {
                             etAIGeneratedAssignment.setText("");
                             btnSaveAIAssignmentDraft.setEnabled(false);
 
+                            String msg = error != null ? error.getMessage() : "Unknown error";
+                            if (msg != null && msg.contains("App attestation failed")) {
+                                msg = "Firebase App Check attestation failed (403). Register your debug token from Logcat in Firebase Console -> App Check -> Apps -> Manage debug tokens.";
+                            }
+
                             Toast.makeText(
                                     AIAssignmentGeneratorActivity.this,
-                                    "Gemini generation failed: " + error.getMessage(),
+                                    "Gemini generation failed: " + msg,
                                     Toast.LENGTH_LONG
                             ).show();
                         });

@@ -27,6 +27,9 @@ android {
             }
         }
     }
+    buildFeatures {
+        buildConfig = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -56,10 +59,12 @@ dependencies {
     // Firebase AI Logic - Gemini
     implementation("com.google.firebase:firebase-ai")
 
-// Firebase App Check - Development
+// Firebase App Check
     implementation("com.google.firebase:firebase-appcheck-debug")
+    implementation("com.google.firebase:firebase-appcheck-playintegrity")
 
 // Required for Firebase AI Logic Java operations
     implementation("com.google.guava:guava:31.0.1-android")
     implementation("org.reactivestreams:reactive-streams:1.0.4")
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
 }

@@ -7,7 +7,24 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.net.Uri;
+import android.content.Intent;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
+import android.content.Intent;
+import android.util.Log;
 
+import androidx.activity.result.IntentSenderRequest;
+
+import com.google.android.gms.auth.api.identity.AuthorizationRequest;
+import com.google.android.gms.auth.api.identity.AuthorizationResult;
+import com.google.android.gms.auth.api.identity.Identity;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.common.api.Scope;
+
+import java.util.Collections;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -18,6 +35,10 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.Arrays;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.identity.AuthorizationRequest;
+import com.google.android.gms.common.api.Scope;
 
 import java.text.SimpleDateFormat;
 import java.util.HashMap;
@@ -38,6 +59,15 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
     private EditText etAnswer;
     private MaterialButton btnSubmit;
     private ProgressBar progressBar;
+    private MaterialButton btnAttachPdf;
+    private MaterialButton btnRemovePdf;
+    private View layoutSelectedPdf;
+    private TextView tvSelectedPdfName;
+
+    private Uri selectedPdfUri;
+    private String selectedPdfName;
+
+    private ActivityResultLauncher<String[]> pdfPickerLauncher;
 
     private String assignmentId;
     private String studentId;
@@ -47,6 +77,9 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
     private String registrationNumber;
     private String department;
     private String enrollmentId;
+    private String driveAccessToken;
+    private ActivityResultLauncher<IntentSenderRequest>
+            driveAuthorizationLauncher;
 
     private long totalMarks = 0;
     private Timestamp assignmentDueDate;
@@ -75,6 +108,50 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
         studentId = auth.getCurrentUser().getUid();
 
         initializeViews();
+        pdfPickerLauncher = registerForActivityResult(
+                new ActivityResultContracts.OpenDocument(),
+                uri -> {
+                    if (uri != null) {
+                        selectedPdfUri = uri;
+                        selectedPdfName = getFileName(uri);
+
+                        tvSelectedPdfName.setText(selectedPdfName);
+                        layoutSelectedPdf.setVisibility(View.VISIBLE);
+
+                        requestDriveAuthorization();
+                    }
+                }
+        );
+
+        driveAuthorizationLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartIntentSenderForResult(),
+                result -> {
+                    if (result.getResultCode() != RESULT_OK
+                            || result.getData() == null) {
+                        showMessage("Google Drive authorization was cancelled.");
+                        return;
+                    }
+
+                    try {
+                        AuthorizationResult authorizationResult =
+                                Identity.getAuthorizationClient(this)
+                                        .getAuthorizationResultFromIntent(
+                                                result.getData()
+                                        );
+
+                        driveAccessToken = authorizationResult.getAccessToken();
+
+                        if (driveAccessToken != null && !driveAccessToken.isEmpty()) {
+                            showMessage("Google Drive authorization successful!");
+                        } else {
+                            showMessage("Unable to obtain Google Drive access.");
+                        }
+
+                    } catch (ApiException e) {
+                        showMessage("Authorization failed: " + e.getMessage());
+                    }
+                }
+        );
 
         btnSubmit.setOnClickListener(v -> submitAssignment());
 
@@ -101,6 +178,22 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
         etAnswer = findViewById(R.id.etStudentAnswer);
         btnSubmit = findViewById(R.id.btnSubmitAssignment);
         progressBar = findViewById(R.id.submissionProgressBar);
+        btnAttachPdf = findViewById(R.id.btnAttachPdf);
+        btnRemovePdf = findViewById(R.id.btnRemovePdf);
+        layoutSelectedPdf = findViewById(R.id.layoutSelectedPdf);
+        tvSelectedPdfName = findViewById(R.id.tvSelectedPdfName);
+
+        layoutSelectedPdf.setVisibility(View.GONE);
+
+        btnAttachPdf.setOnClickListener(v ->
+                pdfPickerLauncher.launch(new String[]{"application/pdf"})
+        );
+
+        btnRemovePdf.setOnClickListener(v -> {
+            selectedPdfUri = null;
+            selectedPdfName = null;
+            layoutSelectedPdf.setVisibility(View.GONE);
+        });
 
         cardGradingResult.setVisibility(View.GONE);
 
@@ -212,19 +305,67 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
     private String getSubmissionDocumentId() {
         return studentId + "_" + assignmentId;
     }
+    private String getFileName(Uri uri) {
+
+        String fileName = "Attached PDF";
+
+        try (Cursor cursor = getContentResolver().query(
+                uri,
+                null,
+                null,
+                null,
+                null
+        )) {
+
+            if (cursor != null && cursor.moveToFirst()) {
+
+                int nameIndex = cursor.getColumnIndex(
+                        OpenableColumns.DISPLAY_NAME
+                );
+
+                if (nameIndex != -1) {
+                    String name = cursor.getString(nameIndex);
+
+                    if (name != null && !name.trim().isEmpty()) {
+                        fileName = name;
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+            showMessage("Unable to read PDF filename.");
+        }
+
+        return fileName;
+    }
+
 
     private void checkExistingSubmission() {
 
         db.collection("submissions")
-                .document(getSubmissionDocumentId())
+                .whereEqualTo("studentId", studentId)
                 .get()
-                .addOnSuccessListener(document -> {
+                .addOnSuccessListener(snapshot -> {
 
-                    if (document.exists()) {
+                    DocumentSnapshot existingDocument = null;
+
+                    for (DocumentSnapshot document : snapshot.getDocuments()) {
+
+                        String savedAssignmentId =
+                                document.getString("assignmentId");
+
+                        if (assignmentId.equals(savedAssignmentId)) {
+                            existingDocument = document;
+                            break;
+                        }
+                    }
+
+                    if (existingDocument != null) {
 
                         alreadySubmitted = true;
 
-                        String savedAnswer = document.getString("answerText");
+                        String savedAnswer =
+                                existingDocument.getString("answerText");
 
                         etAnswer.setText(
                                 savedAnswer == null ? "" : savedAnswer
@@ -235,13 +376,14 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                         btnSubmit.setEnabled(false);
                         btnSubmit.setText("Already Submitted");
 
-                        String status = document.getString("status");
+                        String status =
+                                existingDocument.getString("status");
 
                         tvSubmissionStatus.setText(
                                 "Status: " + safeText(status)
                         );
 
-                        loadGradingResult(document);
+                        loadGradingResult(existingDocument);
 
                     } else {
 
@@ -280,7 +422,6 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                     );
                 });
     }
-
     // ==========================================
     // DISPLAY GRADING RESULT
     // ==========================================
@@ -341,6 +482,43 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
                     "Grading date not available"
             );
         }
+    }
+    private void requestDriveAuthorization() {
+
+        AuthorizationRequest request = AuthorizationRequest.builder()
+                .setRequestedScopes(
+                        Arrays.asList(
+                                new Scope("https://www.googleapis.com/auth/drive.file")
+                        )
+                )
+                .build();
+
+        Identity.getAuthorizationClient(this)
+                .authorize(request)
+                .addOnSuccessListener(result -> {
+
+                    if (result.hasResolution()) {
+
+                        driveAuthorizationLauncher.launch(
+                                new IntentSenderRequest.Builder(
+                                        result.getPendingIntent().getIntentSender()
+                                ).build()
+                        );
+
+                    } else {
+
+                        driveAccessToken = result.getAccessToken();
+
+                        if (driveAccessToken != null && !driveAccessToken.isEmpty()) {
+                            showMessage("Google Drive authorization successful!");
+                        } else {
+                            showMessage("Unable to obtain Google Drive access.");
+                        }
+                    }
+                })
+                .addOnFailureListener(e ->
+                        showMessage("Drive authorization failed: " + e.getMessage())
+                );
     }
 
     // ==========================================
@@ -506,14 +684,25 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
 
     private void verifySubmissionBeforeSaving(String answer) {
 
-        btnSubmit.setText("Preparing Submission...");
-
         db.collection("submissions")
-                .document(getSubmissionDocumentId())
+                .whereEqualTo("studentId", studentId)
                 .get()
-                .addOnSuccessListener(existingDocument -> {
+                .addOnSuccessListener(snapshot -> {
 
-                    if (existingDocument.exists()) {
+                    boolean found = false;
+
+                    for (DocumentSnapshot document : snapshot.getDocuments()) {
+
+                        String savedAssignmentId =
+                                document.getString("assignmentId");
+
+                        if (assignmentId.equals(savedAssignmentId)) {
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (found) {
 
                         submissionInProgress = false;
                         alreadySubmitted = true;
@@ -529,15 +718,10 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
 
                     if (isPastDeadline()) {
 
-                        failSubmission(
-                                "The deadline has passed. Submission blocked."
-                        );
+                        submissionInProgress = false;
 
-                        etAnswer.setEnabled(false);
-                        btnSubmit.setText("Deadline Passed");
-
-                        tvSubmissionStatus.setText(
-                                "Status: Submission Deadline Passed"
+                        showMessage(
+                                "The submission deadline has passed."
                         );
 
                         return;
@@ -545,13 +729,13 @@ public class StudentAssignmentSubmissionActivity extends AppCompatActivity {
 
                     saveSubmission(answer);
                 })
-                .addOnFailureListener(e ->
-                        failSubmission(
-                                "Unable to verify submission: " + e.getMessage()
-                        )
-                );
-    }
+                .addOnFailureListener(e -> {
 
+                    failSubmission(
+                            "Unable to verify submission: " + e.getMessage()
+                    );
+                });
+    }
     // ==========================================
     // SAVE SUBMISSION
     // ==========================================

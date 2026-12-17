@@ -430,6 +430,7 @@ public class StudentHomeFragment extends Fragment {
     // PUBLISHED ASSIGNMENTS
     // ==========================================
 
+
     private void loadPublishedAssignments(Set<String> courseIds) {
 
         if (courseIds.isEmpty()) {
@@ -442,54 +443,86 @@ public class StudentHomeFragment extends Fragment {
             return;
         }
 
-        firestore.collection("assignments")
-                .whereEqualTo("status", "published")
+        firestore.collection("users")
+                .document(studentId)
                 .get()
-                .addOnSuccessListener(snapshot -> {
+                .addOnSuccessListener(userDocument -> {
 
                     if (!isAdded()) return;
 
-                    Set<String> relevantAssignmentIds =
-                            new HashSet<>();
-
-                    for (DocumentSnapshot document
-                            : snapshot.getDocuments()) {
-
-                        String courseId =
-                                document.getString("courseId");
-
-                        if (courseId != null
-                                && courseIds.contains(courseId)) {
-
-                            relevantAssignmentIds.add(
-                                    document.getId()
-                            );
-                        }
+                    if (!userDocument.exists()) {
+                        showMessage("Student profile not found.");
+                        return;
                     }
 
-                    tvStudentAssignmentCount.setText(
-                            String.valueOf(
-                                    relevantAssignmentIds.size()
-                            )
-                    );
+                    String department =
+                            userDocument.getString("department");
 
-                    checkPendingSubmissions(
-                            relevantAssignmentIds
-                    );
+                    if (department == null || department.trim().isEmpty()) {
+                        showMessage("Student department is missing.");
+                        return;
+                    }
+
+                    firestore.collection("assignments")
+                            .whereEqualTo("status", "published")
+                            .whereEqualTo("department", department.trim())
+                            .get()
+                            .addOnSuccessListener(snapshot -> {
+
+                                if (!isAdded()) return;
+
+                                Set<String> relevantAssignmentIds =
+                                        new HashSet<>();
+
+                                for (DocumentSnapshot document :
+                                        snapshot.getDocuments()) {
+
+                                    String courseId =
+                                            document.getString("courseId");
+
+                                    if (courseId != null &&
+                                            courseIds.contains(courseId)) {
+
+                                        relevantAssignmentIds.add(
+                                                document.getId()
+                                        );
+                                    }
+                                }
+
+                                tvStudentAssignmentCount.setText(
+                                        String.valueOf(
+                                                relevantAssignmentIds.size()
+                                        )
+                                );
+
+                                checkPendingSubmissions(
+                                        relevantAssignmentIds
+                                );
+                            })
+                            .addOnFailureListener(e -> {
+
+                                if (!isAdded()) return;
+
+                                tvStudentAssignmentCount.setText("--");
+                                tvStudentPendingTasks.setText("--");
+
+                                showMessage(
+                                        "Unable to load assignments: "
+                                                + e.getMessage()
+                                );
+                            });
                 })
                 .addOnFailureListener(e -> {
 
                     if (!isAdded()) return;
 
-                    tvStudentAssignmentCount.setText("--");
-                    tvStudentPendingTasks.setText("--");
-
                     showMessage(
-                            "Unable to load assignments: "
+                            "Unable to load student department: "
                                     + e.getMessage()
                     );
                 });
     }
+
 
     // ==========================================
     // PENDING SUBMISSIONS
