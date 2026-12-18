@@ -16,7 +16,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.edusmart.ai.R;
-
 import com.edusmart.ai.adapters.FacultyCourseAdapter;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;
@@ -24,7 +23,6 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,12 +70,16 @@ public class FacultyCoursesFragment extends Fragment {
 
         adapter = new FacultyCourseAdapter();
 
-        rvFacultyCourses.setLayoutManager(
-                new LinearLayoutManager(requireContext())
-        );
+        LinearLayoutManager layoutManager =
+                new LinearLayoutManager(requireContext());
 
+        rvFacultyCourses.setLayoutManager(layoutManager);
         rvFacultyCourses.setAdapter(adapter);
+
+        // The NestedScrollView handles scrolling for the complete page.
         rvFacultyCourses.setNestedScrollingEnabled(false);
+        rvFacultyCourses.setHasFixedSize(false);
+        rvFacultyCourses.setItemAnimator(null);
 
         setupSearch();
         loadFacultyCourses();
@@ -98,7 +100,7 @@ public class FacultyCoursesFragment extends Fragment {
                 .whereEqualTo("facultyId", facultyUid)
                 .addSnapshotListener((snapshot, error) -> {
 
-                    if (!isAdded()) {
+                    if (!isAdded() || getView() == null) {
                         return;
                     }
 
@@ -108,6 +110,7 @@ public class FacultyCoursesFragment extends Fragment {
                                 "Unable to load courses: " + error.getMessage(),
                                 Toast.LENGTH_LONG
                         ).show();
+
                         return;
                     }
 
@@ -122,11 +125,13 @@ public class FacultyCoursesFragment extends Fragment {
                             String.valueOf(allCourses.size())
                     );
 
-                    filterCourses(
-                            etCourseSearch.getText() != null
-                                    ? etCourseSearch.getText().toString()
-                                    : ""
-                    );
+                    String searchText = "";
+
+                    if (etCourseSearch.getText() != null) {
+                        searchText = etCourseSearch.getText().toString();
+                    }
+
+                    filterCourses(searchText);
                 });
     }
 
@@ -160,6 +165,10 @@ public class FacultyCoursesFragment extends Fragment {
 
     private void filterCourses(String query) {
 
+        if (adapter == null || tvCourseResults == null) {
+            return;
+        }
+
         List<DocumentSnapshot> filteredCourses = new ArrayList<>();
 
         String searchText = query.trim().toLowerCase();
@@ -169,8 +178,13 @@ public class FacultyCoursesFragment extends Fragment {
             String courseName = document.getString("courseName");
             String courseCode = document.getString("courseCode");
 
-            if (courseName == null) courseName = "";
-            if (courseCode == null) courseCode = "";
+            if (courseName == null) {
+                courseName = "";
+            }
+
+            if (courseCode == null) {
+                courseCode = "";
+            }
 
             if (courseName.toLowerCase().contains(searchText)
                     || courseCode.toLowerCase().contains(searchText)) {
@@ -211,7 +225,6 @@ public class FacultyCoursesFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        super.onDestroyView();
 
         if (timetableListener != null) {
             timetableListener.remove();
@@ -219,5 +232,14 @@ public class FacultyCoursesFragment extends Fragment {
         }
 
         allCourses.clear();
+
+        rvFacultyCourses = null;
+        tvTotalCourses = null;
+        tvCourseResults = null;
+        etCourseSearch = null;
+        cardEmptyCourses = null;
+        adapter = null;
+
+        super.onDestroyView();
     }
 }

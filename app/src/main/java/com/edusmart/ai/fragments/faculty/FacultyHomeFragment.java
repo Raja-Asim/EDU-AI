@@ -17,14 +17,12 @@ import com.edusmart.ai.R;
 import com.edusmart.ai.activities.AIAssignmentGeneratorActivity;
 import com.edusmart.ai.activities.FacultySemesterResultsActivity;
 import com.edusmart.ai.activities.ManualAssignmentActivity;
-
+import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.QuerySnapshot;
-
-import com.google.android.material.card.MaterialCardView;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -45,7 +43,11 @@ public class FacultyHomeFragment extends Fragment {
 
     private ListenerRegistration timetableListener;
 
-    public FacultyHomeFragment() {}
+    private String facultyUid;
+    private String facultyDepartment;
+
+    public FacultyHomeFragment() {
+    }
 
     @Nullable
     @Override
@@ -100,32 +102,26 @@ public class FacultyHomeFragment extends Fragment {
 
         cardCreateAssignment.setOnClickListener(v -> {
 
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     requireContext(),
                     ManualAssignmentActivity.class
-            );
-
-            startActivity(intent);
+            ));
         });
 
         cardGenerateQuiz.setOnClickListener(v -> {
 
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     requireContext(),
                     AIAssignmentGeneratorActivity.class
-            );
-
-            startActivity(intent);
+            ));
         });
 
         btnSemesterResults.setOnClickListener(v -> {
 
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     requireContext(),
                     FacultySemesterResultsActivity.class
-            );
-
-            startActivity(intent);
+            ));
         });
     }
 
@@ -136,7 +132,71 @@ public class FacultyHomeFragment extends Fragment {
             return;
         }
 
-        String facultyUid = auth.getCurrentUser().getUid();
+        facultyUid = auth.getCurrentUser().getUid();
+
+        loadFacultyProfile();
+
+        loadAttendanceCount(facultyUid);
+    }
+
+    // Load faculty department before querying enrollments.
+    private void loadFacultyProfile() {
+
+        db.collection("users")
+                .document(facultyUid)
+                .get()
+                .addOnSuccessListener(document -> {
+
+                    if (!isAdded() || getView() == null) {
+                        return;
+                    }
+
+                    if (!document.exists()) {
+                        tvStudentCount.setText("--");
+                        tvCourseCount.setText("--");
+                        return;
+                    }
+
+                    facultyDepartment =
+                            document.getString("department");
+
+                    if (facultyDepartment == null ||
+                            facultyDepartment.trim().isEmpty()) {
+
+                        tvStudentCount.setText("--");
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Faculty department is missing.",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                        return;
+                    }
+
+                    facultyDepartment =
+                            facultyDepartment.trim();
+
+                    loadFacultyTimetable();
+                })
+                .addOnFailureListener(error -> {
+
+                    if (isAdded() && getView() != null) {
+
+                        tvStudentCount.setText("--");
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Unable to load faculty profile: "
+                                        + error.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+    // Load assigned courses.
+    private void loadFacultyTimetable() {
 
         timetableListener = db.collection("timetable")
                 .whereEqualTo("facultyId", facultyUid)
@@ -153,8 +213,8 @@ public class FacultyHomeFragment extends Fragment {
 
                         Toast.makeText(
                                 requireContext(),
-                                "Dashboard error: " + error.getMessage(),
-                                Toast.LENGTH_SHORT
+                                "Timetable error: " + error.getMessage(),
+                                Toast.LENGTH_LONG
                         ).show();
 
                         return;
@@ -166,20 +226,22 @@ public class FacultyHomeFragment extends Fragment {
 
                     updateDashboardStats(snapshot);
                 });
-
-        loadAttendanceCount(facultyUid);
     }
 
     private void updateDashboardStats(QuerySnapshot snapshot) {
 
         Set<String> assignedCourses = new HashSet<>();
 
-        for (DocumentSnapshot document : snapshot.getDocuments()) {
+        for (DocumentSnapshot document :
+                snapshot.getDocuments()) {
 
-            String courseId = document.getString("courseId");
+            String courseId =
+                    document.getString("courseId");
 
-            if (courseId != null && !courseId.trim().isEmpty()) {
-                assignedCourses.add(courseId);
+            if (courseId != null &&
+                    !courseId.trim().isEmpty()) {
+
+                assignedCourses.add(courseId.trim());
             }
         }
 
@@ -190,6 +252,7 @@ public class FacultyHomeFragment extends Fragment {
         loadStudentCount(assignedCourses);
     }
 
+    // Count approved students from assigned courses only.
     private void loadStudentCount(Set<String> assignedCourses) {
 
         if (assignedCourses.isEmpty()) {
@@ -197,47 +260,88 @@ public class FacultyHomeFragment extends Fragment {
             return;
         }
 
-        db.collection("enrollments")
-                .get()
-                .addOnSuccessListener(snapshot -> {
+        if (facultyDepartment == null ||
+                facultyDepartment.trim().isEmpty()) {
 
-                    if (!isAdded() || getView() == null) {
-                        return;
-                    }
+            tvStudentCount.setText("--");
+            return;
+        }
 
-                    Set<String> uniqueStudents = new HashSet<>();
+        Set<String> uniqueStudents = new HashSet<>();
 
-                    for (DocumentSnapshot document :
-                            snapshot.getDocuments()) {
+        final int[] completedQueries = {0};
+        final boolean[] hasError = {false};
 
-                        String courseId =
-                                document.getString("courseId");
+        final int totalQueries = assignedCourses.size();
 
-                        String studentId =
-                                document.getString("studentId");
+        for (String courseId : assignedCourses) {
 
-                        String status =
-                                document.getString("status");
+            db.collection("enrollments")
+                    .whereEqualTo("courseId", courseId)
+                    .whereEqualTo("status", "approved")
+                    .whereEqualTo("department", facultyDepartment)
+                    .get()
+                    .addOnSuccessListener(snapshot -> {
 
-                        if (courseId != null
-                                && studentId != null
-                                && assignedCourses.contains(courseId)
-                                && "approved".equalsIgnoreCase(status)) {
-
-                            uniqueStudents.add(studentId);
+                        if (!isAdded() || getView() == null) {
+                            return;
                         }
-                    }
 
-                    tvStudentCount.setText(
-                            String.valueOf(uniqueStudents.size())
-                    );
-                })
-                .addOnFailureListener(error -> {
+                        for (DocumentSnapshot document :
+                                snapshot.getDocuments()) {
 
-                    if (isAdded() && getView() != null) {
-                        tvStudentCount.setText("--");
-                    }
-                });
+                            String studentId =
+                                    document.getString("studentId");
+
+                            if (studentId == null ||
+                                    studentId.trim().isEmpty()) {
+
+                                studentId =
+                                        document.getString("registrationNumber");
+                            }
+
+                            if (studentId != null &&
+                                    !studentId.trim().isEmpty()) {
+
+                                uniqueStudents.add(studentId.trim());
+                            }
+                        }
+
+                        completedQueries[0]++;
+
+                        if (completedQueries[0] == totalQueries) {
+
+                            if (hasError[0]) {
+                                tvStudentCount.setText("--");
+                            } else {
+                                tvStudentCount.setText(
+                                        String.valueOf(uniqueStudents.size())
+                                );
+                            }
+                        }
+                    })
+                    .addOnFailureListener(error -> {
+
+                        if (!isAdded() || getView() == null) {
+                            return;
+                        }
+
+                        hasError[0] = true;
+                        completedQueries[0]++;
+
+                        if (completedQueries[0] == totalQueries) {
+
+                            tvStudentCount.setText("--");
+
+                            Toast.makeText(
+                                    requireContext(),
+                                    "Unable to count enrolled students: "
+                                            + error.getMessage(),
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+                    });
+        }
     }
 
     private void loadAttendanceCount(String facultyUid) {
@@ -265,12 +369,13 @@ public class FacultyHomeFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        super.onDestroyView();
 
         if (timetableListener != null) {
             timetableListener.remove();
             timetableListener = null;
         }
+
+        super.onDestroyView();
 
         tvCourseCount = null;
         tvStudentCount = null;

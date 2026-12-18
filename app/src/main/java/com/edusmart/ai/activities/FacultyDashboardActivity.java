@@ -1,11 +1,13 @@
+
 package com.edusmart.ai.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
 
 import com.edusmart.ai.R;
@@ -16,6 +18,7 @@ import com.edusmart.ai.fragments.faculty.FacultyAssignmentsFragment;
 import com.edusmart.ai.fragments.faculty.FacultyProfileFragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
 
 public class FacultyDashboardActivity extends AppCompatActivity {
 
@@ -26,22 +29,26 @@ public class FacultyDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_faculty_dashboard);
 
+        // Notifications button
+        MaterialButton btnNotifications =
+                findViewById(R.id.btnFacultyNotifications);
+
+        btnNotifications.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    FacultyDashboardActivity.this,
+                    NotificationsActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Bottom navigation
         bottomNavigation = findViewById(
                 R.id.facultyBottomNavigation
         );
 
-        if (savedInstanceState == null) {
-            loadFragment(new FacultyHomeFragment());
-
-            bottomNavigation.setSelectedItemId(
-                    R.id.nav_faculty_home
-            );
-        }
-
         bottomNavigation.setOnItemSelectedListener(item -> {
 
             Fragment selectedFragment = null;
-
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_faculty_home) {
@@ -68,7 +75,24 @@ public class FacultyDashboardActivity extends AppCompatActivity {
             return false;
         });
 
+        if (savedInstanceState == null) {
+            bottomNavigation.setSelectedItemId(
+                    R.id.nav_faculty_home
+            );
+        }
+
         setupBackNavigation();
+    }
+
+    private void loadFragment(@NonNull Fragment fragment) {
+
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(
+                        R.id.facultyFragmentContainer,
+                        fragment
+                )
+                .commit();
     }
 
     private void setupBackNavigation() {
@@ -83,6 +107,7 @@ public class FacultyDashboardActivity extends AppCompatActivity {
                         int selectedItem =
                                 bottomNavigation.getSelectedItemId();
 
+                        // Return to Home if another tab is selected.
                         if (selectedItem != R.id.nav_faculty_home) {
 
                             bottomNavigation.setSelectedItemId(
@@ -112,16 +137,5 @@ public class FacultyDashboardActivity extends AppCompatActivity {
                     }
                 }
         );
-    }
-
-    private void loadFragment(@NonNull Fragment fragment) {
-
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(
-                        R.id.facultyFragmentContainer,
-                        fragment
-                )
-                .commit();
     }
 }

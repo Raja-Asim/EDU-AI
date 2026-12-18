@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4F7FC"
+    android:id="@+id/adminDashboardScrollView"
     android:fillViewport="true"
     android:clipToPadding="false"
     android:scrollbars="none">

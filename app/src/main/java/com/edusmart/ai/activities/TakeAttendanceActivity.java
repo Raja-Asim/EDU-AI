@@ -56,6 +56,7 @@ public class TakeAttendanceActivity extends AppCompatActivity {
     private CourseInfo selectedCourse;
 
     private String facultyUid;
+    private String facultyDepartment;
     private String sessionDate;
 
     private boolean isLoadingStudents = false;
@@ -100,7 +101,7 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         setupRecyclerView();
         setupCourseSelection();
 
-        loadFacultyCourses();
+        loadFacultyProfile();
     }
 
     private void initializeViews() {
@@ -167,6 +168,70 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                 }
         );
     }
+
+
+    private void loadFacultyProfile() {
+
+        showLoading(true);
+
+        db.collection("users")
+                .document(facultyUid)
+                .get()
+                .addOnSuccessListener(document -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    if (!document.exists()) {
+
+                        showLoading(false);
+
+                        Toast.makeText(
+                                this,
+                                "Faculty profile not found.",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                        return;
+                    }
+
+                    facultyDepartment =
+                            document.getString("department");
+
+                    if (facultyDepartment == null ||
+                            facultyDepartment.trim().isEmpty()) {
+
+                        showLoading(false);
+
+                        Toast.makeText(
+                                this,
+                                "Department is missing in your faculty profile.",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                        return;
+                    }
+
+                    facultyDepartment = facultyDepartment.trim();
+
+                    // Department is now loaded. Fetch assigned courses.
+                    loadFacultyCourses();
+
+                })
+                .addOnFailureListener(error -> {
+
+                    showLoading(false);
+
+                    Toast.makeText(
+                            this,
+                            "Unable to load faculty profile: "
+                                    + error.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
+                });
+    }
+
 
     // ==========================================
     // LOAD FACULTY ASSIGNED COURSES
@@ -283,14 +348,27 @@ public class TakeAttendanceActivity extends AppCompatActivity {
     // LOAD APPROVED ENROLLMENTS
     // ==========================================
 
+
+
     private void loadApprovedStudents() {
 
         if (selectedCourse == null || isLoadingStudents) {
             return;
         }
 
-        isLoadingStudents = true;
+        if (facultyDepartment == null ||
+                facultyDepartment.trim().isEmpty()) {
 
+            Toast.makeText(
+                    this,
+                    "Faculty department is missing. Please reload your profile.",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            return;
+        }
+
+        isLoadingStudents = true;
         showLoading(true);
 
         students.clear();
@@ -304,7 +382,7 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         db.collection("enrollments")
                 .whereEqualTo("courseId", selectedCourse.courseId)
                 .whereEqualTo("status", "approved")
-                .whereEqualTo("department", selectedCourse.department)
+                .whereEqualTo("department", facultyDepartment.trim())
                 .get()
                 .addOnSuccessListener(snapshot -> {
 
@@ -314,44 +392,26 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                         return;
                     }
 
+                    adapter.setStudents(snapshot.getDocuments());
+
                     students.clear();
-
-                    for (DocumentSnapshot document :
-                            snapshot.getDocuments()) {
-
-                        String studentId =
-                                document.getString("studentId");
-
-                        if (studentId == null ||
-                                studentId.trim().isEmpty()) {
-                            continue;
-                        }
-
-                        students.add(document);
-                    }
-
-                    adapter.setStudents(students);
+                    students.addAll(adapter.getUniqueStudents());
 
                     tvStudentTotal.setText(
-                            students.size()
-                                    + (students.size() == 1
-                                    ? " approved student"
-                                    : " approved students")
+                            students.size() +
+                                    (students.size() == 1
+                                            ? " approved student"
+                                            : " approved students")
                     );
 
                     showLoading(false);
 
                     if (students.isEmpty()) {
-
                         showEmptyState();
-
                     } else {
-
                         cardNoStudents.setVisibility(View.GONE);
                         rvAttendanceStudents.setVisibility(View.VISIBLE);
-
                         btnSaveAttendance.setVisibility(View.VISIBLE);
-
                         updateMarkedCount();
                     }
 
@@ -359,22 +419,23 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                 .addOnFailureListener(error -> {
 
                     isLoadingStudents = false;
-
                     showLoading(false);
                     showEmptyState();
 
                     Toast.makeText(
                             this,
-                            "Unable to load students: "
-                                    + error.getMessage(),
+                            "Unable to load students: " + error.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
                 });
     }
 
+
+
     // ==========================================
     // ATTENDANCE COUNTER
     // ==========================================
+
 
     private void updateMarkedCount() {
 
@@ -385,18 +446,21 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                 marked + " / " + total + " marked"
         );
 
+        // Allow saving even if some students are unchecked.
         btnSaveAttendance.setEnabled(
-                total > 0 && marked == total && !isSaving
+                total > 0 && !isSaving
         );
 
         btnSaveAttendance.setAlpha(
-                marked == total && total > 0 ? 1f : 0.55f
+                total > 0 && !isSaving ? 1f : 0.55f
         );
     }
+
 
     // ==========================================
     // SAVE ATTENDANCE
     // ==========================================
+
 
     private void saveAttendance() {
 
@@ -407,17 +471,6 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         Map<String, String> statuses =
                 adapter.getAttendanceStatuses();
 
-        if (statuses.size() != students.size()) {
-
-            Toast.makeText(
-                    this,
-                    "Please mark every student before saving.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            return;
-        }
-
         isSaving = true;
 
         btnSaveAttendance.setEnabled(false);
@@ -427,24 +480,47 @@ public class TakeAttendanceActivity extends AppCompatActivity {
 
         for (DocumentSnapshot student : students) {
 
-            String studentId =
-                    student.getString("studentId");
+            String studentId = student.getString("studentId");
 
-            String studentName =
-                    student.getString("studentName");
+            if (studentId == null || studentId.trim().isEmpty()) {
+                studentId = student.getString("registrationNumber");
+            }
 
-            if (studentId == null) {
+            if (studentId == null || studentId.trim().isEmpty()) {
                 continue;
             }
 
+            studentId = studentId.trim();
+
+            String studentName = student.getString("studentName");
+
+            if (studentName == null || studentName.trim().isEmpty()) {
+                studentName = "Unnamed Student";
+            }
+
+            // Unchecked students are automatically marked Absent.
             String status = statuses.get(studentId);
 
             if (status == null) {
-                continue;
+                status = "Absent";
             }
 
-            if (studentName == null) {
-                studentName = "Unnamed Student";
+            String enrollmentId = adapter.getEnrollmentId(studentId);
+
+            if (enrollmentId == null || enrollmentId.trim().isEmpty()) {
+
+                isSaving = false;
+
+                btnSaveAttendance.setText("Save Attendance");
+                updateMarkedCount();
+
+                Toast.makeText(
+                        this,
+                        "Enrollment record missing for student: " + studentId,
+                        Toast.LENGTH_LONG
+                ).show();
+
+                return;
             }
 
             String documentId =
@@ -452,51 +528,26 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                             + "_" + studentId
                             + "_" + sessionDate;
 
-            Map<String, Object> attendanceData =
-                    new HashMap<>();
+            Map<String, Object> attendanceData = new HashMap<>();
 
-            attendanceData.put(
-                    "timetableId",
-                    selectedCourse.timetableId
-            );
+            attendanceData.put("timetableId", selectedCourse.timetableId);
+            attendanceData.put("enrollmentId", enrollmentId);
 
             attendanceData.put("studentId", studentId);
             attendanceData.put("studentName", studentName);
 
-            attendanceData.put(
-                    "courseId",
-                    selectedCourse.courseId
-            );
+            attendanceData.put("courseId", selectedCourse.courseId);
+            attendanceData.put("courseName", selectedCourse.courseName);
+            attendanceData.put("courseCode", selectedCourse.courseCode);
 
-            attendanceData.put(
-                    "courseName",
-                    selectedCourse.courseName
-            );
-
-            attendanceData.put(
-                    "courseCode",
-                    selectedCourse.courseCode
-            );
-
-            attendanceData.put(
-                    "department",
-                    selectedCourse.department
-            );
-
+            attendanceData.put("department", facultyDepartment);
             attendanceData.put("facultyId", facultyUid);
-            attendanceData.put("status", status);
 
+            attendanceData.put("status", status);
             attendanceData.put("sessionDate", sessionDate);
 
-            attendanceData.put(
-                    "markedAt",
-                    FieldValue.serverTimestamp()
-            );
-
-            attendanceData.put(
-                    "updatedAt",
-                    FieldValue.serverTimestamp()
-            );
+            attendanceData.put("markedAt", FieldValue.serverTimestamp());
+            attendanceData.put("updatedAt", FieldValue.serverTimestamp());
 
             batch.set(
                     db.collection("attendance").document(documentId),
@@ -530,8 +581,7 @@ public class TakeAttendanceActivity extends AppCompatActivity {
 
                     Toast.makeText(
                             this,
-                            "Failed to save attendance: "
-                                    + error.getMessage(),
+                            "Failed to save attendance: " + error.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
                 });

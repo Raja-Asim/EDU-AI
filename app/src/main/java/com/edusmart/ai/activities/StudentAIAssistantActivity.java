@@ -1,9 +1,9 @@
+
 package com.edusmart.ai.activities;
 
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.Toast;
@@ -30,6 +30,7 @@ public class StudentAIAssistantActivity extends AppCompatActivity {
     private View emptyStateContainer;
 
     private AIChatAdapter adapter;
+
     private final List<AIChatMessage> messages = new ArrayList<>();
 
     private boolean isGenerating = false;
@@ -43,6 +44,7 @@ public class StudentAIAssistantActivity extends AppCompatActivity {
         setupChat();
 
         btnSend.setOnClickListener(v -> sendMessage());
+
         btnClose.setOnClickListener(v -> finish());
     }
 
@@ -82,46 +84,86 @@ public class StudentAIAssistantActivity extends AppCompatActivity {
                 .trim();
 
         if (question.isEmpty()) {
-            etMessage.setError("Enter your question");
+            etMessage.setError("Please enter your question");
             return;
         }
 
+        // Add student message.
         addMessage(new AIChatMessage(question, true));
+
         etMessage.setText("");
+
+        // Add one empty AI message that will be updated while streaming.
+        AIChatMessage aiMessage =
+                new AIChatMessage("", false);
+
+        addMessage(aiMessage);
+
+        int aiMessagePosition = messages.size() - 1;
 
         setLoading(true);
 
-        GeminiAIService.getInstance().generateResponse(
+        StringBuilder responseBuilder = new StringBuilder();
+
+        GeminiAIService.getInstance().generateResponseStream(
                 question,
-                new GeminiAIService.AiCallback() {
+                new GeminiAIService.StreamCallback() {
 
                     @Override
-                    public void onSuccess(String response) {
+                    public void onChunk(String chunk) {
 
-                        addMessage(
-                                new AIChatMessage(response, false)
+                        responseBuilder.append(chunk);
+
+                        aiMessage.setMessage(
+                                responseBuilder.toString()
                         );
 
-                        setLoading(false);
+                        adapter.notifyItemChanged(aiMessagePosition);
+
+                        scrollToBottom();
                     }
 
                     @Override
-                    public void onError(String error) {
+                    public void onComplete(String fullResponse) {
 
-                        Toast.makeText(
-                                StudentAIAssistantActivity.this,
-                                error,
-                                Toast.LENGTH_LONG
-                        ).show();
+                        aiMessage.setMessage(fullResponse);
 
-                        addMessage(
-                                new AIChatMessage(
-                                        "I couldn't generate a response. Please try again.",
-                                        false
-                                )
-                        );
+                        adapter.notifyItemChanged(aiMessagePosition);
 
                         setLoading(false);
+
+                        scrollToBottom();
+                    }
+
+                    @Override
+                    public void onError(
+                            String error,
+                            String partialResponse
+                    ) {
+
+                        if (partialResponse != null &&
+                                !partialResponse.trim().isEmpty()) {
+
+                            aiMessage.setMessage(partialResponse);
+
+                        } else {
+
+                            aiMessage.setMessage(
+                                    "Sorry, I couldn't generate a response. Please try again."
+                            );
+
+                            Toast.makeText(
+                                    StudentAIAssistantActivity.this,
+                                    error,
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+
+                        adapter.notifyItemChanged(aiMessagePosition);
+
+                        setLoading(false);
+
+                        scrollToBottom();
                     }
                 }
         );
@@ -129,37 +171,57 @@ public class StudentAIAssistantActivity extends AppCompatActivity {
 
     private void addMessage(AIChatMessage message) {
 
+        int position = messages.size();
+
         messages.add(message);
 
-        adapter.notifyItemInserted(messages.size() - 1);
-
-        rvChatMessages.smoothScrollToPosition(
-                messages.size() - 1
-        );
+        adapter.notifyItemInserted(position);
 
         updateEmptyState();
+
+        scrollToBottom();
+    }
+
+    private void scrollToBottom() {
+
+        if (adapter != null && adapter.getItemCount() > 0) {
+
+            rvChatMessages.post(() ->
+                    rvChatMessages.scrollToPosition(
+                            adapter.getItemCount() - 1
+                    )
+            );
+        }
     }
 
     private void setLoading(boolean loading) {
 
         isGenerating = loading;
 
-        progressBar.setVisibility(
-                loading ? View.VISIBLE : View.GONE
-        );
+        if (progressBar != null) {
+            progressBar.setVisibility(
+                    loading ? View.VISIBLE : View.GONE
+            );
+        }
 
         btnSend.setEnabled(!loading);
         etMessage.setEnabled(!loading);
+
+        btnSend.setAlpha(loading ? 0.5f : 1f);
     }
 
     private void updateEmptyState() {
 
-        emptyStateContainer.setVisibility(
-                messages.isEmpty() ? View.VISIBLE : View.GONE
-        );
+        boolean isEmpty = messages.isEmpty();
+
+        if (emptyStateContainer != null) {
+            emptyStateContainer.setVisibility(
+                    isEmpty ? View.VISIBLE : View.GONE
+            );
+        }
 
         rvChatMessages.setVisibility(
-                messages.isEmpty() ? View.GONE : View.VISIBLE
+                isEmpty ? View.GONE : View.VISIBLE
         );
     }
 }

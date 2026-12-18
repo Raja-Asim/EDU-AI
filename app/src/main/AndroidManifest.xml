@@ -130,6 +130,14 @@
         <activity
             android:name=".activities.StudentResultsActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.AdminAnnouncementActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.NotificationsActivity"
+            android:exported="false" />
+
 
         <activity
             android:name=".MainActivity"

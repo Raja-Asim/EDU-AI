@@ -1,12 +1,14 @@
+
 package com.edusmart.ai.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
-import androidx.appcompat.app.AlertDialog;
-import androidx.activity.OnBackPressedCallback;
 
 import com.edusmart.ai.R;
 import com.edusmart.ai.fragments.student.StudentHomeFragment;
@@ -15,7 +17,9 @@ import com.edusmart.ai.fragments.student.StudentAttendanceFragment;
 import com.edusmart.ai.fragments.student.StudentAssignmentsFragment;
 import com.edusmart.ai.fragments.student.StudentTimetableFragment;
 import com.edusmart.ai.fragments.student.StudentProfileFragment;
+
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
 
 public class StudentDashboardActivity extends AppCompatActivity {
 
@@ -26,14 +30,25 @@ public class StudentDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_student_dashboard);
 
+        // Notifications button
+        MaterialButton btnNotifications =
+                findViewById(R.id.btnStudentNotifications);
 
+        btnNotifications.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    StudentDashboardActivity.this,
+                    NotificationsActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Bottom navigation
         studentBottomNavigation =
                 findViewById(R.id.studentBottomNavigation);
 
         studentBottomNavigation.setOnItemSelectedListener(item -> {
 
             Fragment selectedFragment = null;
-
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_student_home) {
@@ -68,6 +83,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
                     R.id.nav_student_home
             );
         }
+
         setupBackNavigation();
     }
 
@@ -81,37 +97,43 @@ public class StudentDashboardActivity extends AppCompatActivity {
                 )
                 .commit();
     }
+
     private void setupBackNavigation() {
 
         getOnBackPressedDispatcher().addCallback(
                 this,
                 new OnBackPressedCallback(true) {
+
                     @Override
                     public void handleOnBackPressed() {
 
-                        BottomNavigationView bottomNavigation =
-                                findViewById(R.id.studentBottomNavigation);
-
                         int selectedItem =
-                                bottomNavigation.getSelectedItemId();
+                                studentBottomNavigation.getSelectedItemId();
 
-                        // If not on Home, navigate to Home first
+                        // Return to Home if another tab is selected.
                         if (selectedItem != R.id.nav_student_home) {
 
-                            bottomNavigation.setSelectedItemId(
+                            studentBottomNavigation.setSelectedItemId(
                                     R.id.nav_student_home
                             );
 
                         } else {
 
-                            // Already on Home: ask before exiting
-                            new AlertDialog.Builder(StudentDashboardActivity.this)
+                            new AlertDialog.Builder(
+                                    StudentDashboardActivity.this
+                            )
                                     .setTitle("Exit EduSmartAI")
-                                    .setMessage("Are you sure you want to exit the app?")
-                                    .setNegativeButton("Cancel", (dialog, which) ->
-                                            dialog.dismiss())
-                                    .setPositiveButton("Exit", (dialog, which) ->
-                                            finishAffinity())
+                                    .setMessage(
+                                            "Are you sure you want to exit the app?"
+                                    )
+                                    .setNegativeButton(
+                                            "Cancel",
+                                            (dialog, which) -> dialog.dismiss()
+                                    )
+                                    .setPositiveButton(
+                                            "Exit",
+                                            (dialog, which) -> finishAffinity()
+                                    )
                                     .setCancelable(true)
                                     .show();
                         }

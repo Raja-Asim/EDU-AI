@@ -12,6 +12,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.edusmart.ai.R;
 import com.edusmart.ai.auth.LoginActivity;
+import com.google.android.material.card.MaterialCardView;
+import android.graphics.Color;
+import android.view.Gravity;
+import android.view.ViewGroup;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -47,6 +51,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         initializeViews();
+        addAnnouncementsCard();
 
         FirebaseUser user = mAuth.getCurrentUser();
 
@@ -207,6 +212,104 @@ public class AdminDashboardActivity extends AppCompatActivity {
                             Toast.LENGTH_SHORT
                     ).show();
                 });
+    }
+    private void addAnnouncementsCard() {
+
+        android.widget.ScrollView scrollView = findViewById(
+                R.id.adminDashboardScrollView
+        );
+
+        if (scrollView == null) {
+            return;
+        }
+
+        LinearLayout container =
+                (LinearLayout) scrollView.getChildAt(0);
+
+        MaterialCardView card = new MaterialCardView(this);
+
+        LinearLayout.LayoutParams cardParams =
+                new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        dp(88)
+                );
+
+        cardParams.topMargin = dp(14);
+
+        card.setLayoutParams(cardParams);
+        card.setRadius(dp(18));
+        card.setCardElevation(dp(1));
+        card.setCardBackgroundColor(Color.WHITE);
+        card.setStrokeWidth(dp(1));
+        card.setStrokeColor(Color.rgb(226, 232, 240));
+        card.setClickable(true);
+        card.setFocusable(true);
+
+        LinearLayout content = new LinearLayout(this);
+        content.setGravity(Gravity.CENTER_VERTICAL);
+        content.setOrientation(LinearLayout.HORIZONTAL);
+        content.setPadding(dp(16), dp(12), dp(16), dp(12));
+
+        TextView icon = new TextView(this);
+        icon.setText("📢");
+        icon.setTextSize(25);
+        icon.setGravity(Gravity.CENTER);
+
+        LinearLayout.LayoutParams iconParams =
+                new LinearLayout.LayoutParams(dp(48), dp(48));
+        content.addView(icon, iconParams);
+
+        LinearLayout textContainer = new LinearLayout(this);
+        textContainer.setOrientation(LinearLayout.VERTICAL);
+        textContainer.setPadding(dp(14), 0, 0, 0);
+
+        TextView title = new TextView(this);
+        title.setText("Announcements & Notifications");
+        title.setTextColor(Color.rgb(20, 36, 59));
+        title.setTextSize(14);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Publish updates for students and faculty");
+        subtitle.setTextColor(Color.rgb(100, 116, 139));
+        subtitle.setTextSize(11);
+
+        textContainer.addView(title);
+        textContainer.addView(subtitle);
+
+        LinearLayout.LayoutParams textParams =
+                new LinearLayout.LayoutParams(
+                        0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        1
+                );
+
+        content.addView(textContainer, textParams);
+
+        TextView arrow = new TextView(this);
+        arrow.setText("›");
+        arrow.setTextSize(29);
+        arrow.setTextColor(Color.rgb(148, 163, 184));
+
+        content.addView(arrow);
+
+        card.addView(content);
+
+        card.setOnClickListener(v -> {
+            startActivity(new Intent(
+                    AdminDashboardActivity.this,
+                    AdminAnnouncementActivity.class
+            ));
+        });
+
+        // Insert before the Sign Out button and footer.
+        int insertPosition = Math.max(0, container.getChildCount() - 2);
+        container.addView(card, insertPosition);
+    }
+
+    private int dp(float value) {
+        return (int) (value * getResources()
+                .getDisplayMetrics().density + 0.5f);
     }
 
     private void showLogoutDialog() {

@@ -1,3 +1,4 @@
+
 package com.edusmart.ai.adapters;
 
 import android.view.LayoutInflater;
@@ -13,9 +14,11 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class AttendanceStudentAdapter
         extends RecyclerView.Adapter<AttendanceStudentAdapter.AttendanceViewHolder> {
@@ -25,7 +28,8 @@ public class AttendanceStudentAdapter
     }
 
     private final List<DocumentSnapshot> students = new ArrayList<>();
-    private final Map<String, String> attendanceStatuses = new HashMap<>();
+    private final Map<String, String> attendanceStatuses = new LinkedHashMap<>();
+    private final Map<String, String> enrollmentIds = new LinkedHashMap<>();
 
     private final OnStatusChangedListener listener;
 
@@ -34,14 +38,82 @@ public class AttendanceStudentAdapter
     }
 
     public void setStudents(List<DocumentSnapshot> newStudents) {
+
         students.clear();
-        students.addAll(newStudents);
         attendanceStatuses.clear();
+        enrollmentIds.clear();
+
+        Set<String> seenAliases = new LinkedHashSet<>();
+
+        for (DocumentSnapshot document : newStudents) {
+
+            String studentId = clean(document.getString("studentId"));
+
+            if (studentId.isEmpty()) {
+                studentId = clean(document.getString("registrationNumber"));
+            }
+
+            if (studentId.isEmpty()) {
+                continue;
+            }
+
+            List<String> aliases = new ArrayList<>();
+
+            addAlias(aliases, document.getString("studentUid"));
+            addAlias(aliases, document.getString("uid"));
+            addAlias(aliases, document.getString("userId"));
+            addAlias(aliases, document.getString("authUid"));
+            addAlias(aliases, document.getString("email"));
+            addAlias(aliases, document.getString("registrationNumber"));
+            addAlias(aliases, document.getString("studentId"));
+
+            boolean duplicate = false;
+
+            for (String alias : aliases) {
+                if (seenAliases.contains(alias)) {
+                    duplicate = true;
+                    break;
+                }
+            }
+
+            if (duplicate) {
+                continue;
+            }
+
+            students.add(document);
+
+            for (String alias : aliases) {
+                seenAliases.add(alias);
+            }
+
+            enrollmentIds.put(studentId, document.getId());
+        }
+
         notifyDataSetChanged();
     }
 
+    private void addAlias(List<String> aliases, String value) {
+        String cleaned = clean(value);
+
+        if (!cleaned.isEmpty()) {
+            aliases.add(cleaned.toLowerCase());
+        }
+    }
+
+    private String clean(String value) {
+        return value == null ? "" : value.trim();
+    }
+
+    public List<DocumentSnapshot> getUniqueStudents() {
+        return new ArrayList<>(students);
+    }
+
+    public String getEnrollmentId(String studentId) {
+        return enrollmentIds.get(studentId);
+    }
+
     public Map<String, String> getAttendanceStatuses() {
-        return new HashMap<>(attendanceStatuses);
+        return new LinkedHashMap<>(attendanceStatuses);
     }
 
     public int getMarkedCount() {
@@ -67,22 +139,24 @@ public class AttendanceStudentAdapter
 
         DocumentSnapshot student = students.get(position);
 
-        String studentId = student.getString("studentId");
-        String studentName = student.getString("studentName");
+        String studentId = clean(student.getString("studentId"));
 
-        if (studentId == null) {
-            studentId = student.getId();
+        if (studentId.isEmpty()) {
+            studentId = clean(student.getString("registrationNumber"));
         }
 
-        if (studentName == null || studentName.trim().isEmpty()) {
+        String studentName = clean(student.getString("studentName"));
+
+        if (studentName.isEmpty()) {
             studentName = "Unnamed Student";
         }
 
         holder.tvStudentName.setText(studentName);
         holder.tvStudentId.setText(studentId);
 
-        String initial = studentName.substring(0, 1).toUpperCase();
-        holder.tvStudentInitial.setText(initial);
+        holder.tvStudentInitial.setText(
+                studentName.substring(0, 1).toUpperCase()
+        );
 
         holder.toggleGroup.clearOnButtonCheckedListeners();
         holder.toggleGroup.clearChecked();
@@ -137,7 +211,6 @@ public class AttendanceStudentAdapter
         TextView tvStudentInitial;
         TextView tvStudentName;
         TextView tvStudentId;
-
         MaterialButtonToggleGroup toggleGroup;
 
         AttendanceViewHolder(@NonNull View itemView) {
