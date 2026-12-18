@@ -10,6 +10,7 @@ public class StudentSubmission {
     private String studentId;
     private String registrationNumber;
     private String assignmentId;
+    private String facultyId;
     private String courseId;
     private String answerText;
     private String status;
@@ -38,6 +39,8 @@ public class StudentSubmission {
 
         submission.assignmentId =
                 document.getString("assignmentId");
+        submission.facultyId =
+                document.getString("facultyId");
 
         submission.courseId = document.getString("courseId");
         submission.answerText = document.getString("answerText");
@@ -72,6 +75,10 @@ public class StudentSubmission {
 
     public String getAssignmentId() {
         return assignmentId;
+    }
+
+    public String getFacultyId() {
+        return facultyId;
     }
 
     public String getCourseId() {

@@ -109,6 +109,8 @@ public class FacultyAssignmentsFragment extends Fragment {
 
         rvFacultyAssignments.setNestedScrollingEnabled(false);
         rvFacultyAssignments.setHasFixedSize(false);
+        rvFacultyAssignments.setClipToPadding(false);
+        rvFacultyAssignments.setOverScrollMode(View.OVER_SCROLL_NEVER);
     }
 
     private void openSubmissionManagement(Assignment assignment) {

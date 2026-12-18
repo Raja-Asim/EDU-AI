@@ -105,6 +105,9 @@ public class StudentAssignmentsFragment extends Fragment {
         );
 
         rvAssignments.setNestedScrollingEnabled(false);
+        rvAssignments.setHasFixedSize(false);
+        rvAssignments.setClipToPadding(false);
+        rvAssignments.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         adapter = new StudentAssignmentAdapter(
                 new ArrayList<>(),

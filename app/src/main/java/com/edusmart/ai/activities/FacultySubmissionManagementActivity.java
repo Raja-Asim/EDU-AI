@@ -155,8 +155,18 @@ public class FacultySubmissionManagementActivity
         recyclerView.setVisibility(View.GONE);
         tvEmpty.setVisibility(View.GONE);
 
+        if (auth.getCurrentUser() == null) {
+            progressBar.setVisibility(View.GONE);
+            tvEmpty.setText("Your session has expired. Please sign in again.");
+            tvEmpty.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        String currentFacultyId = auth.getCurrentUser().getUid();
+
         db.collection("submissions")
                 .whereEqualTo("assignmentId", assignmentId)
+                .whereEqualTo("facultyId", currentFacultyId)
                 .get()
                 .addOnSuccessListener(snapshot -> {
 
